@@ -1,0 +1,5 @@
+$ cd ~/Documents/brutalist.art && python3 runtime/scripts/bookend_check.py ~/Documents/jellyhop-a8-film-work/film
+# run 2026-11-28T10:47:52Z
+[bookend] BLOCKED — 1 failure(s) in jellyhop-a8-pitch:
+  ✗ OUTRO (BOUT): no ClaudeTitleOutro beat — add beat_id=BOUT
+# exit 2

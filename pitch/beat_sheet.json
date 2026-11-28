@@ -1,0 +1,1224 @@
+{
+  "metadata": {
+    "title": "Jelly Hop: Fork From Above — Final Project Pitch",
+    "slug": "jellyhop-a8-pitch",
+    "topic": "JELLY HOP · FINAL PROJECT PITCH",
+    "register": "plain",
+    "persona": "Kiran Gowda (first person)",
+    "voice": "am_onyx",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "fit": "crop",
+    "skill": "godot-gamedev",
+    "game": "walker-jellyhop-kiran-g",
+    "game_revision": "57ce3c1 (tag a7)",
+    "capture_method": "two macOS screen recordings of Kiran playing the game, launched with godot --path from a git-archive copy of tag a7 (run-copy-a7); 1280x788, variable frame rate; title bar cropped; not a scripted capture",
+    "captures": {
+      "take1": {
+        "id": "take1",
+        "file": "takes/Screen Recording 2026-11-28 at 12.08.21 AM.mov",
+        "sha256": "04ab7cb0d966832ee8ed1177d967209dcd4ff095f1906d374d7a2f76de655541"
+      },
+      "take2": {
+        "id": "take2",
+        "file": "takes/Screen Recording 2026-11-28 at 12.14.38 AM.mov",
+        "sha256": "ed10dd888dfa20cc1cf628c184f7b36bee2b087d956986bba7f7eb130d27305e"
+      }
+    },
+    "brief": "pitch/PROJECT-BRIEF.md (commit f34dd20)",
+    "narrator_note": "Kiran's own first-person script, voiced by local Kokoro am_onyx. No instructor persona, greeting, Your Turn, verdict or instructor outro.",
+    "bookend_exempt": [
+      "cold-open",
+      "bvdt",
+      "bhtf"
+    ],
+    "bookend_exempt_reason": "Pitch film in Kiran's own voice: opens on Kiran's title card (B00), closes on Kiran's own card (BEND). ClaudeTitleOutro hard-codes @NikBearBrown, so it is not used; bookend_check's never-exempt OUTRO rule will fail (see SHOTLIST.md).",
+    "estimated_total_s": 203.2,
+    "approvals": {},
+    "build": {
+      "at": "2026-11-28T02:47:00",
+      "cut": "master",
+      "filled": 19,
+      "of": 19,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'ClaudeVerdictArtifact' — COLD OPEN LAW wants ClaudeComposerAsk",
+        "BEND: palette=claude but the outro is 'ClaudeVerdictArtifact' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "opening title",
+      "narration_text": "I'm Keeran Gowda, and this is my final project pitch: Jelly Hop, Fork From Above.",
+      "estimated_duration_s": 6.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Kiran Gowda",
+            "event": "title card"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Final project pitch",
+            "artifactHeading": "Jelly Hop: Fork From Above",
+            "artifactLines": [
+              "Kiran Gowda",
+              "CSYE 7270"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 6.9
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-28T10:16:05.325907+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 6.9,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 6.9,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 5.291,
+        "trailing_silence": 1.209
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "1. What is it?",
+      "narration_text": "In this recording, I played Jelly Hop: a jelly cube hopped across dinner plates, dodging forks that stabbed down from above.",
+      "estimated_duration_s": 8.4,
+      "capture": "take1",
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Screen recording of the game window, played by Kiran, title bar cropped: the game draws edge to edge. Burned-in labels sit inside the title-safe inset.",
+        "contrast_regions": [
+          {
+            "label": "footage label",
+            "box": [
+              0.0391,
+              0.0509,
+              0.4021,
+              0.0963
+            ]
+          },
+          {
+            "label": "generated-art notice",
+            "box": [
+              0.0391,
+              0.0991,
+              0.2458,
+              0.1444
+            ]
+          },
+          {
+            "label": "excerpt label",
+            "box": [
+              0.0391,
+              0.1472,
+              0.3182,
+              0.1926
+            ]
+          }
+        ],
+        "contrast_reason": "The game is a dim dinner table by design. The essential text is the three burned-in label lines; each line's region (its box in every frame) is tested instead."
+      },
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/B01.mp4",
+        "source_media": {
+          "file": "takes/Screen Recording 2026-11-28 at 12.08.21 AM.mov",
+          "sha256": "04ab7cb0d966832ee8ed1177d967209dcd4ff095f1906d374d7a2f76de655541",
+          "in_s": 1.2,
+          "out_s": 7.1,
+          "clip_s": 5.9,
+          "hold_s": 2.5,
+          "crop": "crop=1226:690:27:66 (window title bar, edges and rounded bottom corners removed), then scale to 3840x2160",
+          "clip_frames_30fps": 177,
+          "hold_frames_30fps": 65
+        },
+        "labels": [
+          "Played by me · tag a7 · godot --path · screen recording",
+          "take1 · 1.20–7.10 s · hops and a fork strike",
+          "Held frame"
+        ],
+        "show": [
+          {
+            "at": "0.0s",
+            "event": "jelly hops between plates; a fork strikes and rises"
+          },
+          {
+            "at": "5.90s",
+            "event": "labelled held frame of take1 at 7.10 s, 2.5 s"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 8.066666666666666,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 8.066666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 7.36,
+        "trailing_silence": 0.307
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "media",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "1. What is it?",
+      "narration_text": "I will make it a finished vertical slice in Godot 4.7 with the GL Compatibility renderer: title screen, existing level, new second level, end screen, and a rerunnable test report.",
+      "estimated_duration_s": 12.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "title screen",
+            "event": "lines appear in order"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed · planned",
+            "artifactHeading": "The finished slice",
+            "artifactLines": [
+              "Godot 4.7, GL Compatibility renderer (godot/project.godot)",
+              "Title screen (planned)",
+              "Existing level (exists at tag a7)",
+              "Second level (planned)",
+              "End screen (planned)",
+              "Test report a stranger can rerun (planned)"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 13.0
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-11-28T10:16:30.311383+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 13.0,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 13.0,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 11.371,
+        "trailing_silence": 1.229
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "2. Why would anyone care?",
+      "narration_text": "It will be for someone who wants a short, focused timing challenge. Here, each fork struck after a growing shadow warned.",
+      "estimated_duration_s": 8.4,
+      "capture": "take1",
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Screen recording of the game window, played by Kiran, title bar cropped: the game draws edge to edge. Burned-in labels sit inside the title-safe inset.",
+        "contrast_regions": [
+          {
+            "label": "footage label",
+            "box": [
+              0.0391,
+              0.0509,
+              0.4021,
+              0.0963
+            ]
+          },
+          {
+            "label": "generated-art notice",
+            "box": [
+              0.0391,
+              0.0991,
+              0.2458,
+              0.1444
+            ]
+          },
+          {
+            "label": "excerpt label",
+            "box": [
+              0.0391,
+              0.1472,
+              0.3271,
+              0.1926
+            ]
+          }
+        ],
+        "contrast_reason": "The game is a dim dinner table by design. The essential text is the three burned-in label lines; each line's region (its box in every frame) is tested instead."
+      },
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/B03.mp4",
+        "source_media": {
+          "file": "takes/Screen Recording 2026-11-28 at 12.08.21 AM.mov",
+          "sha256": "04ab7cb0d966832ee8ed1177d967209dcd4ff095f1906d374d7a2f76de655541",
+          "in_s": 13.5,
+          "out_s": 19.0,
+          "clip_s": 5.5,
+          "hold_s": 2.9,
+          "crop": "crop=1226:690:27:66 (window title bar, edges and rounded bottom corners removed), then scale to 3840x2160",
+          "clip_frames_30fps": 165,
+          "hold_frames_30fps": 62
+        },
+        "labels": [
+          "Played by me · tag a7 · godot --path · screen recording",
+          "take1 · 13.50–19.00 s · hops under the forks",
+          "Held frame"
+        ],
+        "show": [
+          {
+            "at": "0.0s",
+            "event": "jelly hops plate to plate under the forks"
+          },
+          {
+            "at": "5.50s",
+            "event": "labelled held frame of take1 at 19.00 s, 2.9 s"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 7.566666666666666,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 7.566666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 6.848,
+        "trailing_silence": 0.319
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B04A",
+      "act": "2. Why would anyone care?",
+      "narration_text": "In World one-one of Super Mario Bros. on the N E S, which I played, each idea arrives on its own, and each one is a different kind.",
+      "estimated_duration_s": 11.2,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Super Mario Bros.",
+            "event": "line 1"
+          },
+          {
+            "at": "each idea arrives",
+            "event": "line 2"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed · named only, no game art",
+            "artifactHeading": "Super Mario Bros. World 1-1: variety, one at a time",
+            "artifactLines": [
+              "Super Mario Bros. (NES), World 1-1",
+              "One new thing at a time, each one different"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 9.7
+          },
+          "rendered": {
+            "out": "media/B04A.mp4",
+            "at": "2026-11-28T10:16:50.053840+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 9.7,
+      "audio_file": "mp3/beat-B04A.mp3",
+      "render_duration_s": 9.7,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 8.085,
+        "trailing_silence": 1.215
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04A.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B04B",
+      "act": "2. Why would anyone care?",
+      "narration_text": "Jelly Hop will apply that idea to one threat the jelly can only dodge, never defeat: the second level will introduce one fork rhythm at a time, then combine them.",
+      "estimated_duration_s": 12.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "one threat",
+            "event": "line 1"
+          },
+          {
+            "at": "second level",
+            "event": "line 2"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed · planned",
+            "artifactHeading": "Jelly Hop: one threat, dodge only; rhythms (planned)",
+            "artifactLines": [
+              "One threat, the fork: dodge only, never defeat",
+              "Level 2: one fork rhythm at a time, then combined (planned)"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 10.966666666666667
+          },
+          "rendered": {
+            "out": "media/B04B.mp4",
+            "at": "2026-11-28T10:17:11.803472+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.966666666666667,
+      "audio_file": "mp3/beat-B04B.mp3",
+      "render_duration_s": 10.966666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.365,
+        "trailing_silence": 1.201
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04B.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "3. Who opens it, and what do they do in the first sixty seconds?",
+      "narration_text": "Target role: gameplay programmer. Reader: a lead engineer, who in the first sixty seconds will open the web build and be playing, then find one command in the test report that reruns the suite.",
+      "estimated_duration_s": 13.6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Target role",
+            "event": "lines 1–2"
+          },
+          {
+            "at": "web build",
+            "event": "line 3"
+          },
+          {
+            "at": "one command",
+            "event": "line 4"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed · planned",
+            "artifactHeading": "The first sixty seconds",
+            "artifactLines": [
+              "Target role: gameplay programmer",
+              "Reader: a lead engineer",
+              "Opens the web build and plays (planned)",
+              "Finds one command that reruns the suite (planned)"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 12.433333333333334
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-11-28T10:17:35.796652+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 12.433333333333334,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 12.433333333333334,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 10.816,
+        "trailing_silence": 1.217
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "3. Who opens it, and what do they do in the first sixty seconds?",
+      "narration_text": "At tag a7, the controls appeared only on the pause screen. A title screen showing them will be built.",
+      "estimated_duration_s": 7.6,
+      "capture": "take1",
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Screen recording of the game window, played by Kiran, title bar cropped: the game draws edge to edge. Burned-in labels sit inside the title-safe inset.",
+        "contrast_regions": [
+          {
+            "label": "footage label",
+            "box": [
+              0.0391,
+              0.0509,
+              0.4021,
+              0.0963
+            ]
+          },
+          {
+            "label": "generated-art notice",
+            "box": [
+              0.0391,
+              0.0991,
+              0.2458,
+              0.1444
+            ]
+          },
+          {
+            "label": "excerpt label",
+            "box": [
+              0.0391,
+              0.1472,
+              0.3271,
+              0.1926
+            ]
+          }
+        ],
+        "contrast_reason": "The game is a dim dinner table by design. The essential text is the three burned-in label lines; each line's region (its box in every frame) is tested instead."
+      },
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/B06.mp4",
+        "source_media": {
+          "file": "takes/Screen Recording 2026-11-28 at 12.08.21 AM.mov",
+          "sha256": "04ab7cb0d966832ee8ed1177d967209dcd4ff095f1906d374d7a2f76de655541",
+          "in_s": 7.3,
+          "out_s": 13.3,
+          "clip_s": 6.0,
+          "hold_s": 1.6,
+          "crop": "crop=1226:690:27:66 (window title bar, edges and rounded bottom corners removed), then scale to 3840x2160",
+          "clip_frames_30fps": 180,
+          "hold_frames_30fps": 30
+        },
+        "labels": [
+          "Played by me · tag a7 · godot --path · screen recording",
+          "take1 · 7.30–13.30 s · pause screen with the controls line",
+          "Held frame"
+        ],
+        "show": [
+          {
+            "at": "0.0s",
+            "event": "PAUSED, Esc to resume, controls line"
+          },
+          {
+            "at": "6.00s",
+            "event": "labelled held frame of take1 at 13.30 s, 1.6 s"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 7.0,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 7.0,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 6.293,
+        "trailing_silence": 0.307
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "3. Who opens it, and what do they do in the first sixty seconds?",
+      "narration_text": "No one other than me has played it yet, so whether a new player can start within sixty seconds is untested.",
+      "estimated_duration_s": 8.4,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "No one other than me",
+            "event": "line shown"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "TEST-REPORT.md line 7 at a7",
+            "artifactHeading": "Who has played it",
+            "artifactLines": [
+              "- **Playtester:** Kiran only. There are no other playtesters."
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 7.8
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-28T10:17:52.006542+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 7.8,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 7.8,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 6.187,
+        "trailing_silence": 1.213
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "4. What does it prove about me?",
+      "narration_text": "Shaders, particles and animation each had their own change brief and headless tests. The fork warning test drove the real game loop and passed twenty-nine of twenty-nine checks.",
+      "estimated_duration_s": 11.2,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Shaders",
+            "event": "a5–a7 lines"
+          },
+          {
+            "at": "fork warning test",
+            "event": "log line"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "CHANGE-BRIEF.md line 1 at a5, a6, a7 · logs/test_fork_warning_60fps.log line 33 at a7",
+            "artifactHeading": "Briefs and tests",
+            "artifactLines": [
+              "# CHANGE-BRIEF — Assignment 5: Shaders, Materials, and the Godot Shading Language",
+              "# CHANGE-BRIEF — Assignment 6: Particle Effects",
+              "# CHANGE-BRIEF — Assignment 7: Animation",
+              "FORK WARNING TESTS: 29 checks / 0 failures"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 11.7
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-11-28T10:18:15.510712+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.7,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 11.7,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 10.069,
+        "trailing_silence": 1.231
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "4. What does it prove about me?",
+      "narration_text": "I directed an AI agent with scoped tools; my launcher limited each session's tools and edit paths, and the test report recorded where I disagreed with Claude.",
+      "estimated_duration_s": 10.8,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "scoped tools",
+            "event": "launcher lines"
+          },
+          {
+            "at": "disagreed",
+            "event": "report heading"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "sessions/a7/launch.sh lines 34, 36, 44 at fc175e1 · TEST-REPORT.md line 842 at a7",
+            "artifactHeading": "Directing an agent",
+            "artifactLines": [
+              "tools=\"Read,Glob,Grep\"; allow=\"Read,Glob,Grep\"",
+              "… for p in $edits; do allow=\"$allow,Edit(/$repo/$p)\"; done",
+              "  --allowedTools \"$allow\" --disallowedTools \"$deny\" …",
+              "### The point where I disagreed with Claude (A7)"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 11.1
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-11-28T10:18:37.461898+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.1,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 11.1,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.493,
+        "trailing_silence": 1.207
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "4. What does it prove about me?",
+      "narration_text": "For profiling, I recorded a headless CPU cost run; GPU readings were zero. I will measure the web build's frame time on a named machine and browser.",
+      "estimated_duration_s": 10.8,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "headless CPU",
+            "event": "lines 1–3"
+          },
+          {
+            "at": "I will measure",
+            "event": "planned line"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "TEST-REPORT.md lines 560, 564, 599 at a7 · pitch/PROJECT-BRIEF.md line 19 at f34dd20 · planned",
+            "artifactHeading": "Profiling",
+            "artifactLines": [
+              "### Price — headless CPU (Step 7)",
+              "**My run.** `./scripts/run-test.sh cost_effects.gd 60 300` …",
+              "… every GPU reading was `0.0 ms` …",
+              "… I will measure the web build's frame time on a named machine and browser. …"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 11.0
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-11-28T10:18:59.188347+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.0,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 11.0,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.387,
+        "trailing_silence": 1.213
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "4. What does it prove about me?",
+      "narration_text": "A reviewer could fairly conclude that I specify behaviour before building and test it through the real game loop, but nothing about other players.",
+      "estimated_duration_s": 9.6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "specify",
+            "event": "line 1"
+          },
+          {
+            "at": "other players",
+            "event": "line 2"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed",
+            "artifactHeading": "What a reviewer can conclude",
+            "artifactLines": [
+              "I specify behaviour before building it and test it through the real game loop",
+              "Nothing yet about other players' experience"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 9.666666666666666
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-11-28T10:19:18.753082+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 9.666666666666666,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 9.666666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 8.064,
+        "trailing_silence": 1.203
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "5. What is in, what is out, what comes first?",
+      "narration_text": "Three things are out of scope: more than two levels, a save system, and any controls other than the keyboard.",
+      "estimated_duration_s": 8.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "out of scope",
+            "event": "two lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed",
+            "artifactHeading": "Out of scope",
+            "artifactLines": [
+              "More than two levels (exactly two)",
+              "A save system; controls other than the keyboard"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 7.666666666666667
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-11-28T10:19:34.926016+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 7.666666666666667,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 7.666666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 6.037,
+        "trailing_silence": 1.229
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "5. What is in, what is out, what comes first?",
+      "narration_text": "First, I will make a bare web export of this level run, before new level work. It will count if it plays in a browser from start to the dome, and I will record browser and machine.",
+      "estimated_duration_s": 14.8,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "web export",
+            "event": "line 1"
+          },
+          {
+            "at": "It will count",
+            "event": "line 2"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "constructed · planned",
+            "artifactHeading": "First thing to make run",
+            "artifactLines": [
+              "Bare web export of the existing level, before new level work",
+              "Counts if it plays in a browser from start to the dessert dome; browser and machine recorded"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 11.5
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-11-28T10:19:57.396422+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.5,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 11.5,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.877,
+        "trailing_silence": 1.223
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "6. What could sink it?",
+      "narration_text": "No export presets exist, and web export is unverified; some browsers may block audio until the player clicks or presses a key, and effects may perform differently. I will export this level first, log what breaks here, and fall back to macOS if web fails.",
+      "estimated_duration_s": 18.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "No export presets",
+            "event": "brief line 29"
+          },
+          {
+            "at": "log what breaks here",
+            "event": "file heading"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "pitch/FRICTIONAL.md lines 1, 12 at dc70834 · pitch/PROJECT-BRIEF.md line 29 at f34dd20 · planned",
+            "artifactHeading": "What could sink it",
+            "artifactLines": [
+              "# FRICTIONAL — A8 Final Project Pitch Film",
+              "## 2026-11-28",
+              "No export presets exist, and web export behaviour is unverified: browsers block audio until the player interacts, and effects may perform differently. I will export the existing level first, log what breaks in FRICTIONAL.md, and fall back to macOS desktop if web fails."
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 16.533333333333335
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-11-28T10:20:28.449559+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.533333333333335,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 16.533333333333335,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 14.933,
+        "trailing_silence": 1.2
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "7. Why this project?",
+      "narration_text": "Godot, GDScript, shaders, particles and game animation were new to me this semester, after around five years of software development. The verification is in this repo: pins before changes, a fixed failure, and twenty-six runs passing from a fresh clone.",
+      "estimated_duration_s": 16.0,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Godot, GDScript",
+            "event": "tag lines"
+          },
+          {
+            "at": "pins",
+            "event": "fe9a1f0"
+          },
+          {
+            "at": "fixed failure",
+            "event": "5c0fb9a"
+          },
+          {
+            "at": "twenty-six",
+            "event": "line 700"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "git tag -n1 · git log --oneline fe9a1f0, 5c0fb9a · TEST-REPORT.md line 700 at a7",
+            "artifactHeading": "New this semester, verified here",
+            "artifactLines": [
+              "a5              Assignment 5 - Shaders, Materials, …",
+              "a6              FRICTIONAL.md: three A6 entries …",
+              "a7              CSYE 7270 Assignment 7 final submission",
+              "fe9a1f0 A7 behaviour pins, before any clip or wiring …",
+              "5c0fb9a A7 Step 5 hand-off fix A … State test 132/0 at 30/60/144 (was 132/5). …",
+              "… Fresh-clone verification of `41297a2` on 2026-11-18 passed the empty-cache import, all 26 counted runs …"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 16.5
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-11-28T10:20:59.322435+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.5,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 16.5,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 14.869,
+        "trailing_silence": 1.231
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "7. Why this project?",
+      "narration_text": "I chose Jelly Hop because I want to turn the work I have built throughout the course into a finished, playable piece.",
+      "estimated_duration_s": 8.8,
+      "capture": "take1",
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Screen recording of the game window, played by Kiran, title bar cropped: the game draws edge to edge. Burned-in labels sit inside the title-safe inset.",
+        "contrast_regions": [
+          {
+            "label": "footage label",
+            "box": [
+              0.0391,
+              0.0509,
+              0.4021,
+              0.0963
+            ]
+          },
+          {
+            "label": "generated-art notice",
+            "box": [
+              0.0391,
+              0.0991,
+              0.2458,
+              0.1444
+            ]
+          },
+          {
+            "label": "excerpt label",
+            "box": [
+              0.0391,
+              0.1472,
+              0.3271,
+              0.1926
+            ]
+          }
+        ],
+        "contrast_reason": "The game is a dim dinner table by design. The essential text is the three burned-in label lines; each line's region (its box in every frame) is tested instead."
+      },
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/B16.mp4",
+        "source_media": {
+          "file": "takes/Screen Recording 2026-11-28 at 12.08.21 AM.mov",
+          "sha256": "04ab7cb0d966832ee8ed1177d967209dcd4ff095f1906d374d7a2f76de655541",
+          "in_s": 21.75,
+          "out_s": 24.8,
+          "clip_s": 3.05,
+          "hold_s": 5.8,
+          "crop": "crop=1226:690:27:66 (window title bar, edges and rounded bottom corners removed), then scale to 3840x2160",
+          "clip_frames_30fps": 92,
+          "hold_frames_30fps": 115
+        },
+        "labels": [
+          "Played by me · tag a7 · godot --path · screen recording",
+          "take1 · 21.75–24.80 s · SAFE! at the dome",
+          "Held frame"
+        ],
+        "show": [
+          {
+            "at": "0.0s",
+            "event": "SAFE!"
+          },
+          {
+            "at": "1.0s",
+            "event": "press any key to play again"
+          },
+          {
+            "at": "3.05s",
+            "event": "labelled held frame of take1 at 24.80 s, 5.8 s"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 6.9,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 6.9,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 6.187,
+        "trailing_silence": 0.313
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "media",
+        "at": "2026-11-28T02:47:00"
+      }
+    },
+    {
+      "beat_id": "BEND",
+      "act": "closing card",
+      "narration_text": "Keeran Gowda. The repository is walker jellyhop keeran g. The submission will be tagged a8 after the final commit.",
+      "estimated_duration_s": 7.6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Kiran Gowda",
+            "event": "card"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Kiran Gowda",
+            "artifactHeading": "walker-jellyhop-kiran-g",
+            "artifactLines": [
+              "github.com/kirangowda3101/walker-jellyhop-kiran-g",
+              "Submission tag: a8 (to be created after the final commit)"
+            ],
+            "lectureLayout": true,
+            "durationSeconds": 9.0
+          },
+          "rendered": {
+            "out": "media/BEND.mp4",
+            "at": "2026-11-28T10:21:17.770294+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 9.0,
+      "audio_file": "mp3/beat-BEND.mp3",
+      "render_duration_s": 9.0,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 7.381,
+        "trailing_silence": 1.219
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BEND.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-28T02:47:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+$ cd ~/Documents/brutalist.art && ./art godot-gamedev --check ~/Documents/jellyhop-a8-film-work/film --game ~/Documents/jellyhop-a8-film-work/run-copy-a7/godot
+# run 2026-11-28T10:47:52Z
+Godot gamedev evidence FAIL: [Errno 2] No such file or directory: '/Users/kiran/Documents/jellyhop-a8-film-work/film/gamedev-evidence.json'
+# exit 1
