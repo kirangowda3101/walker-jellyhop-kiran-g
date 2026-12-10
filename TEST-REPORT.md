@@ -1001,3 +1001,13 @@ Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-l
 | L on Level 1's win screen loads Level 2; N only mutes; Enter replays | Kiran | **PENDING** |
 | Fresh-clone walkthrough (clone, import, run the game, both teach projects and every check) | Kiran | **PENDING** |
 | Learner tryout (objective 4, the learner's explanation) | Kiran | **PENDING** |
+
+### A9 human checks: gameplay pass 1 (Kiran, 2026-12-10, revision 04886aa, Godot 4.7.2, Compatibility, macOS)
+| Check | Result | Kiran's observation (summary; full text in sessions/a9/A9-HUMAN-RECORD.md) |
+|---|---|---|
+| Debug visualization (HUMAN CHECK) | PASS | Fn + F3 shows bands, states, aim, cooldown and the tracking line; entering blue gives Track and the yellow line, leaving gives Idle |
+| In play, Level 1 boundaries (HUMAN CHECK) | PASS | fixed-rhythm forks; N mutes music only and restores it; Esc freezes and resumes; win text unchanged; Enter restarts; L loads Level 2 |
+| In play, Level 2 scenarios (HUMAN CHECK) | PASS | warning clear without debug, enough time to dodge; pause freezes warning and tick counter; crossing right after the rise works; neighbouring warnings distinguishable; respawn protected, then a brief rest |
+| Not observed in pass 1 | PENDING | movement feel, F3 in the Level 1 intro, aim 1 to 6, rim targeting, plate 3 rim, Level 2 win screen |
+| Fresh-clone walkthrough (HUMAN CHECK) | PENDING | |
+| Tryout (HUMAN CHECK) | PENDING | |

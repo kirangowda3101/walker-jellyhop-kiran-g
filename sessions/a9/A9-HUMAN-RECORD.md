@@ -135,3 +135,31 @@ Tutorial change made because of the tryout: ______ (commit ______)
 ## 9. Notes for FRICTIONAL.md (your words, any time)
 
 What I tried · what happened · what I checked or changed · what the AI did vs what I did · unresolved questions:
+
+---
+
+## Gameplay pass 1: Kiran, 2026-12-10, revision 04886aa (Kiran's observations, transcribed into this sheet by Claude at his request)
+
+### Level 1 (main.tscn, F5)
+- Forks warn, descend, and rise without approaching; no visual problems noticed.
+- N mutes music while fork sounds remain audible; pressing N again restores music.
+- Esc freezes the forks; resuming continues them.
+- The win screen shows "SAFE!" and "press any key to play again."
+- N toggles the music indicator without restarting.
+- Enter restarts Level 1.
+- L loads Level 2, confirmed by enabling its AI debug overlay.
+
+### Level 2 (debug view and scenarios)
+- Fn + F3 shows the bands, states, aim, cooldown, and tracking line.
+- Entering blue produces Track and a yellow line; leaving returns Idle and removes it.
+- Repeated attacks continued after retreat. The warning was clear without debug and allowed enough time to dodge.
+- Pausing during Telegraph froze the warning and tick counter; both continued afterward.
+- I dodged and successfully crossed immediately after the fork rose.
+- Neighbouring warnings were distinguishable; repeated crossings revealed no confusing labels, unexpected hits, or visual problems.
+- After getting hit, I respawned on the same plate and could move normally. Re-forming was protected, followed by a brief rest before another warning.
+
+### Not observed in this pass (still PENDING)
+Rows 2.1 (movement feel), 2.3 (F3 during the Level 1 intro), 3.3 (aim count 1 to 6), 4.4 (rim targeting, 125 px), 4.5 (plate 3 rim: track without telegraph), 4.9 (Level 2 win screen).
+
+### Problems found (section 5)
+None reported in this pass. Note: on this Mac the debug toggle needed Fn + F3.
