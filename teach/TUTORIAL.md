@@ -141,7 +141,7 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60
 
 **About this scene's setup (scripted scaffolding):** so this exercise works even if Exercise 1 isn't finished, a scripted rig gets the fork to Telegraph. It is **not** part of the technique and not Exercise 1's answer:
 - it enters Track only once the jelly is in the **orange** band (dx ≤ 125), not the blue one;
-- it reaches Telegraph 5 ticks later, which lands on the same tick as Exercise 1's rule;
+- it reaches Telegraph 5 ticks later, which lands on the same tick as Exercise 1's rule when the jelly walks straight in and stays;
 - `aim` stays **0/6** on screen;
 - a yellow `scripted setup` tag shows while the rig is in control.
 
@@ -235,7 +235,7 @@ Keep the check's expected result intact while fixing your implementation. A smal
   - `b.enter(Brain.IDLE)`;
   - `b.cooldown = REST_TICKS` set after `enter`;
   - in the Idle branch, a guard `if b.ticks < b.cooldown: return`.
-- **Check it by eye:** run the Exercise 1 scene (F6) and stand inside the blue band but outside the orange one. You should see `TRACK tick` count to 120, then `IDLE tick 0 … cooldown 30`, then TRACK again when `tick` reaches 30.
+- **Check it by eye:** run the Exercise 1 scene (F6) and stand inside the blue band but outside the orange one. You should see `TRACK tick` count up to 119, then, on the next tick, `IDLE tick 0 … cooldown 30`, then TRACK again when `tick` reaches 30.
 - **Check the old rules still hold:** rerun `check_detection.gd`. It should still pass, because the check's longest Track lasts 44 ticks before its Telegraph. With the timeout at 40 it would fail; with 120 it passes (we verified both).
 
 A lost-track timeout lets a character stop watching a target that stays nearby without committing to an attack. Here it creates another timing decision: the player can wait outside the strike band until the fork gives up, then use the short rest to move. The 30-tick rest matters because otherwise a jelly still inside detection would be tracked again immediately.
