@@ -62,6 +62,15 @@ Telegraph starts at tick 0 and occupies ticks 0 through 71. Stab begins at tick 
 
 ## 2. Getting started
 
+Before you run any command, open Terminal and go to the folder you cloned. For example:
+
+```sh
+cd ~/Desktop/a9-fresh
+pwd
+```
+
+`pwd` should print that folder's path. Every command in this tutorial runs from there.
+
 From the repository root, once per fresh clone:
 
 ```sh
@@ -246,7 +255,7 @@ This is an extension to the original rules, so judge both its visible effect and
 
 ## 9. See it in the real game
 
-- **Level 2** of Jelly Hop uses this state machine for its forks. Open `godot/` in Godot, open `res://game/level2.tscn` and press **F6**. Press **F3** for the AI debug view: bands, state, ticks, aim, cooldown, and a line to the jelly while tracking.
+- **Level 2** of Jelly Hop uses this state machine for its forks. Open `godot/` in Godot, open `res://game/level2.tscn` and press **F6**. Press **F3** (on the tested Mac laptop, **Fn + F3** was needed) for the AI debug view: bands, state, ticks, aim, cooldown, and a line to the jelly while tracking.
 - **From Level 1:** finish Level 1, and on the win screen press **L** to load Level 2. This shortcut isn't shown on screen, on purpose, so Level 1's screen stays exactly as it was.
 - Level 1's forks keep their original fixed rhythm.
 

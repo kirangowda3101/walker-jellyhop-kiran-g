@@ -174,3 +174,5 @@ None reported in this pass. Note: on this Mac the debug toggle needed Fn + F3.
 - Setup difficulty: I needed help identifying the correct Terminal window and working folder.
 - Learner edits stayed in the scratch clone and were not committed or pushed.
 - This was assisted; the independent learner tryout remains PENDING.
+
+Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Terminal-location step (cd to the cloned folder, verify with pwd) at the start of "Getting started", and an Fn + F3 note beside the debug shortcut. This is the inspect-and-revise cycle (checklist 4.9), driven by the setup observation above and by gameplay pass 1.

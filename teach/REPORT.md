@@ -123,3 +123,8 @@ The predictions are Kiran's (CHANGE-BRIEF.md §6). The observed columns are fill
 The "where a check would show it" column records only which check is designed to catch each mistake; three of those mistakes were reproduced as typical wrong answers (`teach/DEBUGGING.md` C1–C3). That is evidence about the checks, not about learners.
 
 **Every effectiveness claim is predicted until a real tryout is recorded.** No learner has used the tutorial or the exercises yet.
+
+### Fresh-clone walkthrough observations (assisted, 2026-12-10)
+- None of the five predicted learner challenges could be tested properly, because the walkthrough was assisted. They stay to be compared against the real tryout (PENDING).
+- **Not predicted:** a setup problem. The tutorial didn't say which Terminal and folder to run the commands from. Fixed in TUTORIAL.md ("Getting started": cd to the cloned folder, then pwd). Also not predicted: Fn + F3 was needed on the tested Mac laptop (noted beside the shortcut).
+- The assisted run of all three exercises from the clone passed (8/0, 6/0, 7/0; logs/a9-walkthrough-assisted_*), so the tutorial's commands, paths and expected outputs are correct as written.

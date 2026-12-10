@@ -1062,3 +1062,10 @@ Chosen by Kiran from his r0 verdict, edited by the agent (`sessions/a7/session-7
 Kiran's r1 captures: 36 fixture frames, all checks passed. His r1 verdict in TUNING.md says the two were barely distinguishable at normal speed, and that in stills r1 looks slightly flatter and holds at rig 2 and 4, with feet planted, no seam and the same IDLE spot. He kept r1. Revision 3 records lower height 0.55 at frames 2 and 4, UpperPivot y −11.077, and a deepest squash of about 43 px, with the timing unchanged. Claude's comparison of r1 was written afterwards, in this session (TUNING.md).
 
 **Kiran:** I could barely tell the versions apart at normal speed, but r1 looked slightly flatter at frames 2 and 4 in Preview. I kept it because the squash was a little clearer in those frames, the seam stayed clean, and Jelly returned to IDLE in the same spot.
+
+## A9: fresh-clone walkthrough finding and tutorial revision (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
+- **What I tried:** I followed teach/TUTORIAL.md exactly, from a fresh GitHub clone of b925fd4 in ~/Desktop/a9-fresh.
+- **What happened:** I needed help working out which Terminal window and folder to run the tutorial's commands in, because the setup section didn't say. In gameplay pass 1, the debug toggle also needed Fn + F3 on my Mac laptop.
+- **What I checked:** with that resolved, the imports worked; the untouched Exercise 1 starter failed 4/4 as the tutorial says; and with assistance, Exercises 1-3 passed (8/0, 6/0, 7/0). The walkthrough was assisted, so it is not the learner tryout.
+- **What I changed:** I approved two tutorial fixes: a "go to the cloned folder first" step with cd and pwd at the start of Getting started, and an Fn + F3 note beside the debug shortcut. Claude proposed and applied the wording; I approved it.
+- **Still open:** whether a real learner hits other setup problems. The tryout is pending.
