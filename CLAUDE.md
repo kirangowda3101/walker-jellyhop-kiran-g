@@ -4,6 +4,8 @@
 
 ## Project context
 
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
+
 - **Engine:** Godot 4.7.2.stable.official.ed1daf0bf (README.md line 13; CHANGE-BRIEF.md line 5; `evidence/a7-baseline/import.txt` line 1). `godot/project.godot` line 15: `config/features=PackedStringArray("4.7", "GL Compatibility")`.
 - **Renderer:** Compatibility: `renderer/rendering_method="gl_compatibility"` and `.mobile` the same (`godot/project.godot` lines 32–33). Viewport 1280 × 720, stretch `canvas_items` (lines 19–21).
 - **Clip `scoot`** (looping): Sprite2D cell route. `FacingPivot/Scoot/ScootSprite` (Sprite2D, `hframes = 2`, `vframes = 1`) shows `godot/assets/art/CHAR-SCOOT-SHEET.png`, packed from CHAR-SCOOT-A/B by `godot/tools/make_scoot_sheet.gd`. One discrete track on `:frame`. Resource `godot/animations/scoot.tres` (CHANGE-BRIEF.md lines 11, 25, 27, 45, 64, 68; `player_visuals.tscn` lines 20–29).
@@ -67,8 +69,10 @@
 
 ## Project context (A9)
 
+For A9, CHANGE-BRIEF.md (with Revisions 1 and 2) governs scope; older sections are historical.
+
 - **Physics:** 60 ticks/s, stated in `godot/project.godot` (`[physics]` `common/physics_ticks_per_second=60`). Every A9 rule test asserts `Engine.physics_ticks_per_second == 60` first (`godot/tests/a9_base.gd`, `_main()`).
-- **Wrapper (A9 handout version, replaced by Kiran):** `GODOT_PROJECT=<dir> ./scripts/run-test.sh <test>.gd <fps|realtime> [timeout]`. The project path comes from `GODOT_PROJECT`, default `godot` (`scripts/run-test.sh:5`); the log is `logs/<project>_<test>_<rate>.log`, so game runs write `logs/godot_<test>_<rate>fps.log` (`scripts/run-test.sh:12`). It still exits 1 on `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (`scripts/run-test.sh:15`).
+- **Wrapper (A9 handout version, replaced by Kiran):** arguments are the test file, the rate (an fps number or `realtime`) and an optional timeout in seconds; the environment variable `GODOT_PROJECT` picks the project, for example `GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_detection.gd 60`. The project path comes from `GODOT_PROJECT`, default `godot` (`scripts/run-test.sh:5`); the log is `logs/<project>_<test>_<rate>.log`, so game runs write `logs/godot_<test>_<rate>fps.log` (`scripts/run-test.sh:12`). It still exits 1 on `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (`scripts/run-test.sh:15`).
 - **Technique:** REACTIVE mode in `godot/features/fork/fork.gd` (CYCLE path unchanged); tuning block `AI_*` and `L2_*` in `godot/game/slice_tuning.gd`; `level` on `godot/game/session.gd` (1 = Level 1 as at a8); Level 2 scene `godot/game/level2.tscn`; debug view `godot/features/fork/ai_debug_view.gd` (F3, Level 2 only).
 - **A9 rule tests** (repository root; CHANGE-BRIEF.md §4.2, §4.5; shared harness `godot/tests/a9_base.gd`):
   ```sh
@@ -83,13 +87,16 @@
   ./scripts/run-test.sh test_a9_level1.gd 60      # R9, with every earlier suite at its pinned rate (godot/tests/test_a9_level1.gd)
   ./scripts/run-test.sh test_a9_harmless.gd 60    # R10 (godot/tests/test_a9_harmless.gd)
   ./scripts/run-test.sh test_a9_debug.gd 60       # R11 (godot/tests/test_a9_debug.gd)
-  ./scripts/run-test.sh test_a9_rates.gd 30       # RR, also at 144 (godot/tests/test_a9_rates.gd)
+  ./scripts/run-test.sh test_a9_rates.gd 30       # RR at 30 fps (godot/tests/test_a9_rates.gd)
+  ./scripts/run-test.sh test_a9_rates.gd 144      # RR at 144 fps (godot/tests/test_a9_rates.gd)
   ```
   Every rule test's second check, `brief-values-pinned`, pins the tuning block to the brief's literal values (220, 125, 6, 72, 48, 7, 18, 17) (`godot/tests/a9_base.gd`, `_main()`). Logs: `logs/godot_test_a9_<rule>_<rate>fps.log`.
 - **A9 cost (supplemental, not counted; CHANGE-BRIEF.md §4.7, Revision 1):** three fresh processes, one wrapper call each, then copy the log, because the wrapper overwrites it:
   ```sh
-  ./scripts/run-test.sh cost_ai.gd 60 300   # godot/tests/cost_ai.gd; fixture godot/tests/cost_ai_fixture.gd
-  cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run<N>.log   # N = 1, 2, 3
+  # godot/tests/cost_ai.gd; fixture godot/tests/cost_ai_fixture.gd
+  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run1.log
+  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run2.log
+  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run3.log
   ```
   Each run writes `evidence/cost-ai-<unix time>.json`. The primary measure is wall time per frame, since the engine monitors read 0 headless (`godot/tests/cost_ai.gd` header).
 - **Teaching projects (CHANGE-BRIEF.md §5):** `teach/starter/` and `teach/solution/`, each a standalone Godot 4.7 project (its own `project.godot`, Compatibility renderer, `physics/common/physics_ticks_per_second=60`). The checks in `teach/<project>/tests/` (`check_base.gd`, `check_detection.gd`, `check_telegraph.gd`, `check_recovery.gd`) are byte-identical in both projects. Learner code: `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd`, `ex3_recover/ex3_your_code.gd`, the only files that differ apart from `project.godot`'s name. From the repository root:
@@ -107,12 +114,15 @@
 
 - CHANGE-BRIEF.md §2, §3, §5, §6 and the last answer in §8, and the prose of `teach/TUTORIAL.md`, are Kiran's. Agents do not edit them.
 - `scripts/run-test.sh` is the A9 handout version, replaced by Kiran; agents never edit it (AGENTS.md).
+- **Protections (CHANGE-BRIEF.md §4.4):** existing player behaviour (movement, collision, input handling and existing input actions), the A5 shaders, the A6 effects and the A7 animation stay unchanged; their source files are not edited. The only input additions are `toggle_ai_debug` (F3) and the L key on Level 1's win screen (Revision 1). Every earlier test stays unchanged: earlier tests are never edited, weakened or deleted, and every earlier suite keeps its baseline counts (R9).
 
 ## Current change
 
 @CHANGE-BRIEF.md
 
 ## Ownership
+
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
 
 - Every file in `godot/shaders/` is hand-written by Kiran, except `standard_generated.gdshader` and `particles_generated.gdshader` (both generated by Godot, saved by Kiran exactly as generated; `particles_generated.gdshader` is a copy of LandPuff's process material converted for A6 Step 6 and is not used by the game). No agent creates, edits, reformats or "fixes" any file there. If a shader has an error, report the error text and the line, and stop.
 - Clips live as saved resources in `godot/animations/` (`scoot.tres`, `land.tres`) or in the scene that owns them (`player_visuals.tscn`). Keys, tracks, length, step and loop mode are authored in those files. They are never built, keyed or modified in code at runtime: no `Animation.new()`, `track_insert_key()` or `add_animation_library()` in game or preview scripts. Read-only checks may load and inspect them.
@@ -121,6 +131,8 @@
 - A6 effect settings stay in `godot/effects/*.tscn`. `effects_driver.gd` stays as it is.
 
 ## One authority
+
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
 
 Exactly one writer per animated node and property. Never add a second writer to a node that already has one: no script assignment, Tween, second AnimationPlayer, AnimationTree, method track or `RESET` clip on these targets (brief lines 49–51, 73, 83, 141).
 
@@ -139,6 +151,8 @@ The new visual layer only reads gameplay state (`pose`, `land_ticks`, `just_land
 
 ## Godot 4 names
 
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
+
 - Use Godot 4.7.2 names: `AnimationPlayer`, `AnimationMixer`, `AnimationLibrary`, `Animation`, `Sprite2D` (`hframes`, `vframes`, `frame`, `region_enabled`, `region_rect`), `Node2D`.
 - Loop: `Animation.loop_mode` with `Animation.LOOP_NONE` / `LOOP_LINEAR`, never a boolean `loop`. Speed: `speed_scale`, never `playback_speed`. Callback: `callback_mode_process` with `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`, never `playback_process_mode`.
 - Update modes: `Animation.UPDATE_DISCRETE` / `UPDATE_CONTINUOUS` via `value_track_set_update_mode()`. Frame sprites are `Sprite2D`; never `AnimatedSprite` (Godot 3), and `AnimatedSprite2D`/`SpriteFrames` are excluded by the brief (line 83).
@@ -146,12 +160,16 @@ The new visual layer only reads gameplay state (`pose`, `land_ticks`, `just_land
 
 ## Out of scope
 
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
+
 - Gameplay: movement, input, jump buffer and coyote, collision boxes and layers, `choose_pose()` (its order, conditions and return values), `LAND_TICKS`, `SCOOT_FRAME` and every other value in `slice_tuning.gd` and `tuning.gd`.
 - In `player.gd`, everything except the visual setup and the pose-to-visual mapping (brief line 102). `session.gd`, `fork.gd`, the HUD, sound and music, other level objects.
 - The A5 shaders and materials, the A6 effects and driver, all source art and `.import` files other than the new sheet's, every existing test and its expected counts, and `scripts/run-test.sh`.
 - Anything the brief does not name: no extra clips, AnimationTree, blend or state machine, bones or Skeleton2D, rotation, lag, overshoot, new gameplay windows, or keys on gameplay values.
 
 ## Unconfirmed
+
+Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
 
 - **A headless run draws nothing:** not shown by any file in the repository. Headless runs do advance clips and read their structure (the A7 logs above). The A6 cost run reported the driver as `opengl3` (TEST-REPORT.md line 589); `logs/probe_headless_*fps.log` line 21 shows a `servers/rendering/dummy` frame in a stack trace. Neither shows whether anything is drawn.
 - **Pause, then SCOOT on the first enabled tick after LAND:** keeps the plain seek; no test covers it (CHANGE-BRIEF.md Revision 2, third paragraph).
