@@ -27,6 +27,10 @@ window/stretch/mode="canvas_items"
 2d_physics/layer_4="Hazard"
 2d_physics/layer_5="Goal"
 
+[physics]
+
+common/physics_ticks_per_second=60
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

@@ -65,6 +65,33 @@
   - The embedded library referencing external `.tres` clips reloads from an empty import cache: fresh-cache worktree M4, land 135/0 and scoot 62/0 (TEST-REPORT.md line 740; `evidence/a7-mutations/M4_*`; `c19f966`).
   - Behaviour pins committed before wiring: `test_a7_pins.gd`, 31/0 at 30, 60 and 144 in `fe9a1f0`; PINDIGESTs unchanged after `74fe4b5`, `5c0fb9a`, `167f3ab`, `9ada865` per those commit messages (TEST-REPORT.md lines 705–707). Pinned physics timing: touchdown 892, LAND and low box 892–899, IDLE 900 (line 705).
 
+## Project context (A9)
+
+- **Physics:** 60 ticks/s, stated in `godot/project.godot` (`[physics]` `common/physics_ticks_per_second=60`). Every A9 rule test asserts `Engine.physics_ticks_per_second == 60` first (`godot/tests/a9_base.gd`, `_main()`).
+- **Wrapper (A9 handout version, replaced by Kiran):** `GODOT_PROJECT=<dir> ./scripts/run-test.sh <test>.gd <fps|realtime> [timeout]`. The project path comes from `GODOT_PROJECT`, default `godot` (`scripts/run-test.sh:5`); the log is `logs/<project>_<test>_<rate>.log`, so game runs write `logs/godot_<test>_<rate>fps.log` (`scripts/run-test.sh:12`). It still exits 1 on `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (`scripts/run-test.sh:15`).
+- **Technique:** REACTIVE mode in `godot/features/fork/fork.gd` (CYCLE path unchanged); tuning block `AI_*` and `L2_*` in `godot/game/slice_tuning.gd`; `level` on `godot/game/session.gd` (1 = Level 1 as at a8); Level 2 scene `godot/game/level2.tscn`; debug view `godot/features/fork/ai_debug_view.gd` (F3, Level 2 only).
+- **A9 rule tests** (repository root; CHANGE-BRIEF.md §4.2, §4.5; shared harness `godot/tests/a9_base.gd`):
+  ```sh
+  ./scripts/run-test.sh test_a9_detection.gd 60   # R1  (godot/tests/test_a9_detection.gd)
+  ./scripts/run-test.sh test_a9_aim.gd 60         # R2  (godot/tests/test_a9_aim.gd)
+  ./scripts/run-test.sh test_a9_commit.gd 60      # R3  (godot/tests/test_a9_commit.gd)
+  ./scripts/run-test.sh test_a9_strike.gd 60      # R4  (godot/tests/test_a9_strike.gd)
+  ./scripts/run-test.sh test_a9_cooldown.gd 60    # R5  (godot/tests/test_a9_cooldown.gd)
+  ./scripts/run-test.sh test_a9_events.gd 60      # R6  (godot/tests/test_a9_events.gd)
+  ./scripts/run-test.sh test_a9_respawn.gd 60     # R7  (godot/tests/test_a9_respawn.gd)
+  ./scripts/run-test.sh test_a9_freeze.gd 60      # R8  (godot/tests/test_a9_freeze.gd)
+  ./scripts/run-test.sh test_a9_level1.gd 60      # R9, with every earlier suite at its pinned rate (godot/tests/test_a9_level1.gd)
+  ./scripts/run-test.sh test_a9_harmless.gd 60    # R10 (godot/tests/test_a9_harmless.gd)
+  ./scripts/run-test.sh test_a9_debug.gd 60       # R11 (godot/tests/test_a9_debug.gd)
+  ./scripts/run-test.sh test_a9_rates.gd 30       # RR, also at 144 (godot/tests/test_a9_rates.gd)
+  ```
+- **Teaching projects (CHANGE-BRIEF.md §5; Checkpoint 5, not built yet):** `teach/starter/` and `teach/solution/`, each a standalone Godot project. Checks: `GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60`, likewise `check_telegraph.gd` and `check_recovery.gd`, and the same three with `GODOT_PROJECT=teach/solution` (`scripts/run-test.sh:5`). The starter must fail each on an assertion; the solution must pass all three.
+
+## Ownership (A9)
+
+- CHANGE-BRIEF.md §2, §3, §5, §6 and the last answer in §8, and the prose of `teach/TUTORIAL.md`, are Kiran's. Agents do not edit them.
+- `scripts/run-test.sh` is the A9 handout version, replaced by Kiran; agents never edit it (AGENTS.md).
+
 ## Current change
 
 @CHANGE-BRIEF.md
