@@ -163,3 +163,14 @@ Rows 2.1 (movement feel), 2.3 (F3 during the Level 1 intro), 3.3 (aim count 1 to
 
 ### Problems found (section 5)
 None reported in this pass. Note: on this Mac the debug toggle needed Fn + F3.
+
+## Assisted fresh-clone walkthrough — 2026-12-10
+
+- Clone: ~/Desktop/a9-fresh, GitHub revision b925fd4.
+- Both tutorial import commands completed without errors.
+- Untouched Exercise 1: 8 checks, 4 passed, 4 failed on assertions.
+- With implementation assistance: Exercise 1 passed 8/8; Exercise 2 passed 6/6; Exercise 3 passed 7/7. No script errors appeared.
+- Evidence: logs/a9-walkthrough-assisted_check_detection_60fps.log, logs/a9-walkthrough-assisted_check_telegraph_60fps.log, logs/a9-walkthrough-assisted_check_recovery_60fps.log.
+- Setup difficulty: I needed help identifying the correct Terminal window and working folder.
+- Learner edits stayed in the scratch clone and were not committed or pushed.
+- This was assisted; the independent learner tryout remains PENDING.

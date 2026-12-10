@@ -1011,3 +1011,11 @@ Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-l
 | Not observed in pass 1 | PENDING | movement feel, F3 in the Level 1 intro, aim 1 to 6, rim targeting, plate 3 rim, Level 2 win screen |
 | Fresh-clone walkthrough (HUMAN CHECK) | PENDING | |
 | Tryout (HUMAN CHECK) | PENDING | |
+
+### A9 assisted fresh-clone walkthrough — 2026-12-10
+
+Clone revision: b925fd4. Both imports succeeded. Untouched Ex1 failed on assertions as expected (4 PASS, 4 FAIL). Assisted implementations passed Ex1 8/8, Ex2 6/6 and Ex3 7/7, with no script errors.
+
+Evidence: logs/a9-walkthrough-assisted_check_*_60fps.log and sessions/a9/A9-HUMAN-RECORD.md.
+
+Finding: identifying the correct Terminal and working directory required help. Independent learner tryout: PENDING.
