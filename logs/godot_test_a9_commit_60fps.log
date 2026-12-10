@@ -665,7 +665,7 @@ PASS R3-D-splat-elsewhere-stab-starts-exactly-72-ticks-after-telegraph: Telegrap
 SCENARIO D-splat-elsewhere fork=2 telegraph=523 first_out=12 back_in=none stab=595 state_at_stab=REFORM
 PASS R3-D-splat-elsewhere-scenario: the session is in SPLAT or REFORM at the Stab start
 A9 COMMIT: 20 checks / 0 failures
-WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

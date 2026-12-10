@@ -392,7 +392,7 @@ class E2_FearFSM(Scene):
         self.play(LaggedStart(*[FadeIn(b, shift=DOWN * 0.3) for b in blocks], lag_ratio=0.25), run_time=1.4)
         lab3 = T("three states", 40).next_to(blocks, DOWN, buff=0.45)
         self.play(FadeIn(lab3), run_time=0.5)
-        cap = T("per Orkin, GDC 2006", 32, color=INK).to_corner(DL, buff=0.55)
+        cap = T("per Orkin, GDC 2006", 32, color=INK).move_to([-4.1, -2.8, 0])   # fixed: inside the ±6.2 × ±3.3 safe area (Gate B, session 07)
         self.play(FadeIn(cap), run_time=0.4)
         until(self, "planner")
         sheet = paper(0.4, 2.0, w=3.0, h=1.5, tilt=0.0)
@@ -449,4 +449,49 @@ class E4_Exercises(Scene):
             c = check(crates[i].get_center()[0] + 0.1, crates[i].get_top()[1] + 0.7, 0.32)
             self.play(Create(c), run_time=0.55)
             self.wait(0.3)
+        finish(self)
+
+
+# ═════════════════════════════ A9 Close scenes (session 07, 2026-12-10) ═════════════════════════════
+# Same cast as E4: open kraft crates are "work", ink checks are passing checks, paper sheets are written work.
+
+class K1_ProveJudge(Scene):
+    """What the checks prove (left crate, checks land) and what they can't (right crate stays open: people judge)."""
+    def construct(self):
+        crates = VGroup()
+        for i in range(2):
+            back, front = Iso(-3.9 + i * 5.2, -1.2, 0.8).open_box(0, 0, 0, 1.5, 1.5, 0.9)
+            crates.add(VGroup(back, front))
+        self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.3) for c in crates], lag_ratio=0.3), run_time=1.2)
+        labs = VGroup(*[T(s, 40).next_to(crates[i], DOWN, buff=0.4) for i, s in enumerate(["checks prove", "eyes judge"])])
+        self.play(LaggedStart(*[FadeIn(l) for l in labs], lag_ratio=0.25), run_time=0.8)
+        until(self, "tick by tick")
+        for j in range(3):
+            c = check(crates[0].get_center()[0] - 0.7 + j * 0.75, crates[0].get_top()[1] + 0.7, 0.28)
+            self.play(Create(c), run_time=0.5)
+            self.wait(0.2)
+        until(self, "What they can")
+        ring = Circle(radius=0.42, color=INK, stroke_width=6).move_to([crates[1].get_center()[0], crates[1].get_top()[1] + 0.85, 0])
+        self.play(GrowFromCenter(ring), run_time=0.6)
+        finish(self)
+
+
+class K4_HumanAI(Scene):
+    """Who did what: Kiran's crate (decisions, the learner, objectives) and Claude Code's crate (code, tests, drafts)."""
+    def construct(self):
+        crates = VGroup()
+        for i in range(2):
+            back, front = Iso(-3.9 + i * 5.2, -1.2, 0.8).open_box(0, 0, 0, 1.5, 1.5, 0.9)
+            crates.add(VGroup(back, front))
+        self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.3) for c in crates], lag_ratio=0.3), run_time=1.2)
+        labs = VGroup(*[T(s, 40).next_to(crates[i], DOWN, buff=0.4) for i, s in enumerate(["Kiran", "Claude Code"])])
+        self.play(LaggedStart(*[FadeIn(l) for l in labs], lag_ratio=0.25), run_time=0.8)
+        until(self, "Kiran decided")
+        for j in range(2):
+            sheet = paper(crates[0].get_center()[0] - 0.45 + j * 0.9, crates[0].get_top()[1] + 0.95, w=0.8, h=1.0, tilt=0.0)
+            self.play(FadeIn(sheet, shift=DOWN * 0.3), run_time=0.5)
+        until(self, "Claude Code wrote")
+        for j in range(2):
+            sheet = paper(crates[1].get_center()[0] - 0.45 + j * 0.9, crates[1].get_top()[1] + 0.95, w=0.8, h=1.0, tilt=0.0)
+            self.play(FadeIn(sheet, shift=DOWN * 0.3), run_time=0.5)
         finish(self)

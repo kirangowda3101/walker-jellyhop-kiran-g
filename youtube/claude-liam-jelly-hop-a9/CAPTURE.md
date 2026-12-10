@@ -101,3 +101,64 @@ Every capture here is **scripted input** through the real game loop, not a human
 A live recording is still possible: run `bash youtube/claude-liam-jelly-hop-a9/capture/try_terminal.sh` in Terminal.
 
 **Not done (by instruction):** no TTS, no `beat_sheet.json`, no `coverage.json` with times, no render.
+
+## Session 07: draft cut (sessions 07 and 08, 2026-12-10)
+
+**DRAFT — pending human observations. Not final, not for upload.** Built by Claude Code with the godot-waikthrough skill in walker mode, show-tell drawings for Explain and Close, and the your-turn closing block. Session 07 stopped on a usage limit after the first Gate V run; session 08 resumed from there. The reel is outside git: `/Users/kiran/Documents/jellyhop-a9-film-work/film-20261210/`. Its text records are copied to `draft/` here (beat sheet, coverage, clip record, fact check, shot list, prompts, QC reports). No media is in git.
+
+**The file:** `/Users/kiran/Documents/jellyhop-a9-film-work/film-20261210/exports/landscape/claude-liam-jelly-hop-a9-DRAFT-pending-human.mp4`
+- 207,047,844 bytes; **557.567 s (9:17.6)**; 3840 × 2160; 30 fps; h264 yuv420p; AAC 48 kHz stereo.
+- SHA-256 `6e1e3392242a325a73fe2d605c43af11175367547f3105ec4b01f65b5cf48cd3`.
+- Game revision shown: `18a5abc`, build_id `3a4dc17f…d4a3` (the session 06 takes, unchanged).
+
+**Measured segment lengths** (from `draft/beat_sheet.json`; 36 beats):
+
+| Segment | Beats | Length |
+|---|---|---|
+| Walker opening + summary | B00, B01, B01P | 0:41.4 |
+| Explain | E1–E4 | 1:17.9 |
+| **Show** (longest) | S1–S6, C1, C1R, C2, C2R, C3, C3R, C4, C4R, C5, C6 | **4:04.1** |
+| Try | T1–T4 | 0:58.2 |
+| Close | K1, K2, K3, K4, K4P, K5 | 1:26.0 |
+| Verdict → Your Turn → outro | BVDT, BHTF, BOUT | 0:49.9 |
+| **Total** | | **9:17.6** (limit 15:00) |
+
+The beat sheet's 30 planned beats became 36. C1–C4 are each split into a code card and its result footage (CnR) at a sentence boundary, with no words changed. Three PENDING slots were added: B01P, K4P, and the 8 s of silence inside BVDT.
+
+**Narration:** local Kokoro `am_onyx` ("Liam, in for Bear"), $0.00. 32 voiced beats, every SCRIPT.md line that is not PENDING, copied verbatim. **Not voiced, by rule:** B01's playtest line, K2, K3, K4's own words, and BVDT's playtest and tryout results. Each has a visible card or verdict line, "PENDING: narration after Kiran's checks", and silence of its planned length: B01P 5 s, K2 20 s, K3 15 s, K4P 8 s, BVDT 8 s. No words were written for them.
+
+**Pictures:**
+- E1–E4, K1, K4: Manim at 3840 × 2160 by `./art run`. Gate A, Gate W and Gate B are clean for all six. E2's caption first failed strict Gate B (outside the safe area) and was moved inside.
+- Twelve Remotion beats: B00, B01, C1–C6, BVDT, BHTF, BOUT.
+- Footage from the session 06 takes, checked against `take.sha256` first. Each take is shown at real speed (every second engine frame), then as a labelled replay (every engine frame, 1/2–1/16 speed), then as a labelled held frame. Each clip is exactly its beat's frame count, so it plays at ratio 1.000000 and the compiler reported no retiming. The tool is `tools/make_timeline.py`.
+- S4 carries the editorial **"Level 2" film caption** (a cream serif card marked "film caption — not part of the game") from take frame 661. Then it cuts to an excerpt and a replay of take S1 (Level 2, F3 on: TRACK at tick 85, TELEGRAPH at tick 108). The game's HUD is unchanged.
+
+**Defects found and fixed (session 08), after Gate V run 1 (6 BLOCKER, 3 MAJOR; `draft/qc/gate-v-run1-REPORT.md`):**
+1. **Black frames.** Every take ends with 5 dark frames after the driver's last sampled row (luma 24 against about 80). S1–S6 had them in their ranges, and S2's held frame was one of them. The ranges now end at the last sampled frame, a guard stops on any dark frame, and S1–S6 were re-cut at the same durations.
+2. **T1–T3 edge-bleed.** The session 06 terminal stills put text outside the 5% title-safe inset. They are now scaled to 88% onto their own background colour, with nothing cropped.
+3. **S4 caption region.** The caption was declared as a contrast region for the whole beat, but it is on screen only in the Level 2 frames. The region is now recorded in `clips.json` (`caption_box_4k`) and checked by eye: ink on cream.
+4. **Run 2: T2 low contrast** (0.29 < 0.30). T2 was redrawn by `capture/try_reconstruct.py` with an opt-in brighter palette (`A9_TRY_BRIGHT=1`), from the same transcript (SHA-256 `fad0a6e2…55df`) with the same 27 lines. The new still is `media/try/T2-reconstruction-s08.png`, SHA-256 `d9dec68f2e8bfdc1cb03a0c971177b4216559aeaf2f5511eee370b6a631a5ba8`. The session 06 PNGs are unchanged.
+
+The replaced clips are kept in the reel's `_superseded/s07/`. Two compatibility notes:
+- `art run`'s own review compile refuses beats whose audio file is shorter than the beat. These beats carry lead and tail padding in the master, as A7's did. So the review cut and Gate V were run with the explicit master: `compile.py --review --fps 30 --audio audio/master.wav`. The compiler's default of 24 fps would have re-rounded every beat.
+- The outro props now name `handle: "@NikBearBrown"`. The component hardcodes the handle (seen on the card), but `bookend_check.py` reads the props.
+
+**QC on the master (final runs):**
+
+| Check | Result |
+|---|---|
+| Gate V (strict), review cut | run 3: 72 frames, **0 BLOCKER, 0 MAJOR** (`draft/qc/gate-v-REPORT.md`) |
+| GATE T (inside `./art final`, and run directly) | **PASS**, 36 beats, 0 FAILs (`draft/qc/TYPECHECK.md`) |
+| `./art final` | written; `…verified.json` receipt (`draft/qc/`) |
+| master_check | **PASS** 3840×2160, 30 fps, yuv420p, h264, 557.6 s |
+| loudness_check | **PASS** −24.46 LUFS integrated, −2.89 dBTP (window −28 to −18) |
+| bookend_check | **PASS**, four bookends |
+| `./art godot-waikthrough --check` | **PASS**, 10 implemented features, 14 evidence intervals, 6 captures at 3840×2160 |
+| Contact sheet | `_qc/contact_sheet_master.png` in the reel (one frame per beat at 50%), inspected |
+
+**Not done:**
+- no whisper transcript check of the narration;
+- no human viewing with sound;
+- Kiran's script review;
+- the PENDING lines;
+- the title is still PENDING (Kiran confirms).

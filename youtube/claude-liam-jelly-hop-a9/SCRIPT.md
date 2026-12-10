@@ -3,7 +3,7 @@
 Draft by Claude Code, session 06 (2026-12-09). **Not voiced and not rendered.** Narrator: Liam (Kokoro `am_onyx`), "in for Bear". Written for the learner in CHANGE-BRIEF.md §2: knows basic GDScript, nodes, input and `_physics_process`, but has never built an NPC state machine.
 
 - **PENDING (human)** marks a line that depends on a human result: playtest impressions, what the tryout showed (or that there wasn't one), the final verdict, the reviewer-access line. Those lines are placeholders. They must not be voiced until Kiran writes or confirms them.
-- **PENDING (Kiran confirms)** marks a choice Kiran makes: the episode title, the challenge (it must match TUTORIAL.md).
+- **PENDING (Kiran confirms)** marks a choice Kiran makes: the episode title. (The challenge was decided on 2026-12-09: Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`.)
 - Every tick number below is from the takes' own checks (`capture/take-s*-godot.log`, the same numbers as the headless validation in `capture/validate-s*-godot.log`).
 - On screen, every gameplay take carries "Scripted input — real game, not human play" on every frame. The narration says so too, and never calls a take a playtest.
 
@@ -44,8 +44,8 @@ Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDIN
 **S3** (`take-s3`)
 > Now a failure on purpose. The jelly's checkpoint is plate one. It falls into the sauce while fork two is mid-warning. Fork two keeps its promise: its Stab still lands 72 ticks after its warning began, during the splat. The checkpoint fork is different. It finishes the attack it had under way, then holds still, raised, so the jelly can re-form safely. When control comes back on tick 272, it starts again in Idle with a fresh cooldown.
 
-**S4** (`take-s4`)
-> How do you get to Level 2? Finish Level 1, wait for "press any key to play again", and press L. Level 2 loads. The L shortcut isn't written on that screen on purpose, because an earlier test checks the exact win-screen text. It's in the README and the tutorial instead.
+**S4** (`take-s4`; editorial caption "Level 2", a film overlay, not the game's HUD, as the new scene starts; then a labelled excerpt of `take-s1`, F3 on)
+> How do you get to Level 2? Finish Level 1, wait for "press any key to play again", and press L. Level 2 loads. The L shortcut isn't written on that screen on purpose, because an earlier test checks the exact win-screen text. It's in the README and the tutorial instead. Here's Level 2 with the debug view on: the jelly comes into range, the fork switches to Track, then to Telegraph.
 
 **S5** (`take-s5`, F3 on)
 > Pause in the middle of a warning. Esc on Telegraph tick 20, and every fork freezes: state, tick count, cooldown, all unchanged for 91 ticks. Press Esc again and the count reads 21, exactly one tick on. The Stab still comes after 72 playing ticks. Paused time doesn't count.
@@ -82,8 +82,8 @@ Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDIN
 **T3** (`T3-reconstruction.png`)
 > Run the same command again: eight checks, eight passed, exit code zero.
 
-**T4** (`sessions/a9/TUTORIAL-PACKET.md` §8, Option A)
-> **PENDING (Kiran confirms; it must match TUTORIAL.md).** Draft: Then try a challenge with no check of its own. Make the fork give up: if it has tracked for, say, 120 ticks without starting a warning, it goes back to Idle and rests for 30 ticks. Watch it on the state display, then run Exercise 1's check again to make sure the rules still hold.
+**T4** (`sessions/a9/TUTORIAL-PACKET.md` §8, Option A, chosen by Kiran 2026-12-09; typeset card)
+> Then try a challenge with no check of its own: a lost-track timeout. If the fork has tracked for 120 ticks without starting a warning, it gives up, goes back to Idle and rests for 30 ticks before it can track again. Watch it on the state display, then run Exercise 1's check again to make sure the rules still hold.
 
 ## Close
 
@@ -127,4 +127,4 @@ Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDIN
 5. BVDT: the playtest and tryout results, and the final verdict.
 6. Reviewer access line.
 
-Also **PENDING (Kiran confirms)**: the episode title, and T4's challenge (it must match TUTORIAL.md).
+Also **PENDING (Kiran confirms)**: the episode title. T4's challenge is decided (Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`, Kiran 2026-12-09); it must still match TUTORIAL.md (COVERAGE-PLAN.md, final checks).

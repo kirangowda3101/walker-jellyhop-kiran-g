@@ -873,7 +873,7 @@ PASS R11-f3-again-hides-views: visible [false, false, false, false], state PLAYI
 TRACEMD5 on 7ca1f2c3b645de8d73b6e1204f155cdf lines=410
 PASS R11-state-trace-md5-same-debug-on-and-off: debug off 7ca1f2c3b645de8d73b6e1204f155cdf (410 lines), debug on 7ca1f2c3b645de8d73b6e1204f155cdf (410 lines)
 A9 DEBUG: 8 checks / 0 failures
-WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

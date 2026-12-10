@@ -1,0 +1,183 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 41,
+  "duration_ms": 1735850,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== RAW LOG SIZE ===
+-rw-r--r--  1 kiran  staff   2.2M Dec 10 01:16 sessions/a9/08-resume-render-and-checks.jsonl
+
+=== TRACKED CHANGES ===
+ M .gitignore
+ M A9-CHECKLIST.md
+ M README.md
+ M SUBMISSION.md
+ M logs/godot_check_lifecycle_peak_60fps.log
+ M logs/godot_test_a7_pins_30fps.log
+ M logs/godot_test_a7_visual_state_144fps.log
+ M logs/godot_test_a7_visual_state_30fps.log
+ M logs/godot_test_a9_commit_60fps.log
+ M logs/godot_test_a9_debug_60fps.log
+ M logs/godot_test_a9_events_60fps.log
+ M logs/godot_test_a9_freeze_60fps.log
+ M logs/godot_test_a9_respawn_60fps.log
+ M logs/godot_test_dome_glints_state_60fps.log
+ M logs/godot_test_fork_warning_144fps.log
+ M logs/godot_test_fork_warning_30fps.log
+ M logs/godot_test_fork_warning_60fps.log
+ M logs/godot_test_game_60fps.log
+ M logs/godot_test_land_puff_state_60fps.log
+ M logs/godot_test_slice_60fps.log
+ M sessions/a9/TUTORIAL-PACKET.md
+ M youtube/claude-liam-jelly-hop-a9/BEAT-SHEET.md
+ M youtube/claude-liam-jelly-hop-a9/CAPTURE.md
+ M youtube/claude-liam-jelly-hop-a9/COVERAGE-PLAN.md
+ M youtube/claude-liam-jelly-hop-a9/SCRIPT.md
+ M youtube/claude-liam-jelly-hop-a9/capture/try_reconstruct.py
+ M youtube/claude-liam-jelly-hop-a9/explain/scenes.py
+
+=== NEW FILES ===
+?? prompts/a9/08-resume-render-and-checks.md
+?? sessions/a9/06-packet-film-assets-report.excerpt.md
+?? sessions/a9/07-film-assembly-presubmission.jsonl
+?? sessions/a9/07-review-bundle.txt
+?? sessions/a9/08-resume-render-and-checks.jsonl
+?? sessions/a9/08-review-bundle.txt
+?? teach/TUTORIAL.md
+?? youtube/claude-liam-jelly-hop-a9/draft/
+?? youtube/claude-liam-jelly-hop-a9/tools/
+
+=== TRACKED MEDIA (must be empty) ===
+
+=== FILM RENDERS (any mp4 in the a9 film folder) ===
+
+=== TUTORIAL CHECK ===
+30ec5ea6ea262873db1f83a9b8a1b216e1b053c41a657c36d596fed8a069ec51  teach/TUTORIAL.md
+48807bc7a64b02a626c562a28193926654d65c44ee14dc7f09024ad04cc965df  /Users/kiran/Downloads/TUTORIAL-OUTLINE.md
+writing prompts left in TUTORIAL.md: 0
+    3118 teach/TUTORIAL.md
+
+=== DIFF STAT ===
+ .gitignore                                         |  1 +
+ A9-CHECKLIST.md                                    | 48 ++++++++---------
+ README.md                                          |  2 +-
+ SUBMISSION.md                                      | 21 ++++++++
+ logs/godot_check_lifecycle_peak_60fps.log          |  4 --
+ logs/godot_test_a7_pins_30fps.log                  |  2 +-
+ logs/godot_test_a7_visual_state_144fps.log         |  2 +-
+ logs/godot_test_a7_visual_state_30fps.log          |  2 +-
+ logs/godot_test_a9_commit_60fps.log                |  2 +-
+ logs/godot_test_a9_debug_60fps.log                 |  2 +-
+ logs/godot_test_a9_events_60fps.log                |  2 +-
+ logs/godot_test_a9_freeze_60fps.log                |  2 +-
+ logs/godot_test_a9_respawn_60fps.log               |  2 +-
+ logs/godot_test_dome_glints_state_60fps.log        |  4 --
+ logs/godot_test_fork_warning_144fps.log            |  4 +-
+ logs/godot_test_fork_warning_30fps.log             |  4 +-
+ logs/godot_test_fork_warning_60fps.log             |  4 +-
+ logs/godot_test_game_60fps.log                     |  2 +-
+ logs/godot_test_land_puff_state_60fps.log          |  2 +-
+ logs/godot_test_slice_60fps.log                    |  6 +--
+ sessions/a9/TUTORIAL-PACKET.md                     | 14 +++--
+ youtube/claude-liam-jelly-hop-a9/BEAT-SHEET.md     | 26 ++++-----
+ youtube/claude-liam-jelly-hop-a9/CAPTURE.md        | 61 ++++++++++++++++++++++
+ youtube/claude-liam-jelly-hop-a9/COVERAGE-PLAN.md  | 13 +++--
+ youtube/claude-liam-jelly-hop-a9/SCRIPT.md         | 12 ++---
+ .../capture/try_reconstruct.py                     |  3 ++
+ youtube/claude-liam-jelly-hop-a9/explain/scenes.py | 47 ++++++++++++++++-
+ 27 files changed, 212 insertions(+), 82 deletions(-)
+
+=== FINAL REPORT ===
+Session 07's work is finished: the draft film is rendered outside git and passes every QC check, all checks match TEST-REPORT, and nothing is committed or tracked as media. Two things appeared during this session that I didn't create; they're in section 5.
+
+## 1. Where session 07 stopped
+
+| Part | State at resume | Evidence |
+|---|---|---|
+| A: small fixes | DONE | README:363 rewritten; TUTORIAL-PACKET §8 (Option A chosen by Kiran, B and C kept) and §10 (check IDs unchanged); T4 and S4 updated in BEAT-SHEET, COVERAGE-PLAN and SCRIPT |
+| B: session 06 excerpt | DONE | `06-packet-film-assets-report.excerpt.md`, 36,274 bytes; source SHA-256 `6ab58f08…9dedc`; scan 0 hits; raw file in `.gitignore` |
+| C1: narration | DONE | 32 Kokoro files for every non-PENDING line, $0.00 |
+| C2: Explain clips | DONE | E1–E4 plus Close drawings K1 and K4 rendered at 4K; Gates A, W and B clean |
+| C3: assembly | DONE | all 36 slots filled; review cut built |
+| C4: render and QC | PARTLY | first Gate V failed (6 BLOCKER, 3 MAJOR); no master yet |
+| D: rehearsal | DONE | fresh clone of `9b56227`, all counts matched; ZIP checked |
+| E: checklist | PARTLY | rows 1.13, 2.3, 3.5, 3.6, 6.2, 6.8 and 9.1–9.6 done; film rows not yet |
+
+## 2. Finished in this session
+
+**Gate V defects, all real:**
+- **Black frames:** every take ends with 5 dark frames after the driver's last sampled row, and S1–S6 included them. S2's held frame was one of them. I re-cut S1–S6 ending at the last real frame, at the same durations, so the master audio is unchanged. A guard now stops on any dark frame.
+- **T1–T3 too close to the edge:** the session 06 terminal stills had text outside the title-safe area. They're now scaled to 88% onto their own background, nothing cropped.
+- **T2 too faint** (0.29 against a 0.30 floor): I redrew it from the same transcript with a brighter palette, into a new file. The session 06 PNGs are untouched.
+- **S4 caption region:** I had declared it for the whole beat, but the caption is only on screen during the Level 2 frames. Checked by eye instead; it's ink on cream.
+
+The broken clips are kept in the reel's `_superseded/s07/`, not deleted.
+
+**Two toolkit workarounds:**
+- `art run`'s review step refuses beats padded with lead-in and tail silence, so I ran its compile with the explicit master audio, as A7 did.
+- The outro props now name the `@NikBearBrown` handle. The card already showed it; the bookend checker only reads the props.
+
+**Draft film:** `/Users/kiran/Documents/jellyhop-a9-film-work/film-20261210/exports/landscape/claude-liam-jelly-hop-a9-DRAFT-pending-human.mp4`
+- 207,047,844 bytes, 557.567 s (9:17.6), 3840×2160, 30 fps, h264 with AAC audio.
+- SHA-256 `6e1e3392242a325a73fe2d605c43af11175367547f3105ec4b01f65b5cf48cd3`.
+- Segments: opening 0:41.4, Explain 1:17.9, **Show 4:04.1 (longest)**, Try 0:58.2, Close 1:26.0, Verdict/Your Turn/outro 0:49.9.
+- The "PENDING: narration after Kiran's checks" cards are at B01P (5 s), K2 (20 s), K3 (15 s), K4P (8 s), plus a visible PENDING line and 8 s of silence inside the verdict.
+
+The plan's 30 beats became 36: C1–C4 each split into a code card and its result footage (no words changed), and B01P and K4P were added as PENDING slots.
+
+**QC results:**
+
+| Check | Result |
+|---|---|
+| Gate V (strict) | 0 BLOCKER, 0 MAJOR (third run) |
+| GATE T | PASS, 0 fails |
+| master_check | PASS |
+| Loudness | PASS, −24.46 LUFS, −2.89 dBTP |
+| Bookend check | PASS |
+| Coverage check | PASS, 10 features, 14 evidence intervals |
+| Contact sheet | one frame per beat, inspected |
+
+The full record is in CAPTURE.md under "Session 07: draft cut". Not done: a whisper transcript check, a human viewing with sound, and the title (still PENDING for you to confirm).
+
+## 3. Checks rerun in the working tree
+
+| Runs | Result | vs TEST-REPORT |
+|---|---|---|
+| 26 earlier counted runs | 25/0, 61/0, 12/0, 36/0, 51/0, 24/0, 45/0, 27/0, 62/0, 135/0, 29/0; 29/0, 108/0, 31/0, 132/0, 397/0 at 30, 60 and 144 fps | same |
+| Supplemental runs | lifecycle peak 2, 24 created / 24 left; probe 96 runs at 30, 60 and 144 | same (cost benchmark not rerun, as asked) |
+| 13 A9 runs | 10, 7, 20, 18, 9, 33, 19, 8, 12, 62, 8, 5, 5, all with 0 failures | same |
+| Starter checks | 4/4, 4/2, 2/5, exit 1 | same |
+| Solution checks | 8/0, 6/0, 7/0, exit 0 | same |
+
+- **Error patterns:** none in any log these runs wrote.
+- **Rewritten logs:** the runs overwrote 16 committed logs. The only differences are exit-time leak counts, their "at:" lines, and one audio object ID; no assertion line changed.
+- **ZIP:** `/tmp/a9-rehearsal-20261210-005005.zip` of HEAD `9b56227` is 241,752,544 bytes with 1,494 entries. It has no `.godot/`, no media, nothing over 25 MB (largest 21.2 MB), no `.jsonl` over 1 MB, and no credential-shaped value. The plain-word hits are the scan commands themselves, "task-notification" and `os.environ`.
+
+## 4. SUBMISSION.md and README
+
+- **SUBMISSION.md:** the A9 block sits below the A6 and A7 blocks. Still PENDING: tag and SHA, the final film revision, film URL and filename, film SHA-256, the tryout, your summary, and the final wording of the limitations.
+- **README check:** project name, starting point, engine and renderer, run instructions, controls, debug toggle, what A9 added and known limitations are present. The film link is PENDING.
+
+## 5. Git state
+
+`git diff --stat`: 27 files changed, 212 insertions, 82 deletions. That covers `.gitignore`, the checklist, README, SUBMISSION, the packet, the 16 rewritten logs, and the film folder's BEAT-SHEET, CAPTURE, COVERAGE-PLAN, SCRIPT, `try_reconstruct.py` and `scenes.py`.
+
+New untracked files that are mine: the session 06 excerpt, `youtube/claude-liam-jelly-hop-a9/tools/` and `youtube/claude-liam-jelly-hop-a9/draft/` (text records only).
+
+Other untracked files I didn't create:
+- the 07 and 08 session transcripts and the 07 review bundle;
+- the 08 prompt;
+- `godot/tests/test_a7_pins.gd.uid`, which was there before this session;
+- **`teach/TUTORIAL.md`, which appeared while I worked.** I assume it's yours, and I didn't open or touch it.
+
+The `07-…` and `08-….jsonl` transcripts are neither ignored nor excerpted yet. Tracked media: 0 files.
+
+## 6. Checklist and blockers
+
+- **Rows changed:** 1.13, 2.3, 2.19, 3.5, 3.6, 5.1–5.3, 5.6–5.11, 6.2, 6.8 and 9.1–9.6, plus the legend and "Last updated" lines. Rows 9.1–9.5 say "rehearsed on HEAD `9b56227`; the final audit on tag a9 is pending".
+- **Human rows:** all still PENDING.
+- **Blockers:** none.

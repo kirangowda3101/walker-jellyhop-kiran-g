@@ -360,7 +360,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - Each is a standalone Godot 4.7 project. Open `teach/starter/project.godot` (or `teach/solution/project.godot`) in the editor.
 - There is one scene per exercise: `ex1_detect/ex1_detect.tscn`, `ex2_commit/ex2_commit.tscn` and `ex3_recover/ex3_recover.tscn`. Use F6 on the open scene; A / D move the jelly and R restarts.
 - The learner edits only `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd` and `ex3_recover/ex3_your_code.gd`. The starter has stubs there; the solution has the answers.
-- Exercise 2 provides working detection; Exercise 3 provides detection and the Telegraph. An unfinished earlier exercise never blocks a later check.
+- Exercises 2 and 3 start from a scripted scaffolding rig, not from detection code: a fixed rig in `ex2_commit/ex2_fork.gd` and `ex3_recover/ex3_fork.gd` (marked `SCRIPTED SCAFFOLDING - not part of the technique`, with a `scripted setup` tag on screen) takes the fork to Telegraph on a fixed schedule. Real detection is Exercise 1. An unfinished earlier exercise never blocks a later check.
 - Check from the repository root:
   ```bash
   godot --headless --path teach/starter --import    # once per fresh clone; likewise teach/solution

@@ -1,0 +1,621 @@
+{
+ "takes": {
+  "s1": "27c4e9215199928c4150b7144eccfc4d5ab916f24a1d5f5754b94ac8b7a1f393",
+  "s2": "eca13e08d245a52ec98f5ae8c500a6da509883435a4166494559759755da2772",
+  "s3": "62038061f68a68b619d110d2e86c3cb8f5a1d1c3c1933eb8c56b524dd294c18c",
+  "s4": "102c30ab9cf7a27d09eb5a29d19281ed72ee17072983660413866141bff879e4",
+  "s5": "4be755461f5a250c2a57bfa3185463c194605b845db8e123211d8613b35331d4",
+  "s6": "63f142fed6f37fe21819beb3191d2c39bb4ab880ed6765ff0181f27ddb55cdf7"
+ },
+ "clips": {
+  "S1": {
+   "path": "media/S1.mp4",
+   "frames_30fps": 1168,
+   "duration_s": 38.93333333333333,
+   "sha256": "9b0a61a085e6278a696f889f7ad103f66a581bce40d369743ca6eb59c17a3d44",
+   "replay_repeat": 3,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S1",
+     "movie_frames": [
+      0,
+      352
+     ],
+     "ticks": [
+      1,
+      353
+     ],
+     "repeat": 1,
+     "film_frames": 177,
+     "label": "Take S1 · real speed · ticks 1–353"
+    },
+    {
+     "kind": "replay",
+     "take": "S1",
+     "movie_frames": [
+      70,
+      352
+     ],
+     "ticks": [
+      71,
+      353
+     ],
+     "repeat": 3,
+     "film_frames": 849,
+     "label": "Replay of take S1, ticks 71–353 · every engine frame · 1/6 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S1",
+     "movie_frame": 352,
+     "tick": 353,
+     "film_frames": 142,
+     "label": "Held frame · take S1, tick 353"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8159,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "replaces_sha256": "79b6a9120508f8fa2383d1f4ba2eee9581376a0bb39fa4f1c7727f62a5271956"
+  },
+  "S2": {
+   "path": "media/S2.mp4",
+   "frames_30fps": 816,
+   "duration_s": 27.2,
+   "sha256": "f2cf2ec242850fdfa1476f81c434990d433c560c948543a89929d86499a4add0",
+   "replay_repeat": 1,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S2",
+     "movie_frames": [
+      0,
+      462
+     ],
+     "ticks": [
+      1,
+      463
+     ],
+     "repeat": 1,
+     "film_frames": 232,
+     "label": "Take S2 · real speed · ticks 1–463"
+    },
+    {
+     "kind": "replay",
+     "take": "S2",
+     "movie_frames": [
+      150,
+      462
+     ],
+     "ticks": [
+      151,
+      463
+     ],
+     "repeat": 1,
+     "film_frames": 313,
+     "label": "Replay of take S2, ticks 151–463 · every engine frame · 1/2 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S2",
+     "movie_frame": 462,
+     "tick": 463,
+     "film_frames": 271,
+     "label": "Held frame · take S2, tick 463"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8135,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "replaces_sha256": "699d74e06068ba2578c8109aa8e8684a47341d2ad1098e0297018b6b0c1ad54b"
+  },
+  "S3": {
+   "path": "media/S3.mp4",
+   "frames_30fps": 708,
+   "duration_s": 23.6,
+   "sha256": "0dace118a4f188a6cf720d85777ae6dc2bb596f86d7d2b3bf8b554b450576b7b",
+   "replay_repeat": 2,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S3",
+     "movie_frames": [
+      0,
+      361
+     ],
+     "ticks": [
+      1,
+      362
+     ],
+     "repeat": 1,
+     "film_frames": 181,
+     "label": "Take S3 · real speed · ticks 1–362"
+    },
+    {
+     "kind": "replay",
+     "take": "S3",
+     "movie_frames": [
+      150,
+      361
+     ],
+     "ticks": [
+      151,
+      362
+     ],
+     "repeat": 2,
+     "film_frames": 424,
+     "label": "Replay of take S3, ticks 151–362 · every engine frame · 1/4 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S3",
+     "movie_frame": 361,
+     "tick": 362,
+     "film_frames": 103,
+     "label": "Held frame · take S3, tick 362"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8135,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "replaces_sha256": "8402ef46c1fb78d96e8ec0489ab2a035d443112181cd88d25a73b3458180472b"
+  },
+  "S4": {
+   "path": "media/S4.mp4",
+   "frames_30fps": 626,
+   "duration_s": 20.866666666666667,
+   "sha256": "d6e2ea30f580ab663935377f9c42e4be8e55bccdda0c63001c78c04019c4e0b5",
+   "replay_repeat": 5,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S4",
+     "movie_frames": [
+      0,
+      845
+     ],
+     "ticks": [
+      1,
+      846
+     ],
+     "repeat": 1,
+     "film_frames": 423,
+     "label": "Take S4 · real speed · ticks 1–846",
+     "caption_from_movie_frame": 661
+    },
+    {
+     "kind": "excerpt",
+     "take": "S1",
+     "movie_frames": [
+      60,
+      130
+     ],
+     "ticks": [
+      61,
+      131
+     ],
+     "repeat": 1,
+     "film_frames": 36,
+     "label": "Excerpt of take S1 (Level 2, F3 on) · real speed · ticks 61–131"
+    },
+    {
+     "kind": "replay",
+     "take": "S1",
+     "movie_frames": [
+      80,
+      112
+     ],
+     "ticks": [
+      81,
+      113
+     ],
+     "repeat": 5,
+     "film_frames": 165,
+     "label": "Replay (excerpt of take S1, ticks 81–113) · every engine frame · 1/10 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S1",
+     "movie_frame": 112,
+     "tick": 113,
+     "film_frames": 2,
+     "label": "Held frame · take S1, tick 113"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8198,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "caption_box_4k": [
+    2560,
+    150,
+    3660,
+    560
+   ],
+   "caption_film_frames": 92,
+   "replaces_sha256": "c63a403670c2b28f934a84be28b2b17d484d3a5e87607dcaa45c153df60a8557"
+  },
+  "S5": {
+   "path": "media/S5.mp4",
+   "frames_30fps": 534,
+   "duration_s": 17.8,
+   "sha256": "0d32e24626b45983f1e8b24a6c60345c404e79bf6e7102255d4b840acb9904f1",
+   "replay_repeat": 1,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S5",
+     "movie_frames": [
+      0,
+      345
+     ],
+     "ticks": [
+      1,
+      346
+     ],
+     "repeat": 1,
+     "film_frames": 173,
+     "label": "Take S5 · real speed · ticks 1–346"
+    },
+    {
+     "kind": "replay",
+     "take": "S5",
+     "movie_frames": [
+      100,
+      300
+     ],
+     "ticks": [
+      101,
+      301
+     ],
+     "repeat": 1,
+     "film_frames": 201,
+     "label": "Replay of take S5, ticks 101–301 · every engine frame · 1/2 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S5",
+     "movie_frame": 300,
+     "tick": 301,
+     "film_frames": 160,
+     "label": "Held frame · take S5, tick 301"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8159,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "replaces_sha256": "12a6fe2b203710ef5e459c385aa0ed2cf19cbbd8305419babaeacbf4ca9e479d"
+  },
+  "S6": {
+   "path": "media/S6.mp4",
+   "frames_30fps": 539,
+   "duration_s": 17.966666666666665,
+   "sha256": "c4d9d884d5a07b8cca94e415e5f8081e8f0a2c8a320500fb5b105b000153574d",
+   "replay_repeat": 2,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S6",
+     "movie_frames": [
+      0,
+      658
+     ],
+     "ticks": [
+      1,
+      659
+     ],
+     "repeat": 1,
+     "film_frames": 330,
+     "label": "Take S6 · real speed · ticks 1–659"
+    },
+    {
+     "kind": "replay",
+     "take": "S6",
+     "movie_frames": [
+      240,
+      340
+     ],
+     "ticks": [
+      241,
+      341
+     ],
+     "repeat": 2,
+     "film_frames": 202,
+     "label": "Replay of take S6, ticks 241–341 · every engine frame · 1/4 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S6",
+     "movie_frame": 340,
+     "tick": 341,
+     "film_frames": 7,
+     "label": "Held frame · take S6, tick 341"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8154,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ],
+   "replaces_sha256": "c99f573ed88327547ab81da22d6f540cd517f9ce2d927e04f4f7226d8fbcc457"
+  },
+  "C1R": {
+   "path": "media/C1R.mp4",
+   "frames_30fps": 157,
+   "duration_s": 5.233333333333333,
+   "sha256": "a82b2bf341e86ec1581e3be556de0a3cb2db8fca09c586afb75ddf6a2fa2f7d3",
+   "replay_repeat": 0,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S1",
+     "movie_frames": [
+      74,
+      94
+     ],
+     "ticks": [
+      75,
+      95
+     ],
+     "repeat": 1,
+     "film_frames": 11,
+     "label": "Take S1 · real speed · ticks 75–95"
+    },
+    {
+     "kind": "hold",
+     "take": "S1",
+     "movie_frame": 84,
+     "tick": 85,
+     "film_frames": 146,
+     "label": "Held frame · take S1, tick 85"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8237,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ]
+  },
+  "C2R": {
+   "path": "media/C2R.mp4",
+   "frames_30fps": 162,
+   "duration_s": 5.4,
+   "sha256": "70f43fbe934caef20b4ae276f967bb72d5f04fec5c3d420c5a359521b4f162ee",
+   "replay_repeat": 8,
+   "parts": [
+    {
+     "kind": "replay",
+     "take": "S1",
+     "movie_frames": [
+      99,
+      110
+     ],
+     "ticks": [
+      100,
+      111
+     ],
+     "repeat": 8,
+     "film_frames": 96,
+     "label": "Replay of take S1, ticks 100–111 · every engine frame · 1/16 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S1",
+     "movie_frame": 110,
+     "tick": 111,
+     "film_frames": 66,
+     "label": "Held frame · take S1, tick 111"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8219,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ]
+  },
+  "C3R": {
+   "path": "media/C3R.mp4",
+   "frames_30fps": 194,
+   "duration_s": 6.466666666666667,
+   "sha256": "c059bead037bbdb28425ed0e3352686c97862bbf136bcdd9d0622205bb822fd1",
+   "replay_repeat": 7,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S1",
+     "movie_frames": [
+      165,
+      190
+     ],
+     "ticks": [
+      166,
+      191
+     ],
+     "repeat": 1,
+     "film_frames": 13,
+     "label": "Take S1 · real speed · ticks 166–191"
+    },
+    {
+     "kind": "replay",
+     "take": "S1",
+     "movie_frames": [
+      175,
+      185
+     ],
+     "ticks": [
+      176,
+      186
+     ],
+     "repeat": 7,
+     "film_frames": 77,
+     "label": "Replay of take S1, ticks 176–186 · every engine frame · 1/14 speed"
+    },
+    {
+     "kind": "real",
+     "take": "S3",
+     "movie_frames": [
+      230,
+      256
+     ],
+     "ticks": [
+      231,
+      257
+     ],
+     "repeat": 1,
+     "film_frames": 14,
+     "label": "Take S3 · real speed · ticks 231–257"
+    },
+    {
+     "kind": "replay",
+     "take": "S3",
+     "movie_frames": [
+      240,
+      250
+     ],
+     "ticks": [
+      241,
+      251
+     ],
+     "repeat": 7,
+     "film_frames": 77,
+     "label": "Replay of take S3, ticks 241–251 · every engine frame · 1/14 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S3",
+     "movie_frame": 250,
+     "tick": 251,
+     "film_frames": 13,
+     "label": "Held frame · take S3, tick 251"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8161,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ]
+  },
+  "C4R": {
+   "path": "media/C4R.mp4",
+   "frames_30fps": 162,
+   "duration_s": 5.4,
+   "sha256": "8c52e290ad6a88f951e48aa52b0d6f871e5623f70a0d6e4ca48dc7e166b168ef",
+   "replay_repeat": 4,
+   "parts": [
+    {
+     "kind": "real",
+     "take": "S1",
+     "movie_frames": [
+      200,
+      330
+     ],
+     "ticks": [
+      201,
+      331
+     ],
+     "repeat": 1,
+     "film_frames": 66,
+     "label": "Take S1 · real speed · ticks 201–331"
+    },
+    {
+     "kind": "replay",
+     "take": "S1",
+     "movie_frames": [
+      245,
+      265
+     ],
+     "ticks": [
+      246,
+      266
+     ],
+     "repeat": 4,
+     "film_frames": 84,
+     "label": "Replay of take S1, ticks 246–266 · every engine frame · 1/8 speed"
+    },
+    {
+     "kind": "hold",
+     "take": "S1",
+     "movie_frame": 265,
+     "tick": 266,
+     "film_frames": 12,
+     "label": "Held frame · take S1, tick 266"
+    }
+   ],
+   "label_regions": [
+    {
+     "label": "excerpt label",
+     "box": [
+      0.8154,
+      0.9333,
+      0.9844,
+      0.9759
+     ]
+    }
+   ]
+  }
+ }
+}

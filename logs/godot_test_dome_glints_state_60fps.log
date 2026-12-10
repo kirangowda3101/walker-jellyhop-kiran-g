@@ -28,7 +28,3 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 {"id":"B-amount-24-amount-ratio-1-unchanged","observed":{"bad_ticks":[]},"status":"PASS"}
 {"id":"A2-puff-frames-equal-SFX-LAND-frames","observed":{"land_frames":[640,716,825,892,969,1220,1296,1370,1452,1536],"puff_frames":[640,716,825,892,969,1220,1296,1370,1452,1536]},"status":"PASS"}
 DOME GLINTS STATE TESTS: 27 checks / 0 failures
-WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 10 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

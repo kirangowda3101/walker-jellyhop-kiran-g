@@ -13,6 +13,7 @@ Every still carries the label "Reconstruction of a real run (log: ...)". No text
 except that label and a step title. It stops on anything unexpected (a missing file or step, a missing exit line).
 """
 import hashlib
+import os
 import pathlib
 import sys
 
@@ -24,6 +25,8 @@ LABEL = "Reconstruction of a real run (log: youtube/claude-liam-jelly-hop-a9/cap
 W, H = 3840, 2160
 BG, FG, DIMC, RED, GREEN, LABEL_BG = (24, 22, 21), (236, 231, 220), (150, 146, 138), (232, 120, 100), (130, 200, 140), (60, 54, 50)
 FONT = "/System/Library/Fonts/Menlo.ttc"
+if os.environ.get("A9_TRY_BRIGHT") == "1":   # session 08: brighter text for Gate V contrast (T2 measured 0.29 < 0.30); same lines
+    DIMC, RED, GREEN = (200, 196, 188), (250, 160, 140), (170, 230, 180)
 
 
 def die(msg: str) -> None:

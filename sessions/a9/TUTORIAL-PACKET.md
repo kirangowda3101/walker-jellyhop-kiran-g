@@ -319,9 +319,11 @@ Each is the solution project with one typical mistake (teach/DEBUGGING.md C1–C
 
 ## 8. Extension challenge options (optional; no new check required)
 
-All three are optional and go beyond the exercises. None needs a new check file. Option A was tried in this session; B and C were not.
+All three are optional and go beyond the exercises. None needs a new check file. Option A was tried in session 06; B and C were not.
 
-### Option A (recommended): a "lost track" timeout, in `ex1_detect/ex1_your_code.gd`
+**Chosen by Kiran (2026-12-09): Option A, with `LOST_TICKS = 120` and `REST_TICKS = 30`** (the values verified in `logs/a9-ext-lost120_check_detection_60fps.log`). The tutorial (Kiran's) and the film's Try beat T4 use exactly these values. Options B and C stay listed below as alternatives.
+
+### Option A (chosen by Kiran): a "lost track" timeout, in `ex1_detect/ex1_your_code.gd`
 
 - **Spec.** If the fork has been in Track for `LOST_TICKS` ticks without starting a Telegraph, it gives up: back to Idle, and it ignores the jelly for `REST_TICKS` Idle ticks before it can track again. Without the rest, a jelly still in the detection band would be re-tracked on the very next tick. Everything stays in the learner's own file. It uses only `b.ticks` (ticks in Track), `b.enter()` and `b.cooldown` (`brain.gd:14–22`), plus an Idle-branch guard `if b.ticks < b.cooldown: return`.
 - **Verify by eye.** Ex1 scene (F6): stand inside the blue band but outside the orange one. The display should show `TRACK tick` counting to `LOST_TICKS`, then `IDLE tick 0 … cooldown <REST_TICKS>`, then TRACK again once `tick` reaches `REST_TICKS`.
@@ -332,13 +334,13 @@ All three are optional and go beyond the exercises. None needs a new check file.
   - Neither log has an error pattern.
 - **Why I recommend it** (my reasoning): it extends the learner's own Exercise 1 file with the same tools (tick counting, `>=`, `enter()` resets), it's visible on the existing display, and the existing check doubles as a regression check with a threshold the learner can work out from the route.
 
-### Option B: no telegraph while the neighbour is striking (two forks)
+### Option B (alternative, not chosen): no telegraph while the neighbour is striking (two forks)
 
 - **Spec.** Add a second fork to a copy of the Ex1 scene, e.g. 260 px to the right. A fork in Track may not enter Telegraph while the other fork is in Stab or Retract; it keeps counting aim, and starts its Telegraph on the first tick the neighbour is not attacking. The learner edits a copy of `ex1_detect.tscn` (add a `Fork2` node with the same script) and a copy of `ex1_fork.gd`, because `detect(b, dx)` sees only its own fork's Brain. The neighbour's state is readable through its read-only `state_name()` (`fork_base.gd:45–46`).
 - **Verify by eye:** each fork's own display (`<state>   tick`) side by side. The existing `check_detection.gd` loads only `Fork` and still applies to it (`check_base.gd:79`).
 - **Not tried this session.** It also needs the Ex2 and Ex3 behaviour for the neighbour to ever be in Stab, so it fits after Exercise 3, in the solution project or a learner's finished copy.
 
-### Option C: a seeded random telegraph length
+### Option C (alternative, not chosen): a seeded random telegraph length
 
 - **Spec.** In `ex2_commit/ex2_your_code.gd`, choose each Telegraph's length from a range (e.g. 60–84 ticks) with a `RandomNumberGenerator` given a fixed `seed`, so every run produces the same sequence of lengths.
 - **Determinism note:** the brief's state machine "uses no randomness", and "if jitter is ever added, it will come from a seeded `RandomNumberGenerator` per fork" (CHANGE-BRIEF.md §8, third answer). A fixed seed keeps each run repeatable, but a learner can no longer read the warning's length off a fixed number. That trades away the "fixed, readable warning" of §1.
@@ -358,3 +360,7 @@ All three are optional and go beyond the exercises. None needs a new check file.
 These are facts about the files as they are now. The check files may not be edited (CLAUDE.md; this session's rules), so they are only reported.
 - `check_telegraph.gd:7` says "the provided detection starts the Telegraph", and the check ids are `A-provided-detection-starts-telegraph` / `B-provided-detection-starts-telegraph` (`:27`, `:49`). `check_recovery.gd` has `provided-detection-and-telegraph-reach-stab` (`:28`). Since session 05, what starts the Telegraph is the scripted rig, not detection code.
 - README.md:363 still says "Exercise 2 provides working detection; Exercise 3 provides detection and the Telegraph." That was true of session 04's `provided.gd`; it now means the scripted rig. I did not edit README.md this session.
+
+**Session 07 update (2026-12-09 decision 2, Kiran):**
+- **The check IDs stay unchanged, by decision.** `A-provided-detection-starts-telegraph`, `B-provided-detection-starts-telegraph` and `provided-detection-and-telegraph-reach-stab` keep their names; the check files are not edited. The scripted-scaffolding labels in the rig files explain what "provided" now means.
+- README.md:363 was fixed in session 07: it now describes the Exercise 2 and 3 setup as the scripted scaffolding rig, with real detection in Exercise 1.

@@ -22,7 +22,7 @@ Each beat in BEAT-SHEET.md → the evidence it shows → what kind of visual it 
 | S1 | `take-s1` (CAPTURE.md, Session 06), 7 / 0 | scripted-input capture, F3 on | scripted-input label |
 | S2 | `take-s2`, 9 / 0 | scripted-input capture, F3 on | same |
 | S3 | `take-s3`, 7 / 0; rule evidence `logs/godot_test_a9_respawn_60fps.log` | scripted-input capture, F3 on | same |
-| **S4** | `take-s4`, 4 / 0: Level 1 won by keys, L → `level2.tscn` | scripted-input capture | same |
+| **S4** | `take-s4`, 4 / 0: Level 1 won by keys, L → `level2.tscn` (take frames up to 851); then an excerpt of `take-s1` (frames 70–125: fork 1 IDLE → TRACK at tick 85 → TELEGRAPH at tick 108, F3 on) | scripted-input capture, then a labelled excerpt of another scripted-input take; the "Level 2" caption is an **editorial film overlay** (not game HUD; the game's HUD is unchanged) | scripted-input label; "Film caption — not part of the game" beside "Level 2"; "Excerpt of take S1 (Level 2, F3 on)" |
 | **S5** | `take-s5`, 7 / 0: PAUSED 91 ticks, forks frozen, resume +1, Stab 72 playing ticks after the Telegraph; rule evidence `logs/godot_test_a9_freeze_60fps.log` | scripted-input capture, F3 on | same |
 | **S6** | `take-s6`, 7 / 0: 5 CYCLE forks, cycle position +1 per tick, fork 1 strikes empty P1 at 281; rule evidence `logs/godot_test_a9_level1_60fps.log` | scripted-input capture (Level 1, no debug view exists) | same |
 | C1 | `godot/features/fork/fork.gd:377–384`; held frame of S1 at its first TRACK tick | code card + held frame | "Code: fork.gd" / "Held frame" |
@@ -32,7 +32,7 @@ Each beat in BEAT-SHEET.md → the evidence it shows → what kind of visual it 
 | C5 | `fork.gd:201–211`, `:419–441`; S3; `logs/godot_test_a9_harmless_60fps.log` | code card + capture excerpt | same |
 | C6 | `logs/godot_test_a9_rates_30fps.log:176–178`, `logs/godot_test_a9_rates_144fps.log:176–178` | re-typeset log card | "Reconstruction of log lines" |
 | T1–T3 | `capture/try-transcript.txt` (real run, session 06: 4 / 4 exit 1 → 8 / 0 exit 0), drawn by `capture/try_reconstruct.py` | reconstruction (terminal stills) | "Reconstruction of a real run (log: …try-transcript.txt)" |
-| T4 | `sessions/a9/TUTORIAL-PACKET.md` §8 Option A; verified against the existing check (`logs/a9-ext-lost120_check_detection_60fps.log`, `logs/a9-ext-lost40_check_detection_60fps.log`) | file view | **PENDING (Kiran confirms; it must match TUTORIAL.md)** |
+| T4 | `sessions/a9/TUTORIAL-PACKET.md` §8 Option A, **chosen by Kiran (2026-12-09)**: `LOST_TICKS = 120`, `REST_TICKS = 30`; verified against the existing check (`logs/a9-ext-lost120_check_detection_60fps.log`: 8 / 0; `logs/a9-ext-lost40_check_detection_60fps.log`: the 40-tick control fails 7 / 1) | typeset card (reconstruction of the packet's text) | "Typeset from TUTORIAL-PACKET.md §8 — not a screenshot" |
 | K1 | TEST-REPORT.md A9; CHANGE-BRIEF.md §4.5, §8 | drawing | — |
 | K2 | the tryout record (A9-TRYOUT-KIT.md, when run) | PENDING (human) | — |
 | K3 | Kiran's choice | PENDING (human) | — |
@@ -54,8 +54,13 @@ Each beat in BEAT-SHEET.md → the evidence it shows → what kind of visual it 
 | Two adjacent forks, staggered | implemented | S2 |
 | Respawn: checkpoint fork holds; other forks keep deciding | implemented | S3, C5 |
 | F3 debug view (Level 2 only) | implemented | S1–S3, S5 (on throughout); S6 shows F3 doing nothing in Level 1 |
-| L on Level 1's win screen loads Level 2 (not shown on screen) | implemented | **S4** (session 06) |
+| L on Level 1's win screen loads Level 2 (not shown on screen) | implemented | **S4** (session 06; session 07 adds the "Level 2" film caption and the cut to reactive Level 2 footage) |
 | Pause freezes the forks (R8) | implemented | **S5** (session 06) |
 | Level 1 unchanged (CYCLE) | implemented | **S6** (session 06) |
 
-Every implemented feature in this list now has a take. The skill's "complete walkthrough" claim still needs `coverage.json` with measured times and the visual review (`_qc/REPORT.md`), and neither exists yet. One weak point, flagged for Kiran in CAPTURE.md: S4's Level 2 intro looks like Level 1's.
+Every implemented feature in this list now has a take. The skill's "complete walkthrough" claim still needs `coverage.json` with measured times and the visual review (`_qc/REPORT.md`), and neither exists yet. S4's weak point (Level 2's intro looks like Level 1's) is handled by Kiran's decision 3 (2026-12-09): an editorial "Level 2" caption as a film overlay, then reactive Level 2 footage; the game's HUD stays unchanged.
+
+## Final checks before the film is called final
+
+- **T4 must match TUTORIAL.md.** The film's challenge is Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`. When Kiran's `teach/TUTORIAL.md` exists, check that its challenge section states the same option and values (Kiran's decision 1: the tutorial and the film's Try segment both match Option A). Any mismatch is reported to Kiran before the film is called final.
+- Every PENDING (human) line is written by Kiran and voiced; no PENDING card remains.

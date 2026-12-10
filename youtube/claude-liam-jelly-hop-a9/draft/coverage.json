@@ -1,0 +1,241 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "Jelly Hop: Fork From Above (A9, Level 2 reactive forks)",
+  "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3"
+ },
+ "build_id_method": "SHA-256 of capture/source-manifest.txt (SHA-256 of every file in the run copy's godot/, .godot/ excluded); see youtube/claude-liam-jelly-hop-a9/CAPTURE.md",
+ "captures": {
+  "take-s1": {
+   "path": "capture/takes/take-s1.avi",
+   "sha256": "27c4e9215199928c4150b7144eccfc4d5ab916f24a1d5f5754b94ac8b7a1f393",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s1-inputs.jsonl"
+  },
+  "take-s2": {
+   "path": "capture/takes/take-s2.avi",
+   "sha256": "eca13e08d245a52ec98f5ae8c500a6da509883435a4166494559759755da2772",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s2-inputs.jsonl"
+  },
+  "take-s3": {
+   "path": "capture/takes/take-s3.avi",
+   "sha256": "62038061f68a68b619d110d2e86c3cb8f5a1d1c3c1933eb8c56b524dd294c18c",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s3-inputs.jsonl"
+  },
+  "take-s4": {
+   "path": "capture/takes/take-s4.avi",
+   "sha256": "102c30ab9cf7a27d09eb5a29d19281ed72ee17072983660413866141bff879e4",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s4-inputs.jsonl"
+  },
+  "take-s5": {
+   "path": "capture/takes/take-s5.avi",
+   "sha256": "4be755461f5a250c2a57bfa3185463c194605b845db8e123211d8613b35331d4",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s5-inputs.jsonl"
+  },
+  "take-s6": {
+   "path": "capture/takes/take-s6.avi",
+   "sha256": "63f142fed6f37fe21819beb3191d2c39bb4ab880ed6765ff0181f27ddb55cdf7",
+   "build_id": "3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3",
+   "method": "scripted-input",
+   "input_log": "capture/take-s6-inputs.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "detect-track-220",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s1",
+     "beat_id": "S1",
+     "start_s": 0.9833333333333333,
+     "action_s": 1.4,
+     "end_s": 1.65,
+     "observation": "Fork 1 goes IDLE → TRACK on tick 85 when the jelly comes within 220 px; the line to the jelly appears (debug view).",
+     "riff": "Detection is a distance rule read each tick; the band is drawn so the viewer can check it."
+    },
+    {
+     "capture": "take-s1",
+     "beat_id": "C1R",
+     "start_s": 1.2333333333333334,
+     "action_s": 1.4,
+     "end_s": 1.5666666666666667,
+     "observation": "Held frame: the first TRACK tick, 85.",
+     "riff": "The code card's rule, then the tick it fires."
+    }
+   ]
+  },
+  {
+   "id": "aim-6-consecutive-125",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s1",
+     "beat_id": "S1",
+     "start_s": 1.65,
+     "action_s": 1.7833333333333334,
+     "end_s": 1.85,
+     "observation": "Aim 1/6 at tick 103 … 5/6 at 107; TELEGRAPH at tick 108 (the 6th consecutive strike-band tick).",
+     "riff": "Consecutive, not cumulative: the counter resets outside 125 px."
+    },
+    {
+     "capture": "take-s1",
+     "beat_id": "C2R",
+     "start_s": 1.65,
+     "action_s": 1.7833333333333334,
+     "end_s": 1.8333333333333333,
+     "observation": "Replay of the aim ticks 100–111.",
+     "riff": "Six ticks is 0.1 s of commitment by the jelly."
+    }
+   ]
+  },
+  {
+   "id": "committed-telegraph-72",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s1",
+     "beat_id": "S1",
+     "start_s": 1.7833333333333334,
+     "action_s": 2.9833333333333334,
+     "end_s": 3.0833333333333335,
+     "observation": "Telegraph 108 → Stab 180 = +72 with the jelly back on P0.",
+     "riff": "The warning is a promise: leaving does not cancel it."
+    },
+    {
+     "capture": "take-s3",
+     "beat_id": "C3R",
+     "start_s": 3.8333333333333335,
+     "action_s": 4.083333333333333,
+     "end_s": 4.266666666666667,
+     "observation": "Fork 2 Stab at tick 246 during REFORM, 72 after its Telegraph at 174.",
+     "riff": "A splat elsewhere does not cancel a committed attack."
+    }
+   ]
+  },
+  {
+   "id": "stab-retract-cooldown-48",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s1",
+     "beat_id": "S1",
+     "start_s": 2.9833333333333334,
+     "action_s": 3.683333333333333,
+     "end_s": 4.316666666666666,
+     "observation": "Stab 180, Retract 205, Idle with cooldown from 222; the jelly lands on P1 during the cooldown and is ignored.",
+     "riff": "The cooldown is the player's bait-then-cross window."
+    },
+    {
+     "capture": "take-s1",
+     "beat_id": "C4R",
+     "start_s": 3.3333333333333335,
+     "action_s": 3.683333333333333,
+     "end_s": 4.416666666666667,
+     "observation": "Retract, Idle with cooldown, the cross onto plate 1.",
+     "riff": "Recovery is as readable as the warning."
+    }
+   ]
+  },
+  {
+   "id": "two-adjacent-forks",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s2",
+     "beat_id": "S2",
+     "start_s": 2.4833333333333334,
+     "action_s": 2.8833333333333333,
+     "end_s": 4.983333333333333,
+     "observation": "Fork 2 Telegraph 174; fork 3 Telegraph 246; staggered.",
+     "riff": "Staggered warnings turn crossing into a timing decision."
+    }
+   ]
+  },
+  {
+   "id": "respawn-checkpoint-hold",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s3",
+     "beat_id": "S3",
+     "start_s": 2.9833333333333334,
+     "action_s": 3.216666666666667,
+     "end_s": 4.65,
+     "observation": "Splat at 194 with the checkpoint on P1; fork 1 finishes, holds, and returns to Idle with a fresh cooldown when control returns at 272.",
+     "riff": "Only the checkpoint fork holds; the others keep deciding."
+    }
+   ]
+  },
+  {
+   "id": "l-loads-level-2",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s4",
+     "beat_id": "S4",
+     "start_s": 9.983333333333333,
+     "action_s": 11.016666666666667,
+     "end_s": 12.65,
+     "observation": "Level 1 won; L read on tick 662; level2.tscn starts in INTRO (4 reactive forks).",
+     "riff": "The shortcut is off-screen by design; the film caption names the level."
+    }
+   ]
+  },
+  {
+   "id": "pause-freezes-forks",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s5",
+     "beat_id": "S5",
+     "start_s": 1.8166666666666667,
+     "action_s": 2.1333333333333333,
+     "end_s": 3.816666666666667,
+     "observation": "Esc on Telegraph tick 20; paused 91 ticks with every fork unchanged; resumes at 21.",
+     "riff": "Paused time does not count toward the warning."
+    }
+   ]
+  },
+  {
+   "id": "level-1-fixed-cycle",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s6",
+     "beat_id": "S6",
+     "start_s": 3.9833333333333334,
+     "action_s": 4.683333333333334,
+     "end_s": 5.483333333333333,
+     "observation": "Level 1: F3 shows nothing; fork 1 descends on its schedule at 281 with the jelly on P0.",
+     "riff": "Level 1 forks ignore the jelly entirely."
+    }
+   ]
+  },
+  {
+   "id": "debug-view-f3-level-2",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "take-s1",
+     "beat_id": "S1",
+     "start_s": 0.23333333333333334,
+     "action_s": 0.3333333333333333,
+     "end_s": 0.9833333333333333,
+     "observation": "F3 during the intro turns on the debug view (bands, state, ticks, aim, cooldown).",
+     "riff": "Toggling the view does not change the state sequence (R11 test)."
+    }
+   ]
+  }
+ ],
+ "not_shown_as_play": "No take is human play; human playtesting is a separate, PENDING requirement (sessions/a9/A9-HUMAN-RECORD.md)."
+}

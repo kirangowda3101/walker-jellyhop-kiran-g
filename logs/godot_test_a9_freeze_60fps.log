@@ -307,7 +307,7 @@ INPUT win tick=654 key=D pressed=false
 PASS R8-win-route-reaches-the-dome: first non-PLAYING tick 653: WON (cause )
 PASS R8-win-frozen: WON ticks 653..773 (121, prompt shown true), every reactive fork unchanged: true (1:IDLE/217/a0/c0/false/false 2:IDLE/151/a0/c0/false/false 3:IDLE/91/a0/c0/false/false 4:IDLE/26/a0/c21/false/false)
 A9 FREEZE: 8 checks / 0 failures
-WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

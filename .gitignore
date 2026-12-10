@@ -19,6 +19,7 @@ __pycache__/
 sessions/a9/03-build-resume.jsonl
 sessions/a9/04-review-cost-teach-evidence.jsonl
 sessions/a9/05-fixes-excerpts-report-film-prep.jsonl
+sessions/a9/06-packet-film-assets-report.jsonl
 
 # A9 film: capture and render media stay out of git (names, durations and SHA-256 are in youtube/claude-liam-jelly-hop-a9/CAPTURE.md)
 youtube/claude-liam-jelly-hop-a9/**/*.avi
