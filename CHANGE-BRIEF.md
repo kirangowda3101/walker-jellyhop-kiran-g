@@ -213,3 +213,7 @@ Use separate exercise scenarios within the starter project so unfinished earlier
 - The cost measurement (§4.7) uses a test-only fixture with 8 reactive forks; Level 2 itself has 4.
 - The 6-tick aim count includes the Idle → Track tick when the jelly is already in the strike band.
 - scripts/run-test.sh replaced by Kiran with the A9 handout version (GODOT_PROJECT project path).
+
+### Revision 2 — 2026-12-09 (Kiran's clarification after session 04, sessions/a9/04-review-bundle.txt)
+- Two kinds of starter failure. Each exercise's §5 "typical failure message" is printed when its check sees that specific typical wrong answer (Exercise 1: the count accumulates across separate visits; Exercise 2: the countdown is cancelled when the jelly leaves; Exercise 3: the fork reacts before its 48-tick cooldown). Evidence: logs/a9-wrong-ex1_check_detection_60fps.log, logs/a9-wrong-ex2_check_telegraph_60fps.log, logs/a9-wrong-ex3_check_recovery_60fps.log. An untouched starter stub makes none of those mistakes, so it fails on earlier assertions, each with its own teaching message. Evidence: logs/starter_check_detection_60fps.log, logs/starter_check_telegraph_60fps.log, logs/starter_check_recovery_60fps.log. Both kinds are failures on an assertion, not script errors. No unrelated message is forced onto a stub failure.
+- Provided prerequisites. Exercises 2 and 3 provide the earlier steps working, as §5 says. That provided code must not hand the learner an earlier exercise's finished answer in a form they can copy.
