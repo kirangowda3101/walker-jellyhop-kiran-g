@@ -19,7 +19,7 @@ The learner knows basic GDScript, nodes, input handling, and `_physics_process`,
 
 ### Rationale
 
-Rationale for the progression: PENDING (Kiran)
+Rationale for the progression (Kiran): Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
 
 ## 2. Implementation analysis (Claude Code's draft)
 

@@ -176,3 +176,10 @@ None reported in this pass. Note: on this Mac the debug toggle needed Fn + F3.
 - This was assisted; the independent learner tryout remains PENDING.
 
 Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Terminal-location step (cd to the cloned folder, verify with pwd) at the start of "Getting started", and an Fn + F3 note beside the debug shortcut. This is the inspect-and-revise cycle (checklist 4.9), driven by the setup observation above and by gameplay pass 1.
+
+## Short answers for narration and REPORT (Kiran, 2026-12-10)
+- (a) Fairness: The warning was clear without debug and allowed enough time to dodge.
+- (b) Debug view: The display matched the behavior I observed: tracking appeared in range, warnings preceded attacks, and state/tick counters froze during pause.
+- (c) Next step (PROPOSED, pending Kiran's confirmation): Add difficulty presets, then evaluate how different warning and cooldown durations affect playability.
+- (d) Contributions: I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, teaching projects, and film tooling. Documentation drafts also received assistance and were reviewed by me.
+- (e) Order: Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
