@@ -1,13 +1,13 @@
-# SCRIPT (draft narration): A9 film, "Teach one game-AI technique: the reactive fork"
+# SCRIPT (draft narration): A9 film, "Teach a Fork to Think: a State Machine in Godot 4"
 
 Draft by Claude Code, session 06 (2026-12-09). **Not voiced and not rendered.** Narrator: Liam (Kokoro `am_onyx`), "in for Bear". Written for the learner in CHANGE-BRIEF.md §2: knows basic GDScript, nodes, input and `_physics_process`, but has never built an NPC state machine.
 
 - **PENDING (human)** marks a line that depends on a human result: playtest impressions, what the tryout showed (or that there wasn't one), the final verdict, the reviewer-access line. Those lines are placeholders. They must not be voiced until Kiran writes or confirms them.
-- **PENDING (Kiran confirms)** marks a choice Kiran makes: the episode title. (The challenge was decided on 2026-12-09: Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`.)
+- The episode title was confirmed by Kiran on 2026-12-10 (below). The challenge was decided on 2026-12-09: Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`.
 - Every tick number below is from the takes' own checks (`capture/take-s*-godot.log`, the same numbers as the headless validation in `capture/validate-s*-godot.log`).
 - On screen, every gameplay take carries "Scripted input — real game, not human play" on every frame. The narration says so too, and never calls a take a playtest.
 
-Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDING (Kiran confirms)**.
+Title: **"Teach a Fork to Think: a State Machine in Godot 4"** (Kiran's decision, 2026-12-10). The session 07/08 DRAFT render still shows and voices the earlier working title, "Teach one game-AI technique: the reactive fork"; the final render uses this title.
 
 ---
 
@@ -112,7 +112,7 @@ Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDIN
 > (On-screen checks for the viewer: write the prediction down before you run the check; then run it and compare.)
 
 **BOUT** (`ClaudeTitleOutro`; 1.0 s silent tail; no jingle, no game audio)
-> Teach one game-AI technique: the reactive fork. At Nik Bear Brown.
+> Teach a Fork to Think: a State Machine in Godot 4. At Nik Bear Brown.
 
 ## Reviewer access (for SUBMISSION, not voiced)
 
@@ -127,4 +127,4 @@ Working title: **"Teach one game-AI technique: the reactive fork"** — **PENDIN
 5. BVDT: the playtest and tryout results, and the final verdict.
 6. Reviewer access line.
 
-Also **PENDING (Kiran confirms)**: the episode title. T4's challenge is decided (Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`, Kiran 2026-12-09); it must still match TUTORIAL.md (COVERAGE-PLAN.md, final checks).
+The episode title is confirmed (Kiran, 2026-12-10). T4's challenge is decided (Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`, Kiran 2026-12-09); it must still match TUTORIAL.md (COVERAGE-PLAN.md, final checks).

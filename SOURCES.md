@@ -267,6 +267,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
   - both teaching projects, `teach/starter/` and `teach/solution/`, with their checks (04);
   - drafts of `teach/DEBUGGING.md`, `sessions/a9/frictional-notes.md`, `sessions/a9/04-outstanding.md`, and these A9 sections of TEST-REPORT.md, README.md and SOURCES.md (04).
 - **Claude (claude.ai chat):** CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8. It also pointed out three separate pieces of code a learner could write (CHANGE-BRIEF.md, "Authorship").
+- teach/TUTORIAL.md: structure and Mermaid state diagram drafted by Claude (claude.ai) from the session-06 tutorial packet; all explanations written by Kiran.
 
 **Written or decided by Kiran**
 - CHANGE-BRIEF.md §2 (the learner), §3 (learning objectives), §5 (exercise plan, including the three failure messages the checks print word for word), §6 (predicted learner challenges) and the last answer in §8. These are merged with no wording changes (CHANGE-BRIEF.md, "Authorship").

@@ -1,4 +1,4 @@
-# BEAT SHEET (planning draft): A9 film, "Teach one game-AI technique: the reactive fork"
+# BEAT SHEET (planning draft): A9 film, "Teach a Fork to Think: a State Machine in Godot 4"
 
 Drafted by Claude Code: structure in session 05; **session 06 (2026-12-09)** updated it after Kiran's decisions 2–4. Three short Show beats were added (S4–S6). Explain now uses one primary source (Orkin, GDC 2006), and the committed telegraph is introduced as our own design choice. The Dark Souls blog beat is gone. Timings were re-budgeted to stay under 15:00. The draft narration for every beat is in `SCRIPT.md`. **Session 07 (2026-12-10)** applied Kiran's decisions 1 and 3: T4 is Option A with `LOST_TICKS = 120` and `REST_TICKS = 30`, and S4 gains an editorial "Level 2" film caption and a cut to Level 2 footage (budget 0:15 → 0:20). Session 07 also made a **draft cut** (TTS for the non-PENDING lines, PENDING cards, a DRAFT render outside git); its measured timings are in `CAPTURE.md`, "Session 07: draft cut". The budgets below are the plan. Lines marked **PENDING (human)** depend on Kiran's observations or on the tryout, and are not written until those exist.
 

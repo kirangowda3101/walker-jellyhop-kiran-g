@@ -24,7 +24,7 @@ if not REEL.is_absolute() or not REEL.is_dir():
     sys.exit('STOPPED: set A9_REEL to an existing absolute reel folder (outside git)')
 REV = '18a5abc'
 REV_FULL = '18a5abc1eed338cb59aa532826ba8ab68c27a346'
-TITLE = 'Teach one game-AI technique: the reactive fork'   # working title, PENDING (Kiran confirms)
+TITLE = 'Teach a Fork to Think: a State Machine in Godot 4'   # Kiran's decision, 2026-12-10 (the session 07/08 draft used the working title 'Teach one game-AI technique: the reactive fork')
 SLUG = 'claude-liam-jelly-hop-a9-DRAFT-pending-human'
 TOPIC = 'JELLY HOP · GAME AI'
 PENDING_CARD = "PENDING: narration after Kiran's checks"

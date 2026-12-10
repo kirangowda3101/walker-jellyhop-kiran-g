@@ -162,3 +162,5 @@ The replaced clips are kept in the reel's `_superseded/s07/`. Two compatibility 
 - Kiran's script review;
 - the PENDING lines;
 - the title is still PENDING (Kiran confirms).
+
+**Session 10 (2026-12-10): title confirmed.** Kiran chose "Teach a Fork to Think: a State Machine in Godot 4". SCRIPT.md, BEAT-SHEET.md and `tools/make_reel.py` (`TITLE`) now use it. The DRAFT render above, and its records in `draft/` (`beat_sheet.json`, `SHOTLIST.md`), still show and voice the working title "Teach one game-AI technique: the reactive fork"; they are left as the record of that render. Not re-rendered: the final render, with the BOUT title card and narration re-made, comes after the human lines.
