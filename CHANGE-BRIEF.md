@@ -205,4 +205,11 @@ Use separate exercise scenarios within the starter project so unfinished earlier
 
 ## Revisions
 
-(none yet)
+### Revision 1 — 2026-12-09 (Kiran's decisions after the inspection session, sessions/a9/01-report.md)
+- Strike band widened from 100 px to 125 px (R2, R10, R11, §4.5): the jelly can stand on a plate out to 124.5 px from its centre, so 100 px left a rim spot the fork never targeted. The detection band stays 220 px; player movement and collision are unchanged.
+- Level 2 entry key is L, not N: N is already mute_music (session.gd:68). On Level 1's win screen, L loads Level 2; N stays mute; Enter and every other key still replay. References to "N" in §4.1 and §4.4 mean L.
+- Compatibility: Level 1's win-screen text is unchanged, because test_slice.gd:794 (`hud-text-per-state`) asserts its exact lines and the HUD's `lines()` must stay truthful. The L shortcut is not shown on screen. README.md and the tutorial document it, along with opening Level 2 directly in the editor (godot/game/level2.tscn).
+- toggle_ai_debug (F3) is active in Level 2 only; Level 1 input stays as at a8.
+- The cost measurement (§4.7) uses a test-only fixture with 8 reactive forks; Level 2 itself has 4.
+- The 6-tick aim count includes the Idle → Track tick when the jelly is already in the strike band.
+- scripts/run-test.sh replaced by Kiran with the A9 handout version (GODOT_PROJECT project path).
