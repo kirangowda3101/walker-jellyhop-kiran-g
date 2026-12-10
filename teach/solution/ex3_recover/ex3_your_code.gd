@@ -2,7 +2,7 @@ extends RefCounted
 ## ==========================================================================================================
 ## EXERCISE 3 - RECOVER BEFORE ATTACKING AGAIN.  Your code goes in this file, and only in this file.
 ## ==========================================================================================================
-## Detection and Telegraph are provided. The fork calls, once per physics tick:
+## This scene's fork plays Track and Telegraph for you (see ex3_fork.gd). It calls, once per physics tick:
 ##   step_stab(b)       while in STAB (not on the tick the Stab starts)
 ##   stab_part(b)       during STAB, to show whether the tines are going "DOWN" or holding ("HOLD")
 ##   step_retract(b)    while in RETRACT (not on the tick the Retract starts)

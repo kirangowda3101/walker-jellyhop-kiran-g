@@ -3,7 +3,7 @@ extends RefCounted
 ## EXERCISE 2 - COMMIT THE ATTACK.  Your code goes in this file, and only in this file.
 ## ==========================================================================================================
 ## The fork calls step_telegraph() once per physics tick while it is in TELEGRAPH (not on the tick the
-## Telegraph starts). Detection is provided and already switches Track -> Telegraph.
+## Telegraph starts). This scene's fork starts the Telegraph for you (see ex2_fork.gd).
 ##   b.ticks      ticks in the current state: 0 on the tick Telegraph starts, then 1, 2, 3 ... (the fork
 ##                adds 1 at the start of each tick, before calling you)
 ##   b.enter(s)   switch to state s (resets b.ticks to 0)

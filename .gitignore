@@ -14,3 +14,7 @@
 # Python caches (do not commit)
 __pycache__/
 *.pyc
+
+# A9 claude -p transcripts over ~1 MB: kept locally; the labelled excerpts (sessions/a9/*.excerpt.md) go in the repository instead
+sessions/a9/03-build-resume.jsonl
+sessions/a9/04-review-cost-teach-evidence.jsonl

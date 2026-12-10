@@ -45,7 +45,7 @@ Each entry has the symptom, the output or observation that revealed it, the fix 
 
 ## C. The exercise checks against typical wrong answers (session 04)
 
-Each wrong answer is the teach/solution project with one typical mistake from CHANGE-BRIEF.md §5. Each was copied to `/tmp/a9-wrong-exN/` and checked through the wrapper with `GODOT_PROJECT=/tmp/a9-wrong-exN`.
+Each wrong answer is the teach/solution project with one typical mistake from CHANGE-BRIEF.md §5. Each was copied to `/tmp/a9-wrong-exN/` and checked through the wrapper with `GODOT_PROJECT=/tmp/a9-wrong-exN`. Session 05 rebuilt them from the updated solution in `/tmp/a9s05/a9-wrong-exN/` (D4) and reran them: the PASS/FAIL lines are unchanged, and the line numbers below are those of the session 05 logs.
 
 ### C1. Exercise 1: the count builds up across separate visits
 - **Mistake:** in `ex1_your_code.gd`, Track adds 1 on a strike-band tick but has no `else: b.aim = 0`.
@@ -60,7 +60,7 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 
 ### C2. Exercise 2: the countdown is cancelled when the jelly leaves range
 - **Mistake:** `step_telegraph` starts with `if dx > DETECT_PX: b.enter(Brain.IDLE); return`.
-- **Output** (`logs/a9-wrong-ex2_check_telegraph_60fps.log:38–39`), exit 1. Run A (the jelly stays) passes; run B fails:
+- **Output** (`logs/a9-wrong-ex2_check_telegraph_60fps.log:23–24`), exit 1. Run A (the jelly stays) passes; run B fails:
   ```
   FAIL B-leaves-and-returns-stab-still-on-telegraph-tick-72: Telegraph on T = s+49 for 41 consecutive ticks; first Stab tick T+146 (expected T+72)
     MESSAGE: Leaving range changed the attack time. Finish the committed countdown independently of detection.
@@ -69,7 +69,7 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 
 ### C3. Exercise 3: the fork reacts before its cooldown is over
 - **Mistake:** `step_retract` enters Idle but never sets `b.cooldown`.
-- **Output** (`logs/a9-wrong-ex3_check_recovery_60fps.log:29–32`), exit 1:
+- **Output** (`logs/a9-wrong-ex3_check_recovery_60fps.log:20–23`), exit 1:
   ```
   FAIL cooldown-idle-48-ticks-ignoring-the-jelly: Idle from I = S+42 for 1 ticks, then TRACK, with the jelly in the strike band (dx <= 125) on Idle ticks 0..47: true
     MESSAGE: The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.
@@ -77,6 +77,52 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
     MESSAGE: The fork reacted on Idle tick 1; it must react again on Idle tick 48, not before.
   ```
 - **Fix:** `b.cooldown = COOLDOWN_TICKS` after `b.enter(Brain.IDLE)` (teach/solution).
+
+## D. Session 05 additions
+
+### D1. The failed first benchmark attempt (summary of B2 and B3)
+- **Symptom:** the first `cost_ai.gd` run measured forks that were not tracking for the whole measurement: `COST forks_8 check: state PLAYING, 8 reactive forks, all in Track through 300 measured ticks: false ... "TRACK/119 dx 210.0" ...` (`logs/godot_cost_ai_60fps_attempt1.log:23`), then `ERROR: COST case forks_8 did not hold its conditions during measurement` (`:24`) and `COST AI: 3 cases x 300 frames after 60 warm-up; conditions held: false` (`:32`).
+- **Output:** two causes, both in that log:
+  - `SCRIPT ERROR: Cannot call method 'get_script' on a previously freed instance.` at `setup_game (res://tests/cost_ai.gd:113)` (`:7`, `:16`). The error aborted the setup before its Enter key event, so the intro skip never happened (B2).
+  - `engine physics 0.0000 ms ... engine process 0.0000 ms` in every case (`:6`, `:15`, `:28`): Godot's timing monitors read 0 headless, so they could not have measured the forks anyway (B3).
+- **Fix:** free the effects driver after the loop over the session's children, not inside it (B2), and use wall time per frame as the primary measure (B3). The run's JSON is kept and marked failed: `evidence/cost-ai-1796872988.64068.json` has `"conditions_held": false`. It is not used for the verdict (TEST-REPORT.md, A9 cost, "Failed first attempt").
+- **Source:** `logs/godot_cost_ai_60fps_attempt1.log`. Through the wrapper, the run exited 1 (`ERR: command failed: ./scripts/run-test.sh cost_ai.gd 60 300` / `run1 exit=1`, `sessions/a9/04-review-cost-teach-evidence.jsonl:441`; excerpt `sessions/a9/04-review-cost-teach-evidence.excerpt.md`, Tool errors). The error was located at `:550–551`.
+
+### D2. Session 04: a folder removal was blocked by a permission check
+- **Symptom:** the command that built the three wrong-answer copies started with `rm -rf "/tmp/a9-wrong-ex$n"` and was not run.
+- **Output:** the session 04 result event lists it under `permission_denials` (tool `Bash`, `tool_use_id` `toolu_01THphJ5dj3vDQnuZ3AD1QCg`) (`sessions/a9/04-review-bundle.txt`, "RESULT EVENT"). The transcript records `"subtype":"permission_denied"`, `"decision_reason_type":"safetyCheck"`, `"decision_reason":"Dangerous rm operation not ruled out — the shell may read this command differently than it was parsed"` (`sessions/a9/04-review-cost-teach-evidence.jsonl:787`). The tool result says the command "was NOT run" (`:788`).
+- **Fix:** the folders did not exist yet, so session 04 reran the command without the removal. It first stopped if any `/tmp/a9-wrong-exN` already existed (`:794`), then ran the checks (`:796`). Session 05 found those folders still present, so it built fresh copies under a new, empty parent, `/tmp/a9s05/a9-wrong-exN`, again without `rm -rf`. The folder basenames, and so the log names, are unchanged.
+
+### D3. Session 05: a status command ran in the wrong directory
+- **Symptom:** after the Part B edits, `git status --short teach/` exited 128.
+- **Output:** `warning: could not open directory 'teach/teach/': No such file or directory` / `fatal: ambiguous argument 'teach/': unknown revision or path not in the working tree.`
+- **Cause:** the same shell command had started with `cd teach`, so the relative path pointed at `teach/teach/`. The edits earlier in that command had already completed.
+- **Fix:** rerun from the repository root with `git status --short teach/`, which listed the expected 12 changes. My (Claude Code's) mistake, not a project fault. Source: session 05 transcript (`sessions/a9/05-fixes-excerpts-report-film-prep.jsonl`).
+
+### D4. Session 05: the provided prerequisites contained earlier answers (Revision 2)
+- **Symptom:** no check failed. The problem was found by reading the code, against CHANGE-BRIEF.md Revision 2.
+- **Observation:** the starter's `common/provided.gd` (session 04) held Exercise 1's whole answer (`detect()`: both bands, Idle ↔ Track, the consecutive counter with its reset, Telegraph on the 6th tick) and Exercise 2's answer (`telegraph()`: `if b.ticks >= 72: b.enter(Brain.STAB)`). `ex2_fork.gd` and `ex3_fork.gd` called them.
+- **Fix:** `provided.gd` was removed from both projects. Each scene's fork script now runs its own fixed rig. Ex2: Track on the first strike-band tick, Telegraph 5 ticks later. Ex3: the same, plus the Stab scheduled 72 ticks after the Telegraph on the fork's own clock. Neither uses the detection band or a consecutive count. All 9 PASS/FAIL result lines and counts match session 04 (`logs/{solution,starter}_check_*_60fps.log`, `logs/a9-wrong-ex*_60fps.log`).
+- **Control:** the Ex2 rig's logic, pasted into the Exercise 1 stub, fails `check_detection` 3 / 5 (`logs/a9-rigcopy-ex1_check_detection_60fps.log`), so it can't be used as the Exercise 1 answer.
+
+### D5. Session 05: film capture tooling, five failed validation runs (my driver, not the game)
+- **Symptom:** the first headless validations of `youtube/claude-liam-jelly-hop-a9/capture/capture_driver.gd` printed `CAPTURE FAILED`, and `run_captures.sh` stopped.
+- **Output:**
+  - `STOPPED: godot/ has uncommitted changes` (an untracked, import-generated `godot/tests/test_a7_pins.gd.uid`);
+  - `FAIL s1-committed-stab-on-telegraph-tick-72: Stab from 183 = Telegraph + 73`;
+  - `FAIL s1-crossed-p1-during-cooldown-no-new-telegraph: ... on P1 274 (cooldown tick 52)`;
+  - `FAIL no-splat: first SPLAT/REFORM tick: 420` (scenario 2);
+  - `FAIL s3-checkpoint-fork-held-through-splat-and-reform: ... false`;
+  - `script: tcgetattr/ioctl: Operation not supported on socket` (the Try tooling, with no TTY).
+- **Cause and fix:** in every case the game was right and the driver was wrong.
+  - The Telegraph start was read late: the fork's own events were 108 and 180, exactly 72 apart. The driver now reads transitions from the sampled rows.
+  - The crossing check was stricter than R5: the cross now starts on the Retract, and the check asserts the cooldown window.
+  - The scenario 2 route stood on P2 after fork 2's cooldown: it now alternates plates.
+  - The scenario 3 check ignored R7's "finish, then hold": it now matches `test_a9_respawn.gd:65`.
+  - The source check now looks at tracked files only, and the Try script falls back to a plain transcript without a TTY.
+
+  After the fixes, all three scenarios printed `CAPTURE OK` (7 / 0, 9 / 0, 7 / 0).
+- **Source:** `youtube/claude-liam-jelly-hop-a9/CAPTURE.md`, "Problems met"; `capture/validate-s{1,2,3}-godot.log`; session 05 transcript.
 
 ## Considered, not included (no failure recorded)
 - **R1 "within 1 tick":** session 03 chose to assert each position crossing on the crossing tick itself, because "within 1 tick" would let a one-tick-late fork pass (`sessions/a9/03-build-resume.jsonl:838`). That was a design decision made before running; no run failed because of it.

@@ -1,0 +1,194 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 95,
+  "duration_ms": 1244500,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== LOG SIZE ===
+-rw-r--r--@ 1 kiran  staff    28K Dec  9 23:03 sessions/a9/03-build-resume.excerpt.md
+-rw-r--r--@ 1 kiran  staff    38K Dec  9 23:03 sessions/a9/04-review-cost-teach-evidence.excerpt.md
+-rw-r--r--  1 kiran  staff   3.4M Dec  9 23:18 sessions/a9/05-fixes-excerpts-report-film-prep.jsonl
+
+=== TRACKED CHANGES ===
+ M .gitignore
+ M A9-CHECKLIST.md
+ M CHANGE-BRIEF.md
+ M TEST-REPORT.md
+ M logs/a9-wrong-ex2_check_telegraph_60fps.log
+ M logs/a9-wrong-ex3_check_recovery_60fps.log
+ M logs/solution_check_recovery_60fps.log
+ M logs/solution_check_telegraph_60fps.log
+ M logs/starter_check_recovery_60fps.log
+ M logs/starter_check_telegraph_60fps.log
+ M teach/DEBUGGING.md
+ D teach/solution/common/provided.gd
+ D teach/solution/common/provided.gd.uid
+ M teach/solution/ex2_commit/ex2_fork.gd
+ M teach/solution/ex2_commit/ex2_your_code.gd
+ M teach/solution/ex3_recover/ex3_fork.gd
+ M teach/solution/ex3_recover/ex3_your_code.gd
+ D teach/starter/common/provided.gd
+ D teach/starter/common/provided.gd.uid
+ M teach/starter/ex2_commit/ex2_fork.gd
+ M teach/starter/ex2_commit/ex2_your_code.gd
+ M teach/starter/ex3_recover/ex3_fork.gd
+ M teach/starter/ex3_recover/ex3_your_code.gd
+
+=== NEW FILES ===
+?? evidence/fresh-copy-823497b.txt
+?? evidence/fresh-copy-ca0656f.txt
+?? logs/a9-rigcopy-ex1_check_detection_60fps.log
+?? scripts/excerpt_session.py
+?? sessions/a9/03-build-resume.excerpt.md
+?? sessions/a9/04-review-cost-teach-evidence.excerpt.md
+?? sessions/a9/05-fixes-excerpts-report-film-prep.jsonl
+?? sessions/a9/05-review-bundle.txt
+?? teach/REPORT.md
+?? youtube/claude-liam-jelly-hop-a9/
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/contact_sheet.png
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/final-run.log
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/final-run2.log
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/final-run3.log
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/final-run4.log
+
+=== DIFF STAT ===
+ .gitignore                                  |  4 +++
+ A9-CHECKLIST.md                             | 50 +++++++++++++++------------
+ CHANGE-BRIEF.md                             |  4 +++
+ TEST-REPORT.md                              |  6 ++--
+ logs/a9-wrong-ex2_check_telegraph_60fps.log | 21 ++----------
+ logs/a9-wrong-ex3_check_recovery_60fps.log  | 13 ++------
+ logs/solution_check_recovery_60fps.log      | 13 ++------
+ logs/solution_check_telegraph_60fps.log     | 14 ++------
+ logs/starter_check_recovery_60fps.log       |  7 +---
+ logs/starter_check_telegraph_60fps.log      | 14 ++------
+ teach/DEBUGGING.md                          | 52 +++++++++++++++++++++++++++--
+ teach/solution/common/provided.gd           | 29 ----------------
+ teach/solution/common/provided.gd.uid       |  1 -
+ teach/solution/ex2_commit/ex2_fork.gd       | 24 ++++++++++---
+ teach/solution/ex2_commit/ex2_your_code.gd  |  2 +-
+ teach/solution/ex3_recover/ex3_fork.gd      | 29 ++++++++++++----
+ teach/solution/ex3_recover/ex3_your_code.gd |  2 +-
+ teach/starter/common/provided.gd            | 29 ----------------
+ teach/starter/common/provided.gd.uid        |  1 -
+ teach/starter/ex2_commit/ex2_fork.gd        | 24 ++++++++++---
+ teach/starter/ex2_commit/ex2_your_code.gd   |  2 +-
+ teach/starter/ex3_recover/ex3_fork.gd       | 29 ++++++++++++----
+ teach/starter/ex3_recover/ex3_your_code.gd  |  2 +-
+ 23 files changed, 188 insertions(+), 184 deletions(-)
+
+=== FINAL REPORT ===
+I've done all seven parts. Nothing is committed, no game code under `godot/` changed, and none of the protected files was touched. Two things need your call before the film: no real captured play exists yet, and the Try segment's challenge waits on your TUTORIAL.md.
+
+## 1. Part B: the starter leaked both earlier answers
+
+**Findings.** The starter had both answers in readable form:
+- **Exercise 1:** `teach/starter/common/provided.gd:11–24` was the whole answer (both bands, Idle ↔ Track, the consecutive counter with its reset, Telegraph on the 6th tick). `ex2_fork.gd:12` and `ex3_fork.gd:13–15` called it.
+- **Exercise 2:** `provided.gd:26–29` was the answer (`if b.ticks >= 72: b.enter(Brain.STAB)`). `ex3_fork.gd:17` called it.
+
+**Change, made identically in both projects:**
+- `common/provided.gd` and its `.uid` are deleted.
+- Each scene's fork script now runs a fixed rig:
+  - Ex2: Track on the first tick in the strike band, Telegraph 5 ticks later.
+  - Ex3: the same, with the Stab scheduled 72 ticks after the Telegraph on the fork's own clock.
+  - Neither uses the 220 px band or a consecutive count.
+- One comment line changed in each of `ex2_your_code.gd` and `ex3_your_code.gd`.
+- 12 files, +86/−88.
+
+The Telegraph and Stab ticks are the same as before. Visibly, Track now starts at the strike band (tick 50 instead of 31), and the on-screen aim count stays 0 in Ex2 and Ex3.
+
+**Control:** I pasted the Ex2 rig's logic into the Ex1 stub, and it fails `check_detection` 3 / 5 (`logs/a9-rigcopy-ex1_check_detection_60fps.log`).
+
+**Runs** (each project imported fresh first; no log has a script, shader or loading error):
+
+| Check | Solution | Starter |
+|---|---|---|
+| check_detection | exit 0, 8 / 0 | exit 1, 4 / 4 |
+| check_telegraph | exit 0, 6 / 0 | exit 1, 4 / 2 |
+| check_recovery | exit 0, 7 / 0 | exit 1, 2 / 5 |
+
+Logs: `logs/{solution,starter}_check_*_60fps.log`.
+
+**Wrong answers**, rebuilt from the updated solution in a fresh `/tmp/a9s05/a9-wrong-exN` (no `rm -rf`). Each exits 1 and prints its §5 message word for word:
+
+| Exercise | Result | Message | Log |
+|---|---|---|---|
+| 1 | 6 / 2 | "Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band." | `logs/a9-wrong-ex1_check_detection_60fps.log:21` |
+| 2 | 5 / 1 | "Leaving range changed the attack time. Finish the committed countdown independently of detection." | `logs/a9-wrong-ex2_check_telegraph_60fps.log:24` |
+| 3 | 5 / 2 | "The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires." | `logs/a9-wrong-ex3_check_recovery_60fps.log:21` |
+
+Every PASS/FAIL/RESULT line in all 12 logs matches session 04; only trace lines changed. **`cmp`:** all four check files are still identical across the two projects, and they weren't edited.
+
+## 2. Parts A, C, D and E: files written
+
+- **CHANGE-BRIEF.md:** Revision 2 appended exactly as given (+4 lines, nothing else changed).
+- **teach/DEBUGGING.md:**
+  - five new entries: D1 the failed first benchmark; D2 the session 04 denial; D3 a status command I ran in the wrong folder; D4 the leak fix; D5 my capture-tooling failures;
+  - section C's log line numbers are updated to the new logs;
+  - the PENDING header line is kept.
+- **TEST-REPORT.md:** I wasn't asked to touch it, but the reruns made two of its log line references wrong. I fixed those and added a dated rerun note.
+- **Excerpts:** `scripts/excerpt_session.py` (standard library only, run with `python3 -I`). The credential scan found 0 hits in both, so nothing was redacted.
+
+| Excerpt | Size | Source | SHA-256 of source |
+|---|---|---|---|
+| `sessions/a9/03-build-resume.excerpt.md` | 28,678 bytes | 1.80 MB, 839 lines | `034d17c80a002a19dd140e37f91dbd477d559bccf5558be72833eb7538b1ea3a` |
+| `sessions/a9/04-review-cost-teach-evidence.excerpt.md` | 38,695 bytes | 1.74 MB, 999 lines | `c06a62e622f063c0d9d067d4f9506ad5c92b43cb8b3e6b2d2ed6ba55c269a16a` |
+
+Both full `.jsonl` files are now in `.gitignore`.
+- **teach/REPORT.md** (draft):
+  - §2 and §3 are quoted verbatim (I checked each line against the brief), and the rationale is marked PENDING (Kiran);
+  - every file:line in the analysis was checked against the code;
+  - I corrected one claim of my own: scenario 2 is covered only partly headless, because no rule test asserts staggered telegraphs or the 120 px gap.
+
+## 3. Part F: film preparation
+
+**Skills found:**
+- `~/Documents/brutalist.art/skills/make/godot-waikthrough/SKILL.md` (the folder is spelled "waikthrough"; "godot-walkthrough" is its alias). The walker modifier is that skill's `walker` mode, not a separate skill.
+- `~/Documents/brutalist.art/skills/make/show-tell/SKILL.md`
+- `~/Documents/brutalist.art/skills/make/your-turn/SKILL.md`
+
+**Film folder** `youtube/claude-liam-jelly-hop-a9/` (876 KB, no media):
+- `BEAT-SHEET.md`: 27 beats, total **14:01** (Explain 2:10, Show 6:15, Try 1:55);
+- `COVERAGE-PLAN.md`, `CAPTURE.md`, `sources.md`;
+- `capture/`: `capture_driver.gd`, `run_captures.sh`, `try_terminal.sh`, plus validation, dry-run and Try logs and hashes.
+
+**Capture results:**
+- **Headless route checks:** scenario 1 passes 7 / 0, scenario 2 9 / 0, scenario 3 7 / 0. Five earlier failures were all in my driver; the game behaved as specified each time (DEBUGGING D5).
+- **Dry run of scenario 1, labelled not for the film:** exit 0, 301 frames of 3840×2160 MJPEG at 60 fps. The file is outside git (SHA-256 `5b4733f8…c8`). In one frame I checked, the real game is rendered with the debug view drawn ("TELEGRAPH 43", both bands).
+- **Try tooling:** the starter fails 4 / 4 with exit 1, then passes 8 / 0 with exit 0 after the fix. This shell has no terminal, so only a plain transcript was made; the timed recording needs a run in Terminal.
+
+**Sources** (candidates; not added to SOURCES.md):
+- https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf: FSMs are near-universal in game AI, and F.E.A.R.'s FSM has three states (with a planner on top). I read pages 1–2.
+- https://gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai: Halo 2's AI is a hierarchical state machine / behavior tree.
+- https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3: an attack has a wind-up (the telegraph), the hit, then a recovery that opens a window. It's one blogger's analysis, not a studio source.
+- The "committed once it starts" rule has no source and is labelled "my own reading".
+
+## 4. Git state
+
+`git status --short`, excluding untracked a6, evidence and earlier film files:
+```
+ M .gitignore  A9-CHECKLIST.md  CHANGE-BRIEF.md  TEST-REPORT.md  teach/DEBUGGING.md
+ M logs/{a9-wrong-ex2,a9-wrong-ex3}_*.log  logs/{solution,starter}_check_{recovery,telegraph}_60fps.log
+ D teach/{solution,starter}/common/provided.gd(.uid)
+ M teach/{solution,starter}/{ex2_commit/ex2_fork.gd,ex2_commit/ex2_your_code.gd,ex3_recover/ex3_fork.gd,ex3_recover/ex3_your_code.gd}
+?? godot/tests/test_a7_pins.gd.uid   (import-generated; not from this session's runs)
+?? logs/a9-rigcopy-ex1_check_detection_60fps.log  scripts/excerpt_session.py
+?? sessions/a9/0{3,4}-*.excerpt.md  sessions/a9/05-fixes-excerpts-report-film-prep.jsonl  teach/REPORT.md  youtube/claude-liam-jelly-hop-a9/
+```
+`git diff --stat`: 23 files changed, 188 insertions, 184 deletions.
+
+## 5. Checklist rows changed
+
+1.13, 2.3, 2.15, 2.16, 2.17, 2.18, 2.20, 3.5, 3.6, 4.4, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.9, 5.11, 6.4 and 6.8. I also added a "Human pass" section and updated the "Last updated" line. Every human row is unchanged.
+
+## 6. Decisions for you
+
+- **No real captured play exists.** The Show takes would be labelled scripted-input captures unless you record your own play.
+- **Your review of the rig:** do Track starting at the strike band, and the aim count staying 0 on screen in Ex2 and Ex3, read well for a learner?
+- **The Try segment's challenge** waits on your TUTORIAL.md.
+- **Coverage gaps:** three implemented features are in no beat yet: the L key, pause freezing the forks, and Level 1 left unchanged. Either add takes or accept a partial walkthrough.
+- **This session's transcript** (`05-…jsonl`) may need excerpting the same way if it ends up over ~1 MB.

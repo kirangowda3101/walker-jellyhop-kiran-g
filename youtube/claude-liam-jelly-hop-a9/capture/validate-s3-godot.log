@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+PASS brief-values-pinned: detect 220.0 (220) strike 125.0 (125) aim 6 (6) telegraph 72 (72) cooldown 48 (48) down 7 (7) hold 18 (18) up 17 (17)
+RUN s3 start_tick=1 level=2
+INPUT s3 tick=21 key=F3 pressed=true
+INPUT s3 tick=23 key=F3 pressed=false
+INPUT s3 tick=53 key=Enter pressed=true
+INPUT s3 tick=55 key=Enter pressed=false
+PASS debug-view-on: 4 debug views visible
+INPUT s3 tick=57 key=D pressed=true
+INPUT s3 tick=75 key=Space pressed=true
+INPUT s3 tick=77 key=Space pressed=false
+EVENT s3 tick=108 fork=1 name=shadow
+INPUT s3 tick=150 key=Space pressed=true
+INPUT s3 tick=152 key=Space pressed=false
+INPUT s3 tick=170 key=D pressed=false
+INPUT s3 tick=170 key=A pressed=true
+EVENT s3 tick=174 fork=2 name=shadow
+EVENT s3 tick=180 fork=1 name=down
+PASS s3-splat-checkpoint-p1-fork2-mid-telegraph: splat 194, checkpoint 1, fork 2 TELEGRAPH, Telegraph entries [174]
+INPUT s3 tick=195 key=A pressed=false
+EVENT s3 tick=246 fork=2 name=down
+EVENT s3 tick=325 fork=1 name=shadow
+PASS s3-other-fork-stab-on-telegraph-tick-72: fork 2 Telegraph 174, Stab 246 (+72)
+PASS s3-checkpoint-fork-held-or-finishing-then-held: fork 1 at the splat: STAB; hold pending or held on every tick 195..271, held from 222: true
+PASS s3-checkpoint-fork-fresh-cooldown-on-return: fork 1 on return tick 272: IDLE, cooldown 47
+CAPTURE OK: scenario=3 checks=7 failures=0 ticks=1..363 splat@194; control returns@272
+A9 CAPTURE S3: 7 checks / 0 failures
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

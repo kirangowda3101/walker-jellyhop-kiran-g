@@ -1,0 +1,100 @@
+# REPORT — Teaching a reactive fork state machine (A9)
+
+Drafted by Claude Code (session 05). Kiran writes or approves every section before submission. Pending items are marked.
+
+## 1. Learner, objectives and rationale
+
+The two passages below are Kiran's, quoted word for word from CHANGE-BRIEF.md §2 and §3.
+
+### The learner (CHANGE-BRIEF.md §2, Kiran)
+
+The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen.
+
+### Learning objectives (CHANGE-BRIEF.md §3, Kiran)
+
+1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1, `check_detection.gd`.
+2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2, `check_telegraph.gd`.
+3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3, `check_recovery.gd`.
+4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → All three exercises, followed by a learner explanation.
+
+### Rationale
+
+Rationale for the progression: PENDING (Kiran)
+
+## 2. Implementation analysis (Claude Code's draft)
+
+### 2.1 Architecture
+
+**Two modes, one fork node.** `godot/features/fork/fork.gd` has `enum Mode { CYCLE, REACTIVE }` (`fork.gd:13`), and the default is `CYCLE` (`fork.gd:38`). Every public method the session, shader, music and SFX already use (`phase()`, `harmless_in()`, `advance()`, `hold_raised()`, `restart_at_safe()`, `tip_y()`, `shadow_amount()`, `warning()`) starts with `if mode == Mode.REACTIVE:` and otherwise runs the a8 code unchanged (`fork.gd:165–236`). A reactive fork maps its states onto the existing phases (`_ai_phase()`, `fork.gd:360–368`): Idle and Track show SAFE, Telegraph shows SHADOW, Stab shows DOWN and then HOLD, and Retract shows UP. So the A5 warning shader, the A6 effects, the A7 animation and the session's SFX and music logic read a reactive fork exactly as they read a fixed-cycle one, and none of their files was edited.
+
+**The state machine.** `_ai_advance()` (`fork.gd:370–417`) runs once per tick:
+- Idle: count down the cooldown, then Idle → Track when the jelly is present and `dx ≤ 220` (`:377–384`);
+- Track: back to Idle when `dx > 220` or the jelly isn't present (`:386–387`), otherwise count consecutive strike-band ticks (`dx ≤ 125`) and reset the count on leaving (`:390`);
+- Track → Telegraph on the 6th consecutive tick (`:410–413`);
+- Telegraph → Stab after 72 ticks, with no reference to the jelly (`:391–395`, "R3: committed");
+- Stab (7 down + 18 hold) → Retract (17) → Idle with a 48-tick cooldown (`:396–409`).
+
+The fork emits `ai_event("shadow")` and `ai_event("down")` on the start ticks, with the same strings `advance()` returns (`fork.gd:16`, `:414–416`).
+
+**Sensing is read-only.** A reactive fork gets two read-only inputs from the session: a `presence` callable that returns `state == State.PLAYING` (`session.gd:141`), and the jelly node as `target`, from which it reads only `global_position.x` (`jelly_dx()`, `fork.gd:348–352`). It writes no jelly or session state. The fork has no `_physics_process` of its own. The session, at physics priority 10 (`session.gd:45`), calls `advance()` on every fork in `_advance_forks()` (`session.gd:317–326`, called from `_physics_process` at `:353–355`). The player runs at the default priority 0, so a fork always reads the position from the current tick, after the jelly has moved (CHANGE-BRIEF.md §7, failure case 4).
+
+**Clock.** Every rule counts physics ticks: integer counters (`ai_n`, `ai_aim`, `ai_cool`), never `delta` and never rendered frames. `godot/project.godot` states `physics/common/physics_ticks_per_second=60`, and every A9 rule test asserts it first (`godot/tests/a9_base.gd`). The forks advance only in PLAYING, SPLAT and REFORM (`session.gd:354`), so pause, intro and win freeze them (R8). The rendered-rate test runs at `--fixed-fps 30` and `144` and still measures a 72-tick Telegraph: 1.200000 s and 1.201389 s, each within one frame period (`logs/godot_test_a9_rates_30fps.log:176–178`, `logs/godot_test_a9_rates_144fps.log:176–178`).
+
+**Level 2 and the scenarios.** `godot/game/level2.tscn` is the same session script with `level = 2`. It has six plates with gaps of 150, 150, 120, 150 and 170 px and reactive forks on plates 2–5 (`slice_tuning.gd:97–99`). Level 1, built by `Game.new()` with no level argument, keeps every fork in CYCLE mode (R9: `logs/godot_test_a9_level1_60fps.log`). Level 1's win screen loads Level 2 on L (`session.gd:436–437`). Headless coverage of the CHANGE-BRIEF.md §4.6 scenarios:
+1. **A single reactive fork** (approach, linger, bait then cross): R1–R5, on plate 2's fork.
+2. **Two adjacent reactive forks: partly.** R7 (c) has a second reactive fork (fork 2) telegraph and strike while fork 1 is the checkpoint fork (`godot/tests/test_a9_respawn.gd:6–7`), and `test_a9_commit.gd:62` drives fork 2. No test asserts two adjacent forks tracking at once with staggered telegraphs, or uses the 120 px gap between plates 3 and 4. That part is left to play.
+3. **Respawn on a reactive checkpoint plate** while a neighbour's committed attack finishes: R7 (a)–(c) (`logs/godot_test_a9_respawn_60fps.log`).
+
+**Debug view.** `godot/features/fork/ai_debug_view.gd`: one node per reactive fork, hidden by default and toggled by `toggle_ai_debug` (F3, Level 2 only; `session.gd:77–78`, `:423–427`). It draws the 220 px and 125 px bands, the state name and ticks in state, the aim count and cooldown, the held flag, and a line to the jelly with `dx` while in Track. It reads the fork only through its getters. `test_a9_debug` checks that F3 flips its visibility and that the state-trace MD5 is the same with the view on and off (`logs/godot_test_a9_debug_60fps.log`).
+
+**Teaching projects.** `teach/starter/` and `teach/solution/` are standalone greybox projects. Their check files are byte-identical. Each exercise's learner code is in its own file (`exN_*/exN_your_code.gd`), and each scene gets its prerequisites from its own fork script, so an unfinished earlier exercise doesn't block a later check. Since session 05 (CHANGE-BRIEF.md Revision 2), Exercises 2 and 3 reach their starting state through a fixed rig in `ex2_commit/ex2_fork.gd` and `ex3_recover/ex3_fork.gd`, not through a copy of the earlier answers (`teach/DEBUGGING.md` D4).
+
+### 2.2 Determinism
+
+The state machine uses no randomness. Its transitions depend only on integer tick counters, the jelly's x position and whether the session is in PLAYING. Physics is pinned at 60 ticks/s and asserted. The tests pin the frame rate with `--fixed-fps`. Spawn positions and plate layout are constants in `slice_tuning.gd`, and the tests drive the jelly only with key events (`Input.parse_input_event`) through the real loop. A sampler at physics priority 1000 makes only read-only queries. R11's equal state-trace MD5 with the debug view on and off shows that the view doesn't perturb the sequence.
+
+### 2.3 Measured cost
+
+- **Method** (A6 cost-script method, CHANGE-BRIEF.md §4.7): `godot/tests/cost_ai.gd` with a test-only fixture, `godot/tests/cost_ai_fixture.gd`. The fixture is the real session with only its level builder overridden.
+- **Cases:** empty, forks_off, and forks_8. In forks_8, 8 reactive forks sit 135–210 px from the jelly, so all 8 track every tick, with the debug view off.
+- **Runs:** 60 warm-up frames and 300 timed frames per case, `--fixed-fps 60`, in three fresh processes.
+- **Machine:** Apple M4.
+
+| Run | forks_8 − forks_off | Per fork per tick | Log |
+|---|---|---|---|
+| 1 | 0.0812 ms | 0.01015 ms | `logs/godot_cost_ai_60fps_run1.log` |
+| 2 | 0.0736 ms | 0.00921 ms | `logs/godot_cost_ai_60fps_run2.log` |
+| 3 | 0.0593 ms | 0.00742 ms | `logs/godot_cost_ai_60fps_run3.log` |
+
+- **Verdict:** every run is under the 0.02 ms per fork per tick budget. The highest, 0.01015 ms, is about half of it.
+- **Resolution:** the 8-fork difference (0.059–0.081 ms) is larger than the run-to-run spread of either case (0.0138 ms and 0.0081 ms).
+- **Evidence:** `evidence/cost-ai-1796873192.6552.json`, `-1796873193.19657.json`, `-1796873193.65203.json`; TEST-REPORT.md, A9, "CPU cost".
+- **What wall time per frame includes:** the time between consecutive process frames. That is one whole engine frame: its physics tick (where `_advance_forks()` calls each fork's `advance()`), the player and the rest of the session, the idle step and the headless dummy render. It isn't the forks' code alone. The forks' share is estimated as the forks_8 − forks_off difference.
+- **Monitors:** Godot's `TIME_PHYSICS_PROCESS` and `TIME_PROCESS` read 0.0000 ms headless, so they are recorded but not used.
+- **Failed first attempt:** kept and labelled (`logs/godot_cost_ai_60fps_attempt1.log`; `teach/DEBUGGING.md` B2, B3, D1).
+
+### 2.4 Limits
+
+- **Horizontal distance only.** Detection uses `dx`, the horizontal distance between centres. A jelly high above a plate in mid-jump counts as "in the strike band". The fork never aims horizontally; its tines span the plate (CHANGE-BRIEF.md §1).
+- **No randomness.** The forks are fully predictable by design. If jitter is added later, it would need a seeded `RandomNumberGenerator` per fork (CHANGE-BRIEF.md §8).
+- **`harmless_in(k)` is conservative.** True guarantees the fork is raised k ticks from now. False makes no promise, so it may say false where the fork would in fact stay raised (CHANGE-BRIEF.md §4.3, R10). R10 checks soundness by reachable-state exploration and checks coverage of the known-safe cases (`logs/godot_test_a9_harmless_60fps.log`).
+- **The L key isn't shown on screen.** Level 1's win-screen text is unchanged, because `test_slice.gd:794` asserts its exact lines. README.md documents the shortcut (CHANGE-BRIEF.md Revision 1).
+- **The cost fixture is test-only.** Level 2 has 4 reactive forks; the 8-fork measurement uses `cost_ai_fixture.gd`, which isn't part of the game.
+- **Wall-time caveat.** The cost is a difference of whole-frame wall times, on one machine (Apple M4), headless. It isn't a profiler measurement of `advance()` alone, and it doesn't cover a windowed or GPU-bound frame.
+- **Not yet checked by eye.** The scenarios have been checked headless only, and scenario 2 only partly (2.1). Whether the Telegraph reads well and feels fair in play, and whether the debug view shows the decision the tests assert, are human checks that are still PENDING (TEST-REPORT.md, A9, "Human checks"; `sessions/a9/A9-HUMAN-CHECKS.md`).
+
+## 3. Predicted vs observed
+
+The predictions are Kiran's (CHANGE-BRIEF.md §6). The observed columns are filled only from a recorded fresh-clone walkthrough and a recorded tryout.
+
+| # | Predicted learner challenge (§6) | Where a check would show it | Fresh-clone walkthrough: PENDING | Tryout: PENDING |
+|---|---|---|---|---|
+| 1 | Counting rendered frames instead of physics ticks. | the tick counts in all three checks, which assert exact physics ticks | PENDING | PENDING |
+| 2 | Cancelling Telegraph when the jelly leaves. | `check_telegraph.gd`, run B (message: "Leaving range changed the attack time. …") | PENDING | PENDING |
+| 3 | Accumulating six ticks across separate visits instead of consecutive contact. | `check_detection.gd`, `no-telegraph-after-interrupted-contact` (message: "Telegraph started after interrupted contact. …") | PENDING | PENDING |
+| 4 | Entering or leaving a state one tick early. | exact-tick assertions in each check (e.g. `track-on-first-tick-within-220`, `reacts-again-on-idle-tick-48`) | PENDING | PENDING |
+| 5 | Assuming passing checks prove the warning feels fair. | no check can show it; objective 4 (learner explanation) and play | PENDING | PENDING |
+
+The "where a check would show it" column records only which check is designed to catch each mistake; three of those mistakes were reproduced as typical wrong answers (`teach/DEBUGGING.md` C1–C3). That is evidence about the checks, not about learners.
+
+**Every effectiveness claim is predicted until a real tryout is recorded.** No learner has used the tutorial or the exercises yet.

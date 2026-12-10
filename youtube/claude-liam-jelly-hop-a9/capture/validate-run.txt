@@ -1,0 +1,7 @@
+mode: validate  scenarios: 1 2 3
+rev: e37cf5fcb9e342f13f523466a8e0b57ad0451213 (git archive, run copy)
+build_id: 3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3
+godot: 4.7.2.stable.official.ed1daf0bf
+recorded: 2026-12-09 23:12 EST
+run_copy: /Users/kiran/Documents/jellyhop-a9-film-work/run-copy-e37cf5f-20261209-231203
+outputs: /Users/kiran/Documents/jellyhop-a9-film-work/validate-20261209-231203

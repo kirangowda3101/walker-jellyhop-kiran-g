@@ -985,10 +985,12 @@ Nothing is looser than CHANGE-BRIEF.md and Revision 1. The only tolerances are f
 | Exercise | Mistake | Exit | PASS / FAIL | §5 message printed word for word | Log |
 |---|---|---|---|---|---|
 | 1 | count builds up across separate visits (no reset) | 1 | 6 / 2 | `Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band.` | `logs/a9-wrong-ex1_check_detection_60fps.log:21` |
-| 2 | countdown cancelled when the jelly leaves range | 1 | 5 / 1 | `Leaving range changed the attack time. Finish the committed countdown independently of detection.` | `logs/a9-wrong-ex2_check_telegraph_60fps.log:39` |
-| 3 | cooldown never started (reacts on Idle tick 1) | 1 | 5 / 2 | `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.` | `logs/a9-wrong-ex3_check_recovery_60fps.log:30` |
+| 2 | countdown cancelled when the jelly leaves range | 1 | 5 / 1 | `Leaving range changed the attack time. Finish the committed countdown independently of detection.` | `logs/a9-wrong-ex2_check_telegraph_60fps.log:24` |
+| 3 | cooldown never started (reacts on Idle tick 1) | 1 | 5 / 2 | `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.` | `logs/a9-wrong-ex3_check_recovery_60fps.log:21` |
 
 Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-line grep (`grep -qxF`).
+
+**Rerun, 2026-12-09, session 05 (CHANGE-BRIEF.md Revision 2).** `common/provided.gd` was removed from both projects; Exercises 2 and 3 now reach their starting state through a fixed rig in their own fork script (`ex2_commit/ex2_fork.gd`, `ex3_recover/ex3_fork.gd`; `teach/DEBUGGING.md` D4). After a fresh `--import` of each project, all 9 checks above and the 3 wrong-answer copies (rebuilt in `/tmp/a9s05/a9-wrong-exN`) were rerun. Every exit code, PASS / FAIL count and message is the same as in the tables; only TRACE lines changed (Track now starts on the first strike-band tick, and the on-screen aim count stays 0 in Exercises 2 and 3). The check files are still byte-identical (`cmp`). Control: the Exercise 2 rig's logic in the Exercise 1 stub fails `check_detection` 3 / 5 (`logs/a9-rigcopy-ex1_check_detection_60fps.log`).
 
 ### Human checks
 
