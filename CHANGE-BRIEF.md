@@ -1,209 +1,208 @@
-# CHANGE-BRIEF — Assignment 7: Animation
+# CHANGE-BRIEF — Assignment 9: Teach One Game-AI Technique (tag a9)
 
-**Jelly Hop: Fork From Above · Version 1 · 2026-11-16**
+Written 2026-12-09, before the first Claude Code prompt of this assignment. Starting point: tag a8 (`0e349ea`). The A8 brief stays in history at tag a8. Dated revisions go below the original and do not replace it.
 
-Starting point: A6 at tag `a6` (`31b9e9e`). The 14 counted A7 baseline runs and separate supplemental checks are in `evidence/a7-baseline/`, committed in `735b200`. Engine: Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility renderer, 1280 × 720. This brief records the plan before implementation. Keep the initial version in history and append dated revisions after reviewing the strips and playing the game.
+## Authorship
 
-## Clips
+**Kiran's sections.** §2 (the learner), §3 (learning objectives), §5 (exercise plan), §6 (predicted learner challenges) and the last answer in §8 were written by Kiran and given in chat. They are merged here with no wording changes.
 
-| Clip | What it communicates | Route | Trigger and authority |
-| --- | --- | --- | --- |
-| `scoot`, looping cycle | The jelly is shuffling along the plate. The cadence and facing should match the current A/B poses. | Two cells on a Sprite2D, held by a discrete `frame` track. | `player.gd` selects SCOOT-A or SCOOT-B. The AnimationPlayer writes the displayed cell. |
-| `land`, committing action | The jelly has touched down, absorbed the impact and settled. I want a quick squash, a short hold and a slower return to upright. | Two Sprite2D cutouts under Node2D pivots. The pieces move and scale without swapping drawings. | `player.gd` selects LAND. The `just_landed` flag marks fresh contact and `land_ticks` gives the phase. The AnimationPlayer writes the rig transforms. |
+Drafting help for those sections: Claude (claude.ai) had pointed out three separate pieces of code a learner could write (the range and aim decision, the committed countdown, and the strike and cooldown transitions). Kiran chose the exercise split and wrote the objectives, exercises, failure messages, challenges and answer.
 
-## Sheet and cycle
+**Drafted with Claude (claude.ai).** §1, §4, §7 and the first three answers in §8. They are built from Kiran's decisions in that chat and from his read-only inspection of `fork.gd`, `session.gd`, `slice_tuning.gd` and `test_fork_warning.gd`.
 
-The source is Kiran Gowda's A2 jelly artwork, made locally with [Stable Diffusion XL Base 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0). The prompts, edits and cutouts are recorded in `ASSET-LOG.md` (prompt at lines 10–11, pose entries at 57–85 and 112–121, cutouts at 166). See `SOURCES.md` for the model and terms. There is no downloaded sheet; the input PNGs are already in the repo, with identical A2 copies under `art/game/`.
+**Kiran's decisions:**
+- a state machine for the forks (Idle → Track → Telegraph → Stab → Retract) that reacts to the jelly's position with a clear warning;
+- an attack that is committed once Telegraph starts;
+- no horizontal sliding: the fork stays centred over its plate;
+- reactive forks in Level 2 only, with Level 1's fixed cycle unchanged;
+- a simple route into Level 2.
 
-The model's [CreativeML Open RAIL++-M terms](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) are dated 2023-07-26 and were checked on 2026-11-16. Section 6 generally leaves the rights in generated output unclaimed by the licensor; output use remains subject to the terms. The public repo and film will contain the artwork, not the model weights. Record the source, author, terms link and date checked in `godot/assets/art/CHAR-SCOOT-SHEET.ATTRIBUTION.md`.
+**Kiran's review.** He reviewed four drafts in chat and asked for these corrections:
+- R6 events observed through the real loop, not through SFX-WARN;
+- R7 limited to the checkpoint fork, as `session.gd` does today;
+- an R10 guarantee that covers an attack already under way, later simplified to a conservative guarantee (true means raised; false makes no promise), with known-safe cases asserted so that returning false everywhere can't pass;
+- 60 physics ticks per second stated explicitly, with the rendered-rate checks kept separate;
+- an authorship note that says only what has happened;
+- one consistent rule on read-only queries in tests;
+- R10 checked by exploring reachable states with identical states merged, not by enumerating input sequences.
 
-| Cell | Source | SHA-256 |
-| --- | --- | --- |
-| 0, left | `godot/assets/art/CHAR-SCOOT-A.png` | `6aa35cf27aa3ed6202f2d0254f1defe456d0db4a387981cf0104be03af6b916a` |
-| 1, right | `godot/assets/art/CHAR-SCOOT-B.png` | `f95dacdb13614d9ed7d4a5798e3bf6df8902d5dcd5186f368631bcce0a4bb271` |
+## 1. The technique
 
-Pack the two 1024 × 1024 RGBA canvases side by side without cropping, resizing or padding. The resulting sheet is `godot/assets/art/CHAR-SCOOT-SHEET.png`, 2048 × 1024, with `hframes = 2` and `vframes = 1`. I will review and run the headless packing tool, `godot/tools/make_scoot_sheet.gd`. It must verify each output cell against its source pixel for pixel. Commit the tool, sheet and `.import` file. Match the source PNG's import `[params]`, including lossless compression, mipmaps and alpha border handling. Keep the bottom-centre anchor at canvas (512, 812), scale 0.106 and the existing texture filter.
+**A finite state machine for a reactive fork: Idle → Track → Telegraph → Stab → Retract → Idle.**
 
-The cycle has **two cells over 14 timeline frames at 60 fps**. Set `Animation.step = 1/60` s, `Animation.LOOP_LINEAR` and `Animation.UPDATE_DISCRETE`. Key cell 0 at 0 and cell 1 at 7/60 s, with length 14/60 s. Hold A on frames 0–6 and B on 7–13. The gap from the last key to the end is one key interval (7/60 s), with no duplicate key at the wrap. On entry or re-entry, sync playback to `(tick % 14) / 60` s. A/B changes inside SCOOT never restart the clip.
+- **What it is.** Each fork decides for itself when to attack, based on where the jelly is, and always gives a fixed, readable warning first. The player never controls the fork.
+- **Why it's worth teaching.** A state machine is the most common first game-AI technique. This one also teaches a design rule that matters for fairness: once the warning starts, the attack is committed. It can't be cancelled, delayed or brought forward.
+- **What it replaces today.** Every fork runs a fixed, position-blind cycle, SAFE → SHADOW → DOWN → HOLD → UP (`godot/features/fork/fork.gd:10`, `:121–134`, `:146–164`), advanced once per physics tick by `session.gd:293–302`. The jelly's position only decides whether SFX-WARN plays (`session.gd:300`). It never decides whether a fork strikes.
+- **Where it does real work.** Reactive forks are the hazard of **Level 2**, the second level of the two-level final project (A8 pitch). Level 1 keeps its fixed-cycle forks unchanged (§4.1, §4.4).
+- **What stays put.** The fork stays centred over its plate and moves only vertically, as it does now. The tines already span the plate's full 200 px width (`slice_tuning.gd:24`), so the fork doesn't aim horizontally.
 
-## Landing reference and phase table
+## 2. The learner
 
-The existing 60 fps `landing-r0` gameplay capture shows the last FALL drawing at frame 291, the first squashed LAND at 292, the last LAND at 299, and upright again at 300. Those are eight rendered LAND frames. The baseline pins will verify the physics timing. The new clip keeps the existing eight-tick window. Set `Animation.step = 1/60` s, `Animation.LOOP_NONE`, and length 8/60 s.
+The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen.
 
-| Phase | Frames at 60 fps | What the player may do | What gameplay reads |
-| --- | --- | --- | --- |
-| Startup | 0–1 | Move or make an eligible hop under the existing rules. | Physics sets `just_landed` at contact on frame 0. The session reads that flag in its physics update. The existing LAND rule selects the 52 × 44 px box. |
-| Active | 2–3 | Keep moving or interrupt with an eligible hop. | The pose code uses `land_ticks`; physics uses the low box. There is no new gameplay window. |
-| Recovery | 4–7 | Keep moving or interrupt with an eligible hop. | The low box persists while LAND is selected. At tick 8, the existing pose rule takes over. In the stationary reference it returns to IDLE and the 52 × 58 px box. |
+## 3. Learning objectives
 
-## Rig design
+1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1, `check_detection.gd`.
+2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2, `check_telegraph.gd`.
+3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3, `check_recovery.gd`.
+4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → All three exercises, followed by a learner explanation.
 
-Cut both pieces from `godot/assets/art/CHAR-IDLE.png` (SHA-256 `2b5ef1aad00cddb51ca6b155bd9a14c343f0b923e0a00c356107c3d56fc08099`). Leave the PNG intact. The upper piece uses rows 0–621, including the whole face. The lower uses rows 622–1023, including the dark band and feet. Rows 609–648 are uninterrupted body colour across the measured interior (x 240–784).
+## 4. Implementation specification
 
-Use `centered = false`, local position `(0, 0)` and `scale = Vector2(0.106, 0.106)` and `texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS` on all three Sprite2D nodes, matching the original pose sprite. The pivots and parents have unit scale at rest, except for the facing mirror. Pivot positions are in game pixels.
+### 4.1 Coexistence with the fixed cycle
 
-- `ScootSprite`: `offset = Vector2(-512, -812)` on each sheet cell.
-- `UpperSprite`: `region_enabled = true`, `region_rect = Rect2(0, 0, 1024, 622)`, `offset = Vector2(-512, -622)`.
-- `LowerSprite`: `region_enabled = true`, `region_rect = Rect2(0, 622, 1024, 402)`, `offset = Vector2(-512, -190)`.
+- **Two modes, one fork node.** `fork.gd` gains a mode: `CYCLE` (the default) or `REACTIVE`.
+  - `CYCLE` runs the existing code path unchanged: `phase_of`, `advance`, `harmless_in`, `hold_raised`, `restart_at_safe`, `tip_y`, `shadow_amount`, `warning`, `is_warning`.
+  - `REACTIVE` runs the new state machine behind the same method names.
+- **Same outputs in both modes.** A reactive fork drives the same outputs the session, shader, music and SFX already read:
 
-`LowerPivot` stays at `(0, 0)` and `UpperPivot` rests at `(0, -20.14)`. At each key, `UpperPivot.position.y = -20.14 * LowerPivot.scale.y`. Use the same width scale and centre line for both pieces and matching easing on all three rig tracks. No rotation, lag or overshoot.
+  | Reactive state | Visuals, as in | `advance()` returns |
+  |---|---|---|
+  | Idle, Track | SAFE (raised, no shadow, `warning` = 0) | "" |
+  | Telegraph | SHADOW (shadow and `warning` ramp over the telegraph) | "shadow" on the Telegraph start tick |
+  | Stab | DOWN, then HOLD | "down" on the Stab start tick |
+  | Retract | UP | "" |
 
-`player.gd` sets the full `FacingPivot` mirror transform: X basis `(facing, 0)`, Y basis `(0, 1)`, origin `(0, 0)`, with `facing` either +1 or -1. Keep the original sprite's `flip_h`. Set starting values in the scene; use no `RESET` clip.
+  So `session.gd`'s SFX-WARN, music-warning and hit logic work unchanged, and the A5 shader, A6 effects and A7 animation are not edited.
+- **Read-only input.** A reactive fork reads the jelly's position and the session state each tick. It never writes jelly, session or game state.
+- **Level 1 is untouched.** `Game.new()` with no level argument builds Level 1 exactly as at tag a8, with every fork in `CYCLE` mode. Every earlier test builds the game this way, so `test_fork_warning.gd` and the fixed-rhythm helpers that call `harmless_in()` (`tests/route_driver.gd:44`, `tests/trace_audio.gd:46`, `tests/test_land_puff_state.gd:105`) keep working without edits.
+- **Level 2 entry route (kept simple).** Level 2 has its own scene that builds the session with `level = 2`. From Level 1's win screen, one key (N) loads it, and every other key on that screen keeps its a8 behaviour. Level 2 can also be opened directly in the editor. The plan step confirms that no earlier test presses N on the win screen. If one does, the plan picks a different single key.
 
-| Frame | Time (s) | Width scale, both pieces | Lower height scale | Upper height scale | Upper pivot y (game px) | Outgoing transition |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 0, impact | 0 | 1.05 | 0.85 | 0.90 | −17.119 | 2.0, ease in |
-| 2, deepest squash | 2/60 | 1.15 | 0.60 | 0.73 | −12.084 | 1.0, hold with identical endpoints |
-| 4, start recovery | 4/60 | 1.15 | 0.60 | 0.73 | −12.084 | 0.5, ease out |
-| 8, rest | 8/60 | 1.00 | 1.00 | 1.00 | −20.140 | End |
+### 4.2 Clock
 
-Use continuous value tracks with linear interpolation and the per-key transitions above. The deepest squash should be about 44 game px tall. At frame 6, I expect width 1.0375, lower height scale 0.90, upper height scale 0.9325, and upper pivot y about −18.13 game px. The frame-8 key defines exact IDLE rest; the live pose selector hands off at tick 8.
+- **Every rule counts physics ticks.** `project.godot` states `physics/common/physics_ticks_per_second = 60` explicitly, written out if it's only implied today; the value doesn't change.
+- **Precondition check.** Every rule test first asserts `Engine.physics_ticks_per_second == 60`, and if that's false it fails on that assertion before measuring anything.
+- **Rule tests R1–R11** run at `--fixed-fps 60`: one physics tick per rendered frame.
+- **The rendered-rate test is separate (RR).** It runs at `--fixed-fps 30` and `144` and checks that a Telegraph still lasts 72 physics ticks, and 1.2 s of game time within one frame period. It is not mixed into the rule tests.
 
-## Scene, authority and states
+### 4.3 Observable rules
 
-Use `godot/features/player/player_visuals.tscn`, rooted at `PlayerVisuals` (Node2D). Put `AnimationPlayer` beside `FacingPivot`, with `Scoot` and `LandRig` under `FacingPivot`. The three Sprite2D nodes are `Scoot/ScootSprite`, `LandRig/LowerPivot/LowerSprite` and `LandRig/UpperPivot/UpperSprite`. Use one embedded AnimationLibrary referencing `godot/animations/scoot.tres` and `godot/animations/land.tres`. Author the keys in the saved resources. Set `root_node = ".."` on the AnimationPlayer.
+All values are in physics ticks at 60 per second. `dx` is the horizontal distance from the jelly's centre to the fork's centre. "The jelly is present" means the session state is PLAYING. Defaults live in one tuning block.
 
-| Track relative to `PlayerVisuals` | Update mode |
-| --- | --- |
-| `FacingPivot/Scoot/ScootSprite:frame` | Discrete |
-| `FacingPivot/LandRig/LowerPivot:scale` | Continuous |
-| `FacingPivot/LandRig/UpperPivot:position` | Continuous |
-| `FacingPivot/LandRig/UpperPivot:scale` | Continuous |
+| # | Rule |
+|---|---|
+| R1 Detection | **Idle → Track** on the first tick that the jelly is present, `dx ≤ 220 px` (the plate's half-width of 100 px plus the smallest gap of 120 px) and the cooldown is over. **Track → Idle** on the first tick that `dx > 220 px` or the jelly isn't present. Both happen within 1 tick of the crossing. |
+| R2 Aim | **Track → Telegraph** once the jelly is present with `dx ≤ 100 px` (its centre under the tine span) for **6 consecutive ticks** (0.1 s). Leaving the strike band resets the count. |
+| R3 Committed telegraph | **Telegraph** lasts exactly **72 ticks** (1.2 s), then becomes **Stab**, whether the jelly stays, leaves, comes back, or splats somewhere else. The only exception is the checkpoint fork on a splat (R7). |
+| R4 Strike | **Stab** lasts exactly **25 ticks**: down for `ticks(STRIKE_DOWN)` = 7, hold for `ticks(STRIKE_HOLD)` = 18. Then **Retract** lasts `ticks(STRIKE_UP)` = 17 ticks, then **Idle**. These reuse the existing strike constants. |
+| R5 Cooldown | After Retract, the fork stays **Idle for 48 ticks** (0.8 s) and ignores the jelly, even inside the strike band. Then R1 applies again. This is the player's "bait, then cross" window. |
+| R6 Events | During Telegraph, `warning` = (k + 1) / 72 on the k-th Telegraph tick (k = 0 … 71), and it's 0 in Idle and Track. Each attack produces exactly one "shadow" event, on the Telegraph start tick, and exactly one "down" event, on the Stab start tick. |
+| R7 Respawn (checkpoint fork only) | Matches `session.gd:273–275` and `:241–243`: on a splat, only the fork over the **checkpoint plate** (if it has one, and it's reactive) is held. If it's in Idle, Track or Telegraph, it's held raised at once, and a Telegraph is dropped. If it's in Stab or Retract, it finishes the attack, then holds. When control returns, it enters **Idle with a fresh 48-tick cooldown**. **Every other reactive fork keeps deciding through SPLAT and REFORM**, as fixed-cycle forks keep their rhythm today (`session.gd:294`). The jelly isn't present then, so these forks can't start tracking or aiming (R1, R2), but a Telegraph, Stab or Retract already under way runs to the end (R3, R4). |
+| R8 Freeze | While paused, during the intro, or at the win, no reactive state or tick counter changes, because the session doesn't advance forks there. |
+| R9 Level 1 unchanged | Every Level 1 fork is in `CYCLE` mode, and every earlier suite reproduces its baseline counts. |
+| R10 `harmless_in(k)` guarantee | See below. |
+| R11 Debug view | The input action `toggle_ai_debug` (F3, off by default) shows each reactive fork's detection band (220 px), strike band (100 px), state name and ticks-in-state, plus a line to the jelly while in Track. Toggling it doesn't change the state sequence. |
 
-Only the AnimationPlayer writes to the animated nodes. `player.gd` requests playback and controls facing and visibility through the parent pivots. The original pose sprite stays outside this scene and the new facing pivot. The player script still sets its `texture` and `flip_h` even while it is hidden. Keep `p.sprite` pointing to it and keep `p.textures["IDLE"]`; existing tests and the capture helper read them.
+**R10, what `harmless_in(k)` guarantees for a reactive fork (a conservative guarantee).**
 
-| Existing poses, in priority order | Visual and clip |
-| --- | --- |
-| SPLAT, RESPAWN, CELEBRATE | Original sprite; no clip |
-| ANTIC, RISE, FALL | Original sprite; no clip |
-| LAND when grounded with `land_ticks > 0` | Landing rig; `land` |
-| SCOOT-A, SCOOT-B when grounded with `abs(velocity.x) > 8` and no higher pose | Scoot sprite; `scoot` |
-| WORRY, BORED, IDLE | Original sprite; no clip |
+- **True** guarantees that the fork is **raised** (Idle, Track or Telegraph, or held) **exactly k ticks from now, whatever the jelly does**.
+- **False** makes no safety promise either way.
+- For a held fork, the guarantee assumes the hold lasts those k ticks, the same assumption `CYCLE` mode makes for `held`. The session returning control is not a jelly movement.
+- The implementation may return false wherever it isn't sure. It must return true at least in these **known-safe cases**, which sit well inside the truly safe windows:
 
-Keep `choose_pose()` and its order and return values unchanged. On fresh touchdown, play LAND from frame 0 if LAND is selected. If LAND returns after an override while its countdown is still active, seek to `(8 − land_ticks) / 60` s. Movement alone does not end LAND. On any exit from LAND or SCOOT, stop the old clip. A hop, walk-off or session override can interrupt LAND. If the selected pose after LAND is SCOOT, start the loop at the current A/B phase. No AnimationTree, AnimatedSprite2D or method tracks.
+  | Fork state now | Must return true for |
+  |---|---|
+  | Held, not finishing an attack | every k = 0 … 200 |
+  | Telegraph with L ticks left | every k < L (the rest of the committed warning) |
+  | Track | every k < 72 (no Stab can start before a full Telegraph) |
+  | Idle with c cooldown ticks left | every k ≤ c |
+  | Stab or Retract with r ticks left in the attack | every k with r ≤ k < r + 48 (the cooldown after the attack ends) |
 
-### Jump interrupt predictions
+- `CYCLE`-mode `harmless_in` is unchanged (§4.1).
 
-Tick 0 is touchdown in the uninterrupted baseline. Use a separate replay per case, with a stationary hop onto the starting plate and no overrides. Send a fresh jump press through `Input.parse_input_event` before the designated physics tick reads it. `buffer_ticks` and `coyote_ticks` are both 6. The code evaluates jump eligibility before detecting the current tick's floor contact. The −1 and 0 cases are predicted to show LAND for one tick before the buffered hop. Verify the timing with the baseline pins.
+### 4.4 Boundaries (must not change)
 
-| Boundary | One tick before | On the boundary | One tick after |
-| --- | --- | --- | --- |
-| 0, startup | −1: buffer; LAND at 0, ANTIC at 1 | 0: buffer; LAND at 0, ANTIC at 1 | 1: ANTIC at 1 |
-| 2, active | 1: ANTIC at 1 | 2: ANTIC at 2 | 3: ANTIC at 3 |
-| 4, recovery | 3: ANTIC at 3 | 4: ANTIC at 4 | 5: ANTIC at 5 |
-| 8, end | 7: ANTIC at 7 | 8: ANTIC at 8 instead of IDLE | 9: IDLE at 8, then ANTIC at 9 |
+- Player movement, collision, input handling and existing input actions. Two things are added: the action `toggle_ai_debug`, and the N key on Level 1's win screen (§4.1).
+- The A7 game-state authority (`session.gd` states and flow) for Level 1.
+- The A5 fork warning shader, A6 particle effects and A7 animation. Their source files are not edited.
+- `CYCLE` fork behaviour, `slice_tuning.gd`'s existing values, and every earlier test file. Earlier tests are not edited, weakened or deleted.
 
-## Clocks and boundaries
+### 4.5 Evidence split
 
-Set `callback_mode_process` to `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS` ([Godot 4.7 reference](https://docs.godotengine.org/en/4.7/classes/class_animationmixer.html)). Confirm the callback and 60 physics ticks per second in the running project. Gameplay reads on physics too: the player sets `just_landed` and selects the box; the session handles the landing event. Neither clip keys a gameplay value.
+**Rule for every headless test:**
+- **Allowed:** read-only queries. These are calls that change no state, such as `phase()`, the reactive state and ticks-in-state getters, `warning()` and `harmless_in(k)`.
+- **Never:** calling anything that advances or decides AI behaviour (`advance()`, a transition or decision function), or writing fork, jelly or session state.
+- The game moves only through the real loop, with the jelly driven by real key events (`Input.parse_input_event`).
+- State is recorded by a per-tick sampler at physics priority 1000 (after the player and the session), as `test_fork_warning.gd` does.
+- Every rule test first asserts `Engine.physics_ticks_per_second == 60`.
+- The plan step confirms that every query the tests use is free of side effects.
 
-The synced frame must show on the entry tick, without an extra advance. After the pose and animation have both updated, compare the displayed clip phase with the expected phase. Let SCOOT advance normally after entry, and compare it with the player tick modulo 14 across many wraps and re-entries. Expect zero ticks of difference. A single extra advance on entry would be a 1/60 s error.
+| Rule | Evidence |
+|---|---|
+| R1–R5 | Headless rule tests at `--fixed-fps 60`: state and ticks-in-state logged per tick, and tick counts asserted. R1 includes a one-tick-late control that must fail. |
+| R6 | Headless. In `REACTIVE` mode only, the fork emits a signal `ai_event(name)` from inside its own tick, with the same string `advance()` returns ("shadow" or "down"). The `CYCLE` path doesn't emit it. The test connects to the signal and logs `Engine.get_physics_frames()` for each event; the sampler records state and `warning` on the same tick. **Asserts:** "shadow" is logged exactly once per attack, on the tick the state first reads Telegraph and `warning` reads 1/72; "down" is logged exactly once, on the tick the state first reads Stab. The session's SFX-WARN trigger is checked only as a consistency check for "down", when its on-screen and plate conditions hold; it isn't evidence for "shadow". |
+| R7 | Headless, real input. (a) Splat with the jelly's checkpoint on a reactive plate, while that fork is in Telegraph: it's held at once, then in Idle with a 48-tick cooldown when control returns. (b) The same with that fork mid-Stab: the Stab finishes, then it holds. (c) A second reactive fork, not the checkpoint fork, mid-Telegraph at the splat: its Stab still starts on Telegraph tick 72, and it doesn't track or aim during SPLAT and REFORM. |
+| R8 | Headless: a real Esc press mid-Telegraph; state and counters are frozen, then resume by exactly 1 tick. |
+| R9 | Headless: every earlier suite at its pinned rate, counts equal to the baseline, plus one assertion that the Level 1 forks are `CYCLE`. |
+| R10 | Headless, by reachable-state exploration. On chosen ticks (fork in Idle, Track, Telegraph, mid-Stab, mid-Retract, and held), the sampler records the fork's full state and `harmless_in(k)` for k = 0 … 200. The test then explores forward from that recorded state, one tick at a time, using a copy of the state machine's transition rules and constants. Each tick, the jelly can be in one of four input classes: absent; present outside the detection band; present inside the detection band but outside the strike band; present in the strike band. The successor states are collected, and **identical states are merged** (same state, ticks-in-state, aim count and remaining cooldown), so each tick holds a small set of reachable states. Input sequences are never enumerated. **Asserts:** (1) **soundness:** for every k where `harmless_in(k)` is true, every reachable state at k is raised; (2) **coverage:** `harmless_in(k)` is true in every known-safe case in §4.3, so an implementation that returns false everywhere fails. |
+| RR | Headless, separate runs at `--fixed-fps 30` and `144`: Telegraph lasts 72 physics ticks, and 1.2 s of game time within one frame period. |
+| R11 | Headless: F3 via `parse_input_event` flips visibility, and the state-trace MD5 is the same with debug on and off. **Human check:** does the view show the decision the tests assert? |
+| Telegraph readability and fairness in play | **Human check only:** several runs of each Level 2 scenario. |
 
-Among existing gameplay files, change only the visual setup and pose-to-visual mapping in `player.gd`. Preserve the original pose selection, timing, movement, input, collision, pose-to-box rule, tuning, session, other objects, original PNGs, A5 shaders and A6 effects. Presentation reads gameplay state without writing it. The existing tests, their counts and the gameplay pins should be unchanged.
+### 4.6 Scenarios (more than one)
 
-## Evidence and frame strips
+1. **Single reactive fork.** Approach, linger (telegraph, then dodge or splat), and bait-then-cross during the cooldown.
+2. **Two adjacent reactive forks.** Both track; staggered telegraphs make the crossing a timing decision.
+3. **Respawn on a reactive checkpoint plate.** Hold, then cooldown on return, while a neighbouring fork's committed attack plays out (R7).
 
-| Rule | How to check it |
-| --- | --- |
-| Sheet and registration | The packing tool compares the cells against their sources. Compare import parameters. Read back dimensions, grid and frame keys in the range 0–1. Use the SCOOT strip to check the feet at the swap and wrap, facing both ways. |
-| Clip resources | Read back both clips before wiring. Resolve every track, reject unexpected targets including `LowerPivot:position`, and check update modes, length, step, loop mode, key times, transforms, easing and the seam equation. Use a half-frame tolerance for saved key times. |
-| State and timing | Check the mapping and clip names against the saved scene. Observe `current_animation` and log the tick, pose, `land_ticks`, expected and actual clip time, and visible scoot cell after both updates at 30, 60 and 144 render fps. Use the real game loop and `Input.parse_input_event`. |
-| Gameplay and edges | Commit behavior pins before wiring. Capture the pin replay with collision overlays so the log can be checked against the screen. Re-run pins and the 14 baseline runs after wiring. Test the interrupt table, walk-off and overrides, including return to LAND while ticks remain. Check the protected paths in the diff. |
-| Mutations and fresh import | In separate worktrees, break a track subname, disable SCOOT looping and key cell 2. Each must fail the corresponding check. In a fresh-cache worktree, import and read back both clips and the sheet. The valid native rig should still load. Record the actual results in `TEST-REPORT.md`. |
-| Visual judgment | Watch at least five normal-speed SCOOT wraps, play the landing repeatedly and interrupt every phase. Check the seam, feet, distinct phases and IDLE hand-off on light and dark backgrounds. Write my first visual verdict before comparing other readings. Record the predicted revision and before/after strips and verdict in `TUNING.md`. |
+### 4.7 Budget
 
-Use `res://previews/land_preview.tscn` and `res://previews/scoot_preview.tscn`, both reusing the live visual scene. Render LAND in Movie Maker at 30 fps on the starting plate with the real table and room at 1280 × 720. Make a clean strip and a matching collision-overlay strip, both labelled as fixtures. Align the trigger so it is captured at rig frame 0, and confirm the capture index and boundaries with a frame log.
+- **Agents.** The design allows up to **8 reactive forks** in a level, all tracking at once in the worst case.
+- **Clock.** Decisions happen once per **physics tick** at 60 Hz.
+- **Budget.** **≤ 0.02 ms (20 µs) CPU per fork per tick**, so ≤ 0.16 ms for 8 forks, about 1% of a 16.7 ms frame.
+- **Measurement.** The A6 cost-script method: an empty-scene baseline, 60 warm-up frames, 300 timed frames, three repeats in three fresh processes, `--fixed-fps 60`, 8 forks with the jelly inside every detection band, debug view off.
 
-| Relative capture | What to check |
-| --- | --- |
-| Trigger − 1 | Airborne FALL before contact |
-| Trigger | Frame 0: partial squash and planted feet |
-| Trigger + 1 | Frame 2: deepest squash, about the height of the low box |
-| Trigger + 2 | Frame 4: same squash, now beginning recovery |
-| Trigger + 3 | Frame 6: eased rise, joined cut and fixed feet |
-| Trigger + 4 | Tick 8: IDLE hand-off without a pop, seam or anchor shift |
+## 5. Exercise plan
 
-Capture SCOOT at 60 fps to see each seven-tick swap. Keep `landing-r0` labelled as the existing 60 fps gameplay reference, separate from the fixtures.
+Exercise 1: Detect the jelly
 
-## Predicted failures
+* Starter provides: a greybox scene, player controls, state display, and working update loop.
+* Learner writes: detection conditions and the six-consecutive-tick counter.
+* Check asserts: correct detection boundaries, Telegraph after six qualifying ticks, and counter reset when the jelly leaves the strike band.
+* Typical failure message: `Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band.`
 
-1. A continuous scoot track could switch cells early, or a discrete rig could jump between key poses. The read-back checks the modes; the tick log and strip show the result.
-2. A misspelled track could leave part of the rig frozen. Resolve every target and check that the broken-subname worktree fails.
-3. A double advance on entry or later drift could desync the loop. Check the cell and clip time against the pose through re-entries and wraps at all three render rates.
-4. The pieces could gap, overlap or show a filtering line even at rest. Check the seam equation at keys and inspect the moving silhouette and IDLE hand-off in the clean strip.
-5. A capture one tick out of alignment could miss the 30 fps boundary frames. Check the trigger and sampled phases in the capture log.
+Exercise 2: Commit the attack
 
-## Seven handout answers
+* Starter provides: working detection and an unfinished Telegraph countdown.
+* Learner writes: the countdown and transition to Stab.
+* Check asserts: Stab begins exactly 72 physics ticks after Telegraph starts, including when the jelly leaves and returns.
+* Typical failure message: `Leaving range changed the attack time. Finish the committed countdown independently of detection.`
 
-1. **Routes.** The Sprite2D read-back checks slicing, frame indices, discrete updates and timing; a SpriteFrames read-back would inspect its own frame and animation data. The native cutout rig read-back resolves real pivot properties and checks movement and easing; there are no imported bones.
-2. **Continuous frame values.** Linear interpolation would evaluate numeric frame indices between the keys instead of holding the first cell. With adjacent indices 0 and 1 there is no third drawing, but integer rounding can make the switch happen before the intended key. Discrete updates give each cell its full seven-tick hold. With interpolation across the loop wrap, B can also switch back to A early.
-3. **Step.** Both clips use 1/60 s. On a 1/30 s editing grid, snapped keys can only land on even frames of this timeline. LAND's keys at 2, 4 and 8 fit; SCOOT's swap at frame 7 does not.
-4. **Authority.** The AnimationPlayer alone writes the new sprite frame and rig transforms. The player script writes the original sprite, facing and visibility parents, and requests playback. A script setting the animated frame or transforms, or a second animation node targeting them, would compete.
-5. **Clocks.** Both clips and gameplay use physics ticks. Gameplay reads ground contact and the existing countdown, not a window in a clip. Expect zero logical disagreement; an extra advance on entry would show a 1/60 s error.
-6. **Cycle seam.** The last key is at 7/60 s and the length is 14/60 s, one key interval apart. An extra hold on a duplicated cell at the wrap would make the shuffle hesitate.
-7. **Fresh import.** This is a native rig. An imported clip's loop mode would belong in its per-animation import settings. Here it belongs in the saved clip. Verify both clips and the sheet from an empty import cache in a worktree.
+Exercise 3: Recover before attacking again
+
+* Starter provides: working detection, Telegraph, and visual helpers.
+* Learner writes: seven ticks of descent, eighteen of hold, seventeen of retract, and forty-eight of cooldown.
+* Check asserts: each duration and transition, with no tracking or new Telegraph during cooldown.
+* Typical failure message: `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.`
+
+Use separate exercise scenarios within the starter project so unfinished earlier exercises do not block later checks. All learner stubs must parse and run.
+
+## 6. Predicted learner challenges
+
+* Counting rendered frames instead of physics ticks.
+* Cancelling Telegraph when the jelly leaves.
+* Accumulating six ticks across separate visits instead of consecutive contact.
+* Entering or leaving a state one tick early.
+* Assuming passing checks prove the warning feels fair.
+
+## 7. Predicted failure cases in the implementation
+
+1. **The telegraph isn't committed.** The fork drops back to Track or Idle when the jelly leaves mid-Telegraph, or restarts the count when it returns. *Caught by* the R3 test: the jelly leaves at Telegraph tick 30, and Stab must still start at tick 72.
+2. **Decisions counted in rendered frames or `delta`, not physics ticks.** *Caught by* the RR test: at 30 and 144 fps the Telegraph must still be 72 physics ticks.
+3. **Reactive behaviour leaks into Level 1.** A changed default mode, or `harmless_in` changed for `CYCLE` forks. *Caught by* R9: the earlier suites drift from their baseline counts, and the Level 1 mode assertion fails.
+4. **Detection reads the jelly's position from the previous tick** (physics priority order), so transitions land 1 tick late. *Caught by* R1's "within 1 tick" assertion, with a one-tick-late control that must fail.
+5. **Respawn hold applied to every reactive fork, or to none.** A non-checkpoint fork drops its committed Telegraph on a splat, or the checkpoint fork stabs during re-form. *Caught by* R7 (a) and (c).
+6. **`harmless_in` says true when Stab or Retract is reachable at that tick**, for example during an attack under way or just after a Telegraph ends. *Caught by* the R10 soundness assertion at mid-Stab, mid-Retract and Telegraph. The opposite mistake, returning false everywhere, is caught by the R10 coverage assertions.
+
+## 8. Short answers
+
+- **Built into Godot?** No. Godot has no state-machine node for game AI, so the whole technique is our own code, and the tutorial shows all of it.
+- **Which clock, and what cost?** Every physics tick, at an explicitly configured 60 per second (§4.2), through the session's existing `_advance_forks()`. That's the same clock the fixed cycle uses, and A7's tick-versus-frame distinction applies. Rendered-rate behaviour is checked separately (RR). At 8 forks the budget is ≤ 0.16 ms per tick; the cost script measures it.
+- **What makes it deterministic?** The state machine uses **no randomness**: transitions depend only on integer tick counters, the jelly's position and the session state. On top of that, physics runs at 60 ticks per second (asserted), the frame rate is pinned (`--fixed-fps`), spawn positions and plate layout are fixed, and the jelly is driven by scripted key events. If jitter is ever added, it will come from a seeded `RandomNumberGenerator` per fork.
+- **Headless versus learner?** Headless checks verify the observable behavior associated with objectives 1–3. They also verify that toggling the debug view does not change behavior. They cannot prove understanding. Objective 4 requires a learner to explain a trace, diagnose a mistake, and judge the warning during play. Teaching effectiveness remains predicted until a real tryout happens.
 
 ---
 
-## Revision 1 — 2026-11-16 (before wiring, after the Step 5 plan)
+## Revisions
 
-Version 1 above is unchanged. This revision adds one rule, records one Version 1 case as unreachable through real input, and adds one predicted failure. It follows the read-only Step 5 plan (`sessions/a7/session-5a.jsonl`).
-
-### Pause: clips freeze with the game
-
-Escape sets the session to PAUSED and disables the player (`session.gd` lines 248–252) without pausing the tree. While the player is disabled, `tick` and `land_ticks` stop changing (`player.gd` lines 97–99) and no override is set (`session.gd` line 392). So if the player pauses during LAND or SCOOT, the selected pose stays the same: LAND stays LAND and SCOOT stays SCOOT for the whole pause. An AnimationPlayer on the physics callback would keep advancing: the rig would finish its squash, or the scoot keep shuffling, while the game is frozen.
-
-Rule: while the player is disabled and a clip is selected, `player.gd` pauses the AnimationPlayer. On the first enabled tick, the clip re-enters through the same synced entry as Version 1, with no extra advance: LAND at `(8 − land_ticks) / 60`, SCOOT at `(tick % 14) / 60`. Movement, input, collision and pose selection are unchanged; only what the visual layer shows during a pause changes.
-
-Checked by: the per-tick state test pauses with Escape during LAND and during SCOOT, and checks that the selected pose stays the same, the clip time stays frozen while paused, and it resumes at the synced time. My eyes: the pause hold in play.
-
-### LAND resume after an override: kept, but not reachable through real input
-
-Version 1 says that if LAND returns after an override while its countdown is still active, the clip seeks to `(8 − land_ticks) / 60`. Every override (SPLAT, REFORM, WON) ends through `reset_at()`, which sets `land_ticks = 0` (`player.gd` line 78; `session.gd` lines 239 and 354). So LAND never returns after an override with ticks remaining. The rule stays in the code as a safeguard, but no real-input test can reach it. The same synced resume is exercised through pause, above. In the edge tests, the override-resume case is reported as "not reachable through real input", not as a pass.
-
-### Predicted failure 6: the SCOOT swap tick and the float32 key
-
-The second SCOOT key is stored as a 32-bit float: 0.116666667163 s, slightly above the exact 7/60 = 0.116666666667 s (`logs/test_a7_scoot_readback_60fps.log`, `KEYTIME`). A playback position that reaches exactly 7/60, whether by seeking to `(tick % 14) / 60` or by adding 1/60 seven times, sits about 5 × 10⁻¹⁰ s below the key. Unless the engine's discrete-key lookup tolerates that, the first SCOOT-B tick of every cycle would still show cell 0: a swap one tick late, with A held for 8 ticks and B for 6.
-
-Checked by: the timing probe (supplemental) logs the displayed cell on the swap tick at 30, 60 and 144 fps, and the per-tick state test then checks the cell against the pose on every tick. If it happens, the agent stops and reports. The keys, the step and the cycle spec do not change without a further dated revision.
-
-### Evidence split: one addition
-
-| Rule | How to check it |
-| --- | --- |
-| Entry order and the swap tick (engine assumptions A1–A4 in the Step 5 plan) | `godot/tests/probe_a7_entry_order.gd`, supplemental and not counted. It plays its own instance of `player_visuals.tscn`, never the game's, at 30, 60 and 144 fps, before `player.gd` changes. |
-
----
-
-## Revision 2 — 2026-11-16 (after wiring, after the hand-off probe)
-
-Version 1 and Revision 1 are unchanged. This revision changes one entry: the direct LAND → SCOOT switch.
-
-### Direct LAND → SCOOT switch seeks one tick earlier
-
-The wired state test failed 132/5 at 30, 60 and 144 fps (74fe4b5): when LAND hands off to SCOOT in one tick, SCOOT showed one tick ahead. The hand-off probe (fd4d855; variants H0 `stop()`, H1 `stop(true)`, H2 no stop) showed the cause: when `play()` is called on an AnimationPlayer that is already playing a clip, its own physics update later in the same tick adds 1/60 s. Fresh entries (R1) do not get this extra advance.
-
-Rule: on a direct LAND → SCOOT switch only (old clip `land`, new clip `scoot`, not a resume after a pause), `player.gd` keeps `stop()` and `play(&"scoot")` and seeks to `fposmod((tick % 14) / 60 − 1/60, scoot length)`. The AnimationPlayer's own update then lands exactly on `(tick % 14) / 60`. All other entries are unchanged: fresh entries, touchdowns (LAND from 0) and resumes (LAND at `(8 − land_ticks) / 60`, SCOOT at `(tick % 14) / 60`).
-
-The resume exclusion was the agent's call, which I accepted: a paused AnimationPlayer is not playing, and fd4d855 measured the extra 1/60 only when it was. A pause during LAND followed by SCOOT on the first enabled tick therefore keeps the plain seek. No test covers that case; it is recorded as an untested edge.
-
-Checked by: probe variant H3 (`godot/tests/probe_a7_entry_order.gd`; `logs/probe_a7_entry_order_{30,60,144}fps.log`; 5c0fb9a). For each phase k = 0..13, the switch tick and the 31 ticks after it, 448 ticks per rate: 0 time failures (circular distance within 1e-6 s) and 0 cell failures at all three rates. k = 0 reads 0 on the switch tick, and all 32 ticks expected at 7/60 per rate show cell 1. After the change: the state test reports 132/0 at 30, 60 and 144; pins 31/0 with PINDIGESTs identical to fe9a1f0; the 14 baseline runs and both read-backs are unchanged.
-
----
-
-## Revision 3 — 2026-11-17 (Step 7, landing r1, kept)
-
-Version 1 and Revisions 1 and 2 are unchanged. This revision changes the depth of the landing squash. It is a tuning change I chose after my r0 verdict in TUNING.md ("A7 — landing, r0"): the landing looked smooth, but the hold was easier to see frame by frame than at normal speed. I kept it after my r1 verdict ("A7 — landing, r1: my verdict").
-
-### Deeper squash at frames 2 and 4
-
-Lower height scale 0.60 → 0.55 at the keys at 2/60 and 4/60 s. Upper pivot y follows the seam rule: −20.14 × 0.55 = −11.077 game px. Key times (0, 2/60, 4/60, 8/60 s), transitions (2.0, 1.0, 0.5), widths (1.05, 1.15, 1.15, 1.00), upper height scales (0.90, 0.73, 0.73, 1.00) and the keys at 0 and 8/60 are unchanged. The 2/2/4 timing and the eight-tick window are unchanged.
-
-| Frame | Time (s) | Width scale, both pieces | Lower height scale | Upper height scale | Upper pivot y (game px) | Outgoing transition |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 2, deepest squash | 2/60 | 1.15 | 0.55 | 0.73 | −11.077 | 1.0, hold with identical endpoints |
-| 4, start recovery | 4/60 | 1.15 | 0.55 | 0.73 | −11.077 | 0.5, ease out |
-
-At frame 6 I now expect width 1.0375, lower height scale 0.8875, upper height scale 0.9325 and upper pivot y about −17.874 game px. The deepest squash is about 43 game px tall (Version 1: about 44).
-
-Checked by: `test_a7_land_readback.gd` at 60 (135/0; frame-6 sample 0.8875 and −17.874); state 132/0 and edges 397/0 at 30, 60 and 144; pins 31/0 with all PINDIGEST lines unchanged; scoot read-back 62/0; structure 29/0 (9ada865). My eyes: the r1 strip (`captures/land/r1/`) and the r0/r1 comparison at normal speed.
+(none yet)
