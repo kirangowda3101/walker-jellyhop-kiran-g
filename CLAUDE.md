@@ -85,7 +85,23 @@
   ./scripts/run-test.sh test_a9_debug.gd 60       # R11 (godot/tests/test_a9_debug.gd)
   ./scripts/run-test.sh test_a9_rates.gd 30       # RR, also at 144 (godot/tests/test_a9_rates.gd)
   ```
-- **Teaching projects (CHANGE-BRIEF.md §5; Checkpoint 5, not built yet):** `teach/starter/` and `teach/solution/`, each a standalone Godot project. Checks: `GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60`, likewise `check_telegraph.gd` and `check_recovery.gd`, and the same three with `GODOT_PROJECT=teach/solution` (`scripts/run-test.sh:5`). The starter must fail each on an assertion; the solution must pass all three.
+  Every rule test's second check, `brief-values-pinned`, pins the tuning block to the brief's literal values (220, 125, 6, 72, 48, 7, 18, 17) (`godot/tests/a9_base.gd`, `_main()`). Logs: `logs/godot_test_a9_<rule>_<rate>fps.log`.
+- **A9 cost (supplemental, not counted; CHANGE-BRIEF.md §4.7, Revision 1):** three fresh processes, one wrapper call each, then copy the log, because the wrapper overwrites it:
+  ```sh
+  ./scripts/run-test.sh cost_ai.gd 60 300   # godot/tests/cost_ai.gd; fixture godot/tests/cost_ai_fixture.gd
+  cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run<N>.log   # N = 1, 2, 3
+  ```
+  Each run writes `evidence/cost-ai-<unix time>.json`. The primary measure is wall time per frame, since the engine monitors read 0 headless (`godot/tests/cost_ai.gd` header).
+- **Teaching projects (CHANGE-BRIEF.md §5):** `teach/starter/` and `teach/solution/`, each a standalone Godot 4.7 project (its own `project.godot`, Compatibility renderer, `physics/common/physics_ticks_per_second=60`). The checks in `teach/<project>/tests/` (`check_base.gd`, `check_detection.gd`, `check_telegraph.gd`, `check_recovery.gd`) are byte-identical in both projects. Learner code: `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd`, `ex3_recover/ex3_your_code.gd`, the only files that differ apart from `project.godot`'s name. From the repository root:
+  ```sh
+  godot --headless --path teach/solution --import   # once per fresh clone (likewise teach/starter)
+  GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_detection.gd 60   # must PASS (exit 0); log logs/solution_check_detection_60fps.log
+  GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_telegraph.gd 60   # must PASS
+  GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_recovery.gd 60    # must PASS
+  GODOT_PROJECT=teach/starter  ./scripts/run-test.sh check_detection.gd 60   # must FAIL on an assertion (exit 1); log logs/starter_check_detection_60fps.log
+  GODOT_PROJECT=teach/starter  ./scripts/run-test.sh check_telegraph.gd 60   # must FAIL on an assertion
+  GODOT_PROJECT=teach/starter  ./scripts/run-test.sh check_recovery.gd 60    # must FAIL on an assertion
+  ```
 
 ## Ownership (A9)
 
