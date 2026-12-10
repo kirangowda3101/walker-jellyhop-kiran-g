@@ -1,13 +1,8 @@
-# CAPTURE: tooling for the A9 film (session 05: tooling, headless validation and one DRY RUN only)
+# CAPTURE: the A9 film's gameplay takes and tooling
 
-Written by Claude Code, 2026-12-09. **No film take has been recorded.** What exists:
-- the tooling;
-- a headless validation of the three scenario routes (no video);
-- one 5-second windowed **dry run** of scenario 1, which proves the tooling works. **The dry run is not for the film.**
-- a validation run of the Try-segment terminal tooling, as a plain transcript.
+Written by Claude Code. **Session 06 (2026-12-09) recorded the six film takes** (scenarios 1–3 and the three new beats S4–S6, Kiran's decisions 2 and 3); see "Session 06" at the end. The session 05 sections below are kept as written then (tooling, headless validation, one dry run that is not for the film).
 
-Every capture here is **scripted input**, not a human playtest.
-
+Every capture here is **scripted input** through the real game loop, not a human playtest. Human playtesting is a separate requirement and is still pending (`sessions/a9/A9-HUMAN-RECORD.md`).
 ## Method (the A7 film's capture contract, reused)
 
 - **Run copy:** `capture/run_captures.sh` exports HEAD's `godot/` with `git archive` into a fresh folder, `/Users/kiran/Documents/jellyhop-a9-film-work/run-copy-<sha>-<stamp>/`. The repository's game is never run or changed. The script stops if tracked files under `godot/` have uncommitted changes, because the capture would not then show HEAD. Untracked import-generated `.uid` files are ignored, since they aren't in the archive.
@@ -50,3 +45,59 @@ Every capture here is **scripted input**, not a human playtest.
 - `bash capture/run_captures.sh take 1 2 3` from Terminal: windowed 4K takes. Kiran approves them before use; an AVI stays outside git.
 - `bash capture/try_terminal.sh` in Terminal, for the timed terminal recording.
 - Then `coverage.json`, `beat_sheet.json`, `RIFF.md`, `SHOTLIST.md`, `FACTCHECK.md`, `PROMPTS.md` and `BUILD-PROMPT.md` per the skill, with measured times and hashes.
+
+## Session 06 (2026-12-09): the film takes
+
+**What changed in the tooling (all copy-only; nothing in `godot/` changed):**
+- `capture_driver.gd` has three new scenarios:
+  - **4**, L on Level 1's win screen loads Level 2;
+  - **5**, Esc pause mid-telegraph;
+  - **6**, Level 1's fixed cycle.
+
+  The driver also adds an on-screen label to every frame: `Scripted input — real game, not human play`. It's a `CanvasLayer` in the tree root, outside the game's scenes.
+- Scenarios 4 and 6 load Level 1 (`res://game/main.tscn`) and route it with `tests/route_driver.gd`'s read-only `plan()` over the fixed rhythms, as `tests/test_dome_glints_state.gd` does. The route is key events only, decided after each tick and read on the next.
+- **A second disclosed write in scenario 4:** `SceneTree.current_scene` is set to the Level 1 node the driver adds. This is a tree setting, not game state. The game's own L handler (`session.gd:436–438`, `change_scene_to_file`) can then replace Level 1, as it does when Level 1 is the main scene. `game.test_mode = true` is also set on the new Level 2 instance (same disclosed write as before).
+- `run_captures.sh` accepts scenarios 1–6.
+
+**Headless validation first** (`bash capture/run_captures.sh validate 1 2 3 4 5 6`, rev `18a5abc`):
+- every scenario `CAPTURE OK`: S1 7 / 0, S2 9 / 0, S3 7 / 0, S4 4 / 0, S5 7 / 0, S6 7 / 0 (`validate-s{1..6}-godot.log`);
+- import attempt 1 exited 134 (an engine abort with a C++ backtrace, in `…/validate-20261209-233903/import-1.log`), and attempt 2 exited 0. The script retries once for exactly this case, which an earlier README notes for fresh-cache imports.
+
+**The takes** (`bash capture/run_captures.sh take 1 2 3 4 5 6`; windowed, Movie Maker, `--fixed-fps 60`; recorded 2026-12-09 23:43 EST):
+- rev `18a5abc1eed338cb59aa532826ba8ab68c27a346`; build_id `3a4dc17f6f1715ad197ce189ab6a83dd09cdeb1c99fec56640a76a22bde4d4a3`. This build_id is the same as session 05's, because `godot/` is unchanged since then.
+- Godot 4.7.2.stable.official.ed1daf0bf, `OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M4`.
+- Every take: Godot exit 0, `CAPTURE OK`, no error pattern, ffprobe `mjpeg,3840,2160,60/1`.
+- **Each take's PASS/FAIL lines are identical to its headless validation** (`diff` of `validate-sN-godot.log` and `take-sN-godot.log`, session 06). The S6 input log is byte-identical to the validation's (same SHA-256).
+
+| Take | File (outside git) | Duration | Frames | Resolution | SHA-256 | Checks | Shows |
+|---|---|---|---|---|---|---|---|
+| S1 | `take-s1.avi` | 5.967 s | 358 | 3840 × 2160, MJPEG, 60 fps | `27c4e9215199928c4150b7144eccfc4d5ab916f24a1d5f5754b94ac8b7a1f393` | 7 / 0 | Telegraph 108 → Stab 180 on empty P1; cross on cooldown tick 35 |
+| S2 | `take-s2.avi` | 7.800 s | 468 | same | `eca13e08d245a52ec98f5ae8c500a6da509883435a4166494559759755da2772` | 9 / 0 | fork 2 Telegraph 174, fork 3 Telegraph 246; fork 2 strikes empty P2 at 413 |
+| S3 | `take-s3.avi` | 6.117 s | 367 | same | `62038061f68a68b619d110d2e86c3cb8f5a1d1c3c1933eb8c56b524dd294c18c` | 7 / 0 | splat 194 (checkpoint P1, fork 2 mid-Telegraph); control returns 272 |
+| S4 | `take-s4.avi` | 14.183 s | 851 | same | `102c30ab9cf7a27d09eb5a29d19281ed72ee17072983660413866141bff879e4` | 4 / 0 | Level 1 WON 555, 0 splats; prompt 616; L read 662 → `level2.tscn`, 4 reactive forks, INTRO; Level 1 node freed |
+| S5 | `take-s5.avi` | 5.850 s | 351 | same | `4be755461f5a250c2a57bfa3185463c194605b845db8e123211d8613b35331d4` | 7 / 0 | Esc on Telegraph tick 20; PAUSED 129..219 (91 ticks), forks unchanged; resume at 21; Stab 271 = 108 + 72 + 91, jelly on P0 |
+| S6 | `take-s6.avi` | 11.067 s | 664 | same | `63f142fed6f37fe21819beb3191d2c39bb4ab880ed6765ff0181f27ddb55cdf7` | 7 / 0 | Level 1: F3 → 0 debug views; 5 CYCLE forks, cycle position +1 on all 2875 fork-ticks checked; fork 1 descends at 281 with the jelly on P0; route to P2, no splat |
+
+- Folder: `/Users/kiran/Documents/jellyhop-a9-film-work/take-20261209-233926/`. The SHA-256 of every AVI and input log is also in `capture/take.sha256`.
+- Durations are from ffprobe (`format=duration`). Each take starts at the intro: the Level 2 takes press F3 at tick 20 and Enter about tick 52.
+
+**Frames inspected** (extracted with ffmpeg, scaled, looked at; my observations of single stills, not judgements of play):
+- S5 frame 170: PAUSED overlay, fork 1 "TELEGRAPH 20", forks 2–3 "IDLE 75", both bands drawn, the label at the bottom left.
+- S4 frames 640 and 720: "SAFE! / press any key to play again" with the jelly in the dome, then the "JELLY HOP / Fork From Above" intro after L.
+- S6 frame 288: fork 1 down on the empty P1, the jelly on P0, no debug view, the label.
+
+**For Kiran (S4):** Level 2's intro shows the same title card as Level 1's, so the S4 take's last 2.5 s don't show anything that says "Level 2". The checks prove that the scene changed (`level2.tscn`, level 2, 4 reactive forks), but the picture doesn't show it. Options: narrate it; extend scenario 4 to skip the intro and show F3's debug view; or accept it as it is. I haven't changed it.
+
+**Timing against the beat budgets:** every take's action is shorter than its beat (e.g. S2: 7.8 s of footage for a 1:00 beat). The narration window therefore needs labelled replays and held frames outside the real action interval (godot-waikthrough timing contract). The action itself is never slowed.
+
+**Try segment:** `capture/try_terminal.sh` ran for real in this session: starter `check_detection` 4 passed / 4 failed, exit 1 → the fix → 8 / 0, exit 0 (`try-transcript.txt`, SHA-256 `fad0a6e2…55df`; work folder `…/try-20261209-234205/`). This shell has no TTY, so no live terminal recording was possible. `capture/try_reconstruct.py` draws the transcript's lines, unchanged, as three 3840 × 2160 stills labelled `Reconstruction of a real run (log: youtube/claude-liam-jelly-hop-a9/capture/try-transcript.txt)`:
+
+| Still (outside git, `media/try/`) | SHA-256 |
+|---|---|
+| `T1-reconstruction.png` | `da256713ab1478d370ae2073e3400d43264ee8cbeb24373474ac709db111e237` |
+| `T2-reconstruction.png` | `c4f482823f0cbfc3f9eb56d98fee771118220d46b4b298d038199cedd29d5337` |
+| `T3-reconstruction.png` | `f3d5869671e3e2e826f3e0b2a3fbf9108e6715c3b1c0577d4d057fdfafbf4522` |
+
+A live recording is still possible: run `bash youtube/claude-liam-jelly-hop-a9/capture/try_terminal.sh` in Terminal.
+
+**Not done (by instruction):** no TTS, no `beat_sheet.json`, no `coverage.json` with times, no render.

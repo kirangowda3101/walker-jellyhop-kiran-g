@@ -18,3 +18,14 @@ __pycache__/
 # A9 claude -p transcripts over ~1 MB: kept locally; the labelled excerpts (sessions/a9/*.excerpt.md) go in the repository instead
 sessions/a9/03-build-resume.jsonl
 sessions/a9/04-review-cost-teach-evidence.jsonl
+sessions/a9/05-fixes-excerpts-report-film-prep.jsonl
+
+# A9 film: capture and render media stay out of git (names, durations and SHA-256 are in youtube/claude-liam-jelly-hop-a9/CAPTURE.md)
+youtube/claude-liam-jelly-hop-a9/**/*.avi
+youtube/claude-liam-jelly-hop-a9/**/*.mov
+youtube/claude-liam-jelly-hop-a9/**/*.wav
+youtube/claude-liam-jelly-hop-a9/**/*.png
+youtube/claude-liam-jelly-hop-a9/media/
+youtube/claude-liam-jelly-hop-a9/exports/
+youtube/claude-liam-jelly-hop-a9/explain/_stills/
+youtube/claude-liam-jelly-hop-a9/explain/media/

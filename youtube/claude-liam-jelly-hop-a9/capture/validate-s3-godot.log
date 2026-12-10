@@ -27,7 +27,7 @@ PASS s3-checkpoint-fork-held-or-finishing-then-held: fork 1 at the splat: STAB; 
 PASS s3-checkpoint-fork-fresh-cooldown-on-return: fork 1 on return tick 272: IDLE, cooldown 47
 CAPTURE OK: scenario=3 checks=7 failures=0 ticks=1..363 splat@194; control returns@272
 A9 CAPTURE S3: 7 checks / 0 failures
-WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

@@ -1,4 +1,15 @@
 extends "res://common/fork_base.gd"
+## ==========================================================================================================
+## SCRIPTED SCAFFOLDING - not part of the technique. It reaches Telegraph by a fixed rig so this exercise works
+## even if Exercise 1 isn't done; real detection is Exercise 1.
+## Why it looks different from Exercise 1 on screen:
+##   - Track starts only when the jelly reaches the orange strike band (125 px), not the blue detection band
+##     (220 px), because the rig has no detection band.
+##   - The aim display stays 0, because the rig doesn't count consecutive ticks; it starts the Telegraph a fixed
+##     5 ticks after Track starts. That is the same tick Exercise 1's rule gives when the jelly walks straight in
+##     and stays (the Track tick counts as aim 1, so the 6th strike-band tick is Track + 5).
+## The state display shows "scripted setup" while the rig is in control.
+## ==========================================================================================================
 ## Exercise 2 fork. Provided; you don't edit this file.
 ## Telegraph runs YOUR countdown (ex2_your_code.gd). Stab is where this exercise ends: the fork then stays down
 ## (Exercise 3 brings it back up). Press R to restart the scene.
@@ -26,3 +37,8 @@ func decide(b: Brain, dx: float) -> void:
 				b.enter(Brain.TELEGRAPH)
 		Brain.TELEGRAPH:
 			YourCode.step_telegraph(b, dx)
+
+func _draw() -> void:
+	super._draw()
+	if brain.state == Brain.IDLE or brain.state == Brain.TRACK:   # the states the rig drives in this scene
+		draw_string(ThemeDB.fallback_font, Vector2(-160.0, -282.0), "scripted setup", HORIZONTAL_ALIGNMENT_CENTER, 320.0, 16, Color(1.0, 0.85, 0.4))

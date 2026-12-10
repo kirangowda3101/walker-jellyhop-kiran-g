@@ -281,6 +281,11 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
 - Replacing `scripts/run-test.sh` with the A9 handout version (`565d257`).
 - `teach/TUTORIAL.md` and `teach/REPORT.md` are his to write; neither exists yet.
 
-**Commercial-game claims:** none yet.
+**Commercial-game claims (A9 film)** (added in session 06, 2026-12-09, after Kiran's decision 4; details and quotes in `youtube/claude-liam-jelly-hop-a9/sources.md`):
+- Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006. Read: pages 1–2 of https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a course-handout copy). It supports one claim in the film: FSMs are common in commercial game AI, and F.E.A.R.'s characters use a three-state FSM with A* planning of action sequences on top (p. 1, p. 2).
+- The committed telegraph is **our design choice** (CHANGE-BRIEF.md §1), not attributed to any game.
+- Not used: the Dark Souls 3 blog analysis (dropped by Kiran's decision 4) and Isla's Halo 2 paper.
+
+**Film tools (A9, planned; nothing rendered or voiced yet):** Godot 4.7.2 Movie Maker for the scripted-input gameplay takes (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`); Manim Community 0.20.1 for the show-tell Explain drawings (`youtube/claude-liam-jelly-hop-a9/explain/`); the Brutalist `godot-waikthrough` (walker mode), `show-tell` and `your-turn` skill workflows. Narration (Kokoro `am_onyx`) and the render come after Kiran's observations.
 
 **Collaborators:** none. A9 is individual work, with AI assistance as recorded above.

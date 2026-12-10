@@ -5,6 +5,7 @@
 #   bash youtube/claude-liam-jelly-hop-a9/capture/run_captures.sh validate 1 2 3   # headless, no movie: routes only
 #   bash youtube/claude-liam-jelly-hop-a9/capture/run_captures.sh dryrun 1          # windowed 4K, ~5 s, NOT for the film
 #   bash youtube/claude-liam-jelly-hop-a9/capture/run_captures.sh take 1 2 3        # windowed 4K film takes
+#   (session 06: scenarios 4, 5 and 6 added: L to Level 2, Esc pause mid-telegraph, Level 1 fixed cycle)
 #
 # 1. Exports HEAD's godot/ with `git archive` into $WORK/run-copy-<sha>/ (a fresh folder; never rm -rf),
 #    fingerprints it BEFORE adding anything (source-manifest.txt; build_id = its SHA-256), and stops if the
@@ -22,8 +23,8 @@ stop() { echo; echo "STOPPED: $*" >&2; exit 1; }
 
 MODE="${1:-}"; shift || true
 case "$MODE" in validate|dryrun|take) ;; *) stop "usage: run_captures.sh validate|dryrun|take <scenario...>";; esac
-[ "$#" -ge 1 ] || stop "name at least one scenario (1, 2 or 3)"
-for s in "$@"; do case "$s" in 1|2|3) ;; *) stop "unknown scenario: $s";; esac; done
+[ "$#" -ge 1 ] || stop "name at least one scenario (1 to 6)"
+for s in "$@"; do case "$s" in 1|2|3|4|5|6) ;; *) stop "unknown scenario: $s";; esac; done
 
 HERE="$(cd -- "$(dirname -- "$0")" && pwd)"
 REPO="$(cd -- "$HERE/../../.." && pwd)"

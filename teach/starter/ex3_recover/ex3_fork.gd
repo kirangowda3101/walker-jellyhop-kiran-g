@@ -1,4 +1,16 @@
 extends "res://common/fork_base.gd"
+## ==========================================================================================================
+## SCRIPTED SCAFFOLDING - not part of the technique. It reaches Telegraph by a fixed rig so this exercise works
+## even if Exercise 1 isn't done; real detection is Exercise 1. It also starts the Stab from a fixed schedule,
+## so this exercise works even if Exercise 2 isn't done; the real countdown is Exercise 2.
+## Why it looks different from Exercise 1 on screen:
+##   - Track starts only when the jelly reaches the orange strike band (125 px), not the blue detection band
+##     (220 px), because the rig has no detection band.
+##   - The aim display stays 0, because the rig doesn't count consecutive ticks; it starts the Telegraph a fixed
+##     5 ticks after Track starts. That is the same tick Exercise 1's rule gives when the jelly walks straight in
+##     and stays (the Track tick counts as aim 1, so the 6th strike-band tick is Track + 5).
+## The state display shows "scripted setup" while the rig is in control (Track and Telegraph).
+## ==========================================================================================================
 ## Exercise 3 fork. Provided; you don't edit this file.
 ## Stab, Retract and the cooldown in Idle run YOUR code (ex3_your_code.gd). Press R to restart the scene.
 ##
@@ -39,3 +51,8 @@ func describe(b: Brain) -> String:
 	if b.state == Brain.STAB:
 		return YourCode.stab_part(b)
 	return Brain.NAMES[b.state]
+
+func _draw() -> void:
+	super._draw()
+	if brain.state == Brain.TRACK or brain.state == Brain.TELEGRAPH:   # the states the rig drives in this scene
+		draw_string(ThemeDB.fallback_font, Vector2(-160.0, -282.0), "scripted setup", HORIZONTAL_ALIGNMENT_CENTER, 320.0, 16, Color(1.0, 0.85, 0.4))

@@ -25,9 +25,29 @@ extends "res://tests/a9_base.gd"
 ##   3  respawn on a reactive checkpoint plate: the R7 (c) route (bait_p2_into_sauce): checkpoint P1, fork 2
 ##      mid-Telegraph at the splat; fork 1 (checkpoint fork) holds, after finishing an attack under way; fork 2's
 ##      committed attack plays out during SPLAT and REFORM; on return fork 1 is Idle with a fresh cooldown.
+## Session 06 (2026-12-09) adds three short scenarios for Kiran's decision 2 (film coverage):
+##   4  L loads Level 2 from Level 1's win screen: Level 1 (res://game/main.tscn) played to the dome by key
+##      events chosen with tests/route_driver.gd's read-only plan() over the fixed fork rhythms (the same route
+##      as tests/test_dome_glints_state.gd), then L once "press any key to play again" is shown; Level 2 must
+##      replace Level 1 (its own scene file, level 2, four reactive forks) and play its intro.
+##   5  Esc pause freezes the forks mid-telegraph (R8): Level 2, F3 on, fork 1 telegraphs at the jelly on P1;
+##      Esc on Telegraph tick 20, 90 ticks paused, Esc again; then the S1 dodge back to P0, so the Stab lands
+##      on an empty plate 72 playing ticks after the Telegraph started.
+##   6  Level 1 keeps its fixed cycle (R9): Level 1; F3 (an ordinary key there: no debug view); the jelly stands
+##      on P0 for 300 ticks while fork 1 strikes the empty P1 on schedule, then the planner route hops to P1 and
+##      P2. Every Level 1 fork is CYCLE, and its cycle position (read-only `t`) advances by exactly 1 per PLAYING
+##      tick whatever the jelly does.
+## Scenario 4 sets SceneTree.current_scene to the Level 1 node it adds (a tree setting, not game state), so that
+## the game's own L handler (change_scene_to_file) replaces it as it does when Level 1 is the main scene.
+## Every frame carries an on-screen label added by this driver (a CanvasLayer in the root, outside the game's
+## scenes, copy-only): "Scripted input — real game, not human play".
 ## Exit 0 and "CAPTURE OK" only if the route completed and every check passed. With CAPTURE_MAX_TICKS set, the
 ## driver stops after that many ticks from the start and prints "DRY RUN STOP" (a dry run proves the tooling only).
 ## Log (CAPTURE_LOG): one JSON line per physics tick (after every node ran that tick), plus event lines.
+
+const LEVEL1 := "res://game/main.tscn"
+const Route = preload("res://tests/route_driver.gd")
+const LABEL_TEXT := "Scripted input — real game, not human play"
 
 var scenario := 0
 var log_file: FileAccess
@@ -39,30 +59,39 @@ func run() -> void:
 	scenario = int(OS.get_environment("SCENARIO"))
 	max_ticks = int(OS.get_environment("CAPTURE_MAX_TICKS"))
 	var path := OS.get_environment("CAPTURE_LOG")
-	if path == "" or scenario < 1 or scenario > 3:
+	if path == "" or scenario < 1 or scenario > 6:
 		check("capture-environment", false, "CAPTURE_LOG=%s SCENARIO=%s" % [path, OS.get_environment("SCENARIO")])
 		return
 	log_file = FileAccess.open(path, FileAccess.WRITE)
 	suite = "A9 CAPTURE S%d" % scenario
 	quiet = true
-	await start_level2("s%d" % scenario)
+	_add_label()
+	var level := 1 if scenario in [4, 6] else 2
+	if level == 1:
+		await start_level1("s%d" % scenario)
+	else:
+		await start_level2("s%d" % scenario)
 	game.test_mode = true   # disclosed above
 	start_tick = now()
 	for f in reactive_forks():
 		var idx: int = f.plate_index
 		f.ai_event.connect(func(n: String) -> void: _log({"event": "ai_event", "fork": idx, "name": n}))
 	on_tick = _log_row
-	_log({"event": "start", "scenario": scenario, "engine": Engine.get_version_info().string,
+	_log({"event": "start", "scenario": scenario, "level": game.level, "engine": Engine.get_version_info().string,
 		"rendering_method": ProjectSettings.get_setting("rendering/renderer/rendering_method"),
 		"physics_ticks_per_second": Engine.physics_ticks_per_second, "dry_run_max_ticks": max_ticks,
-		"plates": game.plates.map(func(p) -> float: return p.center)})
-	# F3 during the intro: the debug view only toggles; the pan keeps running (session.gd _unhandled_input).
-	await tick(20)
-	tap(KEY_F3)
-	await tick(30)
-	await skip_intro()
-	check("debug-view-on", game.ai_debug_views.all(func(v) -> bool: return v.visible),
-		"%d debug views visible" % game.ai_debug_views.filter(func(v) -> bool: return v.visible).size())
+		"label": LABEL_TEXT, "plates": game.plates.map(func(p) -> float: return p.center)})
+	if level == 2:
+		# F3 during the intro: the debug view only toggles; the pan keeps running (session.gd _unhandled_input).
+		await tick(20)
+		tap(KEY_F3)
+		await tick(30)
+		await skip_intro()
+		check("debug-view-on", game.ai_debug_views.all(func(v) -> bool: return v.visible),
+			"%d debug views visible" % game.ai_debug_views.filter(func(v) -> bool: return v.visible).size())
+	else:
+		await tick(50)   # part of the intro pan, as in Level 2's takes
+		await skip_intro()
 	match scenario:
 		1:
 			await _scenario_1()
@@ -70,6 +99,12 @@ func run() -> void:
 			await _scenario_2()
 		3:
 			await _scenario_3()
+		4:
+			await _scenario_4()
+		5:
+			await _scenario_5()
+		6:
+			await _scenario_6()
 	await tick(30)
 	print("CAPTURE %s: scenario=%d checks=%d failures=%d ticks=%d..%d %s" % ["OK" if failures == 0 else "FAILED",
 		scenario, checks, failures, start_tick, now(), "; ".join(notes)])
@@ -190,6 +225,234 @@ func _scenario_3() -> void:
 	check("s3-checkpoint-fork-fresh-cooldown-on-return", int(f1.get("ai", -1)) == Fork.AiState.IDLE and int(f1.get("cool", -1)) == T.AI_COOLDOWN_TICKS - 1,
 		"fork 1 on return tick %d: %s, cooldown %d" % [ret, S[int(f1.get("ai", 0))], int(f1.get("cool", -1))])
 
+func _scenario_4() -> void:
+	## L on Level 1's win screen loads Level 2.
+	var r := await _planner_route(-1)
+	var won := first_tick(start_tick, now(), func(row) -> bool: return row.state == Game.State.WON)
+	_phase("Level 1 WON", won)
+	check("s4-level1-won-by-keys-no-splat", game.state == Game.State.WON and game.splats == 0,
+		"state %s, splats %d, hops %s" % [Game.State.keys()[game.state], game.splats, str(r.hops)])
+	if game.state != Game.State.WON:
+		return
+	await wait_until(func() -> bool: return game.prompt_shown, 240)
+	_phase("win prompt shown", now())
+	await tick(45)   # the prompt stays on screen for 0.75 s before the key
+	var old_id := game.get_instance_id()
+	var l_read := now() + 1
+	tap(KEY_L)
+	var changed := -1
+	for i in range(30):
+		await tick(1)
+		var cs := current_scene
+		if cs != null and cs.get_instance_id() != old_id:
+			changed = now()
+			break
+	var cs2 := current_scene
+	var ok_new: bool = changed > 0 and cs2 != null and cs2.scene_file_path == LEVEL2 and int(cs2.get("level")) == 2
+	_phase("L read; Level 2 is the current scene", changed)
+	_log({"event": "scene_changed", "l_read_tick": l_read, "at": changed, "scene": cs2.scene_file_path if cs2 else "",
+		"old_level1_freed": not is_instance_valid(instance_from_id(old_id))})
+	if not ok_new:
+		check("s4-L-loads-level2", false, "after L (read on %d): current scene %s" % [l_read, cs2.scene_file_path if cs2 else "none"])
+		return
+	game = cs2
+	game.test_mode = true   # disclosed above (the new Level 2 instance)
+	await tick(5)
+	check("s4-L-loads-level2", is_instance_valid(game) and game.level == 2 and reactive_forks().size() == 4
+		and not is_instance_valid(instance_from_id(old_id)) and game.state == Game.State.INTRO,
+		"L read on %d; on %d the current scene is %s, level %d, %d reactive forks, state %s; Level 1 node freed: %s" % [
+		l_read, changed, game.scene_file_path, game.level, reactive_forks().size(), Game.State.keys()[game.state],
+		not is_instance_valid(instance_from_id(old_id))])
+	await tick(150)   # Level 2's intro pan, on screen
+
+func _scenario_5() -> void:
+	## Esc pause freezes the forks mid-telegraph (R8).
+	var landed := await hop_to_p1_left_side()
+	_phase("on P1", landed)
+	await wait_until(func() -> bool: return fork(1).ai_state() == Fork.AiState.TELEGRAPH and fork(1).ticks_in_state() >= 19, 200)
+	tap(KEY_ESCAPE)
+	await wait_until(func() -> bool: return game.state == Game.State.PAUSED, 10)
+	await tick(90)
+	tap(KEY_ESCAPE)
+	await wait_until(func() -> bool: return game.state == Game.State.PLAYING, 10)
+	await wait_until(func() -> bool: return fork(1).ai_state() == Fork.AiState.TELEGRAPH and fork(1).ticks_in_state() >= 30, 60)
+	var back := await hop_left_to(0)
+	_phase("dodge: back on P0", back)
+	await wait_until(func() -> bool: return fork(1).ai_state() == Fork.AiState.STAB, 120)
+	await wait_until(func() -> bool: return fork(1).ai_state() == Fork.AiState.RETRACT, 60)
+	await tick(20)
+	# As test_a9_freeze.gd: the pause span comes from the sampled rows.
+	var p0 := first_tick(start_tick, last_tick(), func(row: Dictionary) -> bool: return row.state == Game.State.PAUSED)
+	var u0 := first_tick(p0, last_tick(), func(row: Dictionary) -> bool: return row.state == Game.State.PLAYING) if p0 > 0 else -1
+	_phase("paused", p0)
+	_phase("resumed", u0)
+	if p0 < 0 or u0 < 0:
+		check("s5-paused-and-resumed", false, "first PAUSED %d, first PLAYING after it %d" % [p0, u0])
+		return
+	var before := _forks_key(p0 - 1)
+	var frozen := true
+	for t in range(p0, u0):
+		frozen = frozen and rows.has(t) and rows[t].state == Game.State.PAUSED and _forks_key(t) == before
+	var paused := u0 - p0
+	check("s5-pause-frozen-mid-telegraph", paused >= 90 and frozen and ai_at(p0 - 1, 1) == Fork.AiState.TELEGRAPH,
+		"PAUSED ticks %d..%d (%d); fork 1 in Telegraph tick %d at the pause; every reactive fork's state, n, aim, cooldown and hold flags unchanged: %s" % [
+		p0, u0 - 1, paused, int(fr(p0 - 1, 1).get("n", -1)), frozen])
+	check("s5-resume-by-exactly-1-tick", int(fr(u0, 1).get("n", -1)) == int(fr(p0 - 1, 1).get("n", -9)) + 1,
+		"fork 1 Telegraph tick %d before the pause, %d on the first PLAYING tick %d" % [int(fr(p0 - 1, 1).get("n", -1)), int(fr(u0, 1).get("n", -1)), u0])
+	var tel := entered(1, Fork.AiState.TELEGRAPH, start_tick)
+	var stab := entered(1, Fork.AiState.STAB, tel)
+	_phase("fork 1 telegraph", tel)
+	_phase("fork 1 stab", stab)
+	check("s5-stab-after-72-playing-ticks-on-empty-plate", stab - tel == T.AI_TELEGRAPH_TICKS + paused and rows.has(stab)
+		and rows[stab].x < center(1) - 124.5,
+		"Telegraph %d -> Stab %d: %d ticks = 72 + %d paused; jelly x %.0f at the Stab (P1 from %.0f)" % [tel, stab, stab - tel, paused,
+		float(rows.get(stab, {}).get("x", -1.0)), center(1) - 124.5])
+	_no_splat()
+
+func _scenario_6() -> void:
+	## Level 1 keeps its fixed cycle (R9).
+	var f3_tick := now() + 1
+	tap(KEY_F3)
+	await tick(10)
+	check("s6-level1-no-debug-view-f3-ordinary", game.level == 1 and game.ai_debug_views.is_empty() and game.state == Game.State.PLAYING,
+		"level %d, %d debug views, state %s after F3 (read on %d)" % [game.level, game.ai_debug_views.size(), Game.State.keys()[game.state], f3_tick])
+	var stand_from := now()
+	await tick(300)   # the jelly stands on P0; fork 1 runs its fixed cycle over the empty P1
+	_phase("stood on P0", stand_from)
+	var r := await _planner_route(2)
+	_phase("route to P2 done", now())
+	await tick(20)
+	# Every Level 1 fork: CYCLE mode, and its cycle position advanced by exactly 1 on every PLAYING tick.
+	var modes_ok := true
+	var n_forks := 0
+	for f in game.forks:
+		if f != null:
+			n_forks += 1
+			modes_ok = modes_ok and f.mode == Fork.Mode.CYCLE
+	var steps := 0
+	var bad := []
+	var ts: Array = cyc.keys()
+	ts.sort()
+	for t in ts:
+		if not cyc.has(t - 1) or not playing(t) or not playing(t - 1):
+			continue
+		for i in cyc[t]:
+			var a: Array = cyc[t - 1][i]
+			var b: Array = cyc[t][i]
+			steps += 1
+			if b[0] != posmod(a[0] + 1, b[2]) or b[1] != b[3]:
+				bad.append("f%d@%d" % [i, t])
+	check("s6-level1-forks-cycle-mode-advance-1-per-tick", n_forks > 0 and modes_ok and reactive_forks().is_empty() and steps > 0 and bad.is_empty(),
+		"%d Level 1 forks, all CYCLE: %s; %d fork-ticks checked, cycle position +1 and phase() == phase_of(position) on all but %d %s" % [
+		n_forks, modes_ok, steps, bad.size(), str(bad.slice(0, 5))])
+	var downs := []
+	for t in ts:
+		if cyc.has(t - 1) and cyc[t].has(1) and cyc[t][1][1] == Fork.Phase.DOWN and cyc[t - 1][1][1] != Fork.Phase.DOWN \
+				and rows.has(t) and rows[t].x < center(1) - 124.5:
+			downs.append(t)
+	check("s6-fork1-strikes-empty-p1-on-schedule", not downs.is_empty(),
+		"fork 1 started descending on %s with the jelly on P0 (x < %.0f)" % [str(downs), center(1) - 124.5])
+	check("s6-route-reached-p2", r.hops.size() == 2 and rows.has(now() - 1) and absf(float(rows[now() - 1].x) - center(2)) < 124.5,
+		"hops %s; jelly x %.0f, P2 centre %.0f" % [str(r.hops), float(rows.get(now() - 1, {}).get("x", -1.0)), center(2)])
+	_no_splat()
+
+# ---------------------------------------------------------------- Level 1 (session 06)
+
+var cyc: Dictionary = {}          # tick -> {fork index: [t, phase, period, phase_of(t)]} (Level 1, read only)
+var route_state: Dictionary = {}
+
+func start_level1(name: String) -> void:
+	## A fresh Level 1 (main.tscn, the project's main scene), in INTRO, made the tree's current scene.
+	await end_run()
+	rows.clear()
+	events.clear()
+	pending.clear()
+	held_keys.clear()
+	cyc.clear()
+	game = load(LEVEL1).instantiate()
+	root.add_child(game)
+	current_scene = game
+	run_name = name
+	print("RUN %s start_tick=%d level=%d" % [name, now(), game.level])
+
+func _planner_route(stop_at: int) -> Dictionary:
+	## tests/route_driver.gd's jump marks and read-only plan() over the fixed rhythms, as key events, decided
+	## once per tick after every node ran (in _log_row) and read on the next tick, as in test_dome_glints_state.gd:
+	## hold D until the next jump mark, release; at the planned tick press D and Space (Space for one tick).
+	## With stop_at >= 0 it stops at plate stop_at's jump mark; otherwise it runs into the dome.
+	route_state = {"route": Route.new(), "d": false, "space": false, "hop_at": -1, "ticks": 0, "hops": [], "done": false, "stop_at": stop_at}
+	await wait_until(func() -> bool: return route_state.done, 3000)
+	var out := {"hops": route_state.hops, "ticks": route_state.ticks}
+	route_state = {}
+	return out
+
+func _route_tick() -> void:
+	var rs := route_state
+	if rs.is_empty() or rs.done:
+		return
+	if rs.space:
+		send(KEY_SPACE, false)
+		rs.space = false
+	if game.state != Game.State.PLAYING:
+		_route_end()
+		return
+	rs.ticks += 1
+	var p = game.player
+	var route = rs.route
+	var want_d := true
+	var jump := false
+	if route.next_jump < route.jump_marks.size() and p.is_on_floor() and p.position.x >= route.jump_marks[route.next_jump]:
+		want_d = false
+		if rs.stop_at >= 0 and route.next_jump >= rs.stop_at:
+			_route_end()
+			return
+		if rs.hop_at < 0:
+			rs.hop_at = rs.ticks + route.plan(game.forks, route.next_jump)
+		if rs.ticks >= rs.hop_at:
+			want_d = true
+			jump = true
+			rs.hops.append({"plate": route.next_jump + 1, "tick": now()})
+			route.next_jump += 1
+			rs.hop_at = -1
+	if want_d != rs.d:
+		send(KEY_D, want_d)
+		rs.d = want_d
+	if jump:
+		send(KEY_SPACE, true)
+		rs.space = true
+
+func _route_end() -> void:
+	if route_state.d:
+		send(KEY_D, false)
+		route_state.d = false
+	route_state.done = true
+
+func _forks_key(t: int) -> String:
+	var parts: Array[String] = []
+	for i in [1, 2, 3, 4]:
+		var f := fr(t, i)
+		parts.append("%s/%s/%s/%s/%s/%s" % [f.get("ai", "-"), f.get("n", "-"), f.get("aim", "-"), f.get("cool", "-"), f.get("held", "-"), f.get("pending", "-")])
+	return " ".join(parts)
+
+func _add_label() -> void:
+	## The on-screen label on every frame (copy-only; outside the game's scenes).
+	var layer := CanvasLayer.new()
+	layer.layer = 128
+	var panel := ColorRect.new()
+	panel.color = Color(0.08, 0.07, 0.07, 0.82)
+	panel.position = Vector2(16.0, 668.0)
+	panel.size = Vector2(486.0, 36.0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label := Label.new()
+	label.text = LABEL_TEXT
+	label.position = Vector2(28.0, 672.0)
+	label.add_theme_font_size_override("font_size", 20)
+	label.add_theme_color_override("font_color", Color("fff6ea"))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(panel)
+	layer.add_child(label)
+	root.add_child(layer)
+
 # ---------------------------------------------------------------- helpers (read only)
 
 func entered(i: int, state: int, from: int) -> int:
@@ -218,9 +481,21 @@ func _log_row() -> void:
 		var f: Dictionary = row.forks[i]
 		forks[str(i)] = {"ai": S[f.ai], "n": f.n, "aim": f.aim, "cool": f.cool, "held": f.held, "pending": f.pending,
 			"warning": snappedf(f.warning, 0.0001), "dx": snappedf(f.dx, 0.01)}
-	_log({"tick": t, "pframe": Engine.get_process_frames(), "state": Game.State.keys()[row.state],
+	var entry := {"tick": t, "pframe": Engine.get_process_frames(), "level": game.level, "state": Game.State.keys()[row.state],
 		"x": snappedf(row.x, 0.01), "y": snappedf(row.y, 0.01), "floor": row.floor, "checkpoint": row.checkpoint,
-		"debug": game.ai_debug_views.any(func(v) -> bool: return v.visible), "forks": forks})
+		"debug": game.ai_debug_views.any(func(v) -> bool: return v.visible), "forks": forks}
+	if game.level == 1:
+		# Level 1's fixed-cycle forks, read only: cycle position t, phase(), period, and phase_of(t).
+		var c := {}
+		var out := {}
+		for f in game.forks:
+			if f != null:
+				c[f.plate_index] = [f.t, f.phase(), f.period, f.phase_of(f.t)]
+				out[str(f.plate_index)] = {"mode": Fork.Mode.keys()[f.mode], "t": f.t, "phase": Fork.Phase.keys()[f.phase()]}
+		cyc[t] = c
+		entry["cycle"] = out
+	_log(entry)
+	_route_tick()
 	if max_ticks > 0 and t - start_tick >= max_ticks:
 		print("DRY RUN STOP at tick %d (%d ticks after start; the route is not finished; not for the film)" % [t, t - start_tick])
 		_log({"event": "dry_run_stop", "ticks": t - start_tick})

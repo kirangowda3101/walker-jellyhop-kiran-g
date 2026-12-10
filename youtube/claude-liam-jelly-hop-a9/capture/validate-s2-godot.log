@@ -45,7 +45,7 @@ PASS s2-second-leg-fork2-strikes-empty-p2: on P3 again at 408, fork 2's next Sta
 PASS no-splat: first SPLAT/REFORM tick: -1
 CAPTURE OK: scenario=2 checks=9 failures=0 ticks=1..464 fork 2 telegraph@174; cross: on P3@260; fork 3 telegraph@246; fork 2 Idle (cooldown)@288; back on P2@344; again on P3@408; fork 2 strikes empty P2@413
 A9 CAPTURE S2: 9 checks / 0 failures
-WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 32 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 8 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

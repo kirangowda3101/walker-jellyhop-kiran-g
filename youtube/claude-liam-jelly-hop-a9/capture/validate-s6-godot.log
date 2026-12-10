@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+PASS brief-values-pinned: detect 220.0 (220) strike 125.0 (125) aim 6 (6) telegraph 72 (72) cooldown 48 (48) down 7 (7) hold 18 (18) up 17 (17)
+RUN s6 start_tick=1 level=1
+INPUT s6 tick=53 key=Enter pressed=true
+INPUT s6 tick=55 key=Enter pressed=false
+INPUT s6 tick=57 key=F3 pressed=true
+INPUT s6 tick=59 key=F3 pressed=false
+PASS s6-level1-no-debug-view-f3-ordinary: level 1, 0 debug views, state PLAYING after F3 (read on 58)
+INPUT s6 tick=367 key=D pressed=true
+INPUT s6 tick=387 key=D pressed=false
+INPUT s6 tick=468 key=D pressed=true
+INPUT s6 tick=468 key=Space pressed=true
+INPUT s6 tick=469 key=Space pressed=false
+INPUT s6 tick=529 key=D pressed=false
+INPUT s6 tick=544 key=D pressed=true
+INPUT s6 tick=544 key=Space pressed=true
+INPUT s6 tick=545 key=Space pressed=false
+INPUT s6 tick=609 key=D pressed=false
+PASS s6-level1-forks-cycle-mode-advance-1-per-tick: 5 Level 1 forks, all CYCLE: true; 2875 fork-ticks checked, cycle position +1 and phase() == phase_of(position) on all but 0 []
+PASS s6-fork1-strikes-empty-p1-on-schedule: fork 1 started descending on [281] with the jelly on P0 (x < 455)
+PASS s6-route-reached-p2: hops [{ "plate": 1, "tick": 468 }, { "plate": 2, "tick": 544 }]; jelly x 1018, P2 centre 920
+PASS no-splat: first SPLAT/REFORM tick: -1
+CAPTURE OK: scenario=6 checks=7 failures=0 ticks=1..660 stood on P0@67; route to P2 done@610
+A9 CAPTURE S6: 7 checks / 0 failures
+WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

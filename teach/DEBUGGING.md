@@ -124,6 +124,31 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
   After the fixes, all three scenarios printed `CAPTURE OK` (7 / 0, 9 / 0, 7 / 0).
 - **Source:** `youtube/claude-liam-jelly-hop-a9/CAPTURE.md`, "Problems met"; `capture/validate-s{1,2,3}-godot.log`; session 05 transcript.
 
+## E. Session 06 additions (2026-12-09)
+
+### E1. Session 06: a header comment made the packet's line references wrong (my mistake)
+- **Symptom:** after Part 2 added an 11-line header to `ex2_fork.gd` and a 12-line header to `ex3_fork.gd`, the line references to those files in `sessions/a9/TUTORIAL-PACKET.md`, written just before, all pointed 11 or 12 lines too early.
+- **Revealed by:** reading the files with line numbers after the edit (`cat -n`) and listing every `ex2_fork.gd:` / `ex3_fork.gd:` reference in the packet.
+- **Fix:** I remapped each reference (+11 for Ex2, +12 for Ex3). My first remap also got two range starts wrong (`21–39` and `22–48`, which should be `22–39` and `23–48`); I fixed those and listed the references again. Lesson: write line references after the edits that move them. Source: session 06 transcript.
+
+### E2. Session 06: the web fetch returned the Orkin PDF as raw bytes
+- **Symptom:** a fetch agent asked to verify four quotes from the Orkin GDC 2006 PDF reported every quote "NOT VERIFIED": the tool had returned the compressed PDF byte stream, not text.
+- **Fix:** the tool had saved the bytes to a local file. I copied it to an empty folder, extracted the text with `pdftotext -layout` and searched it. All four quotes are verbatim, on pages 1 and 2 of 18 (`youtube/claude-liam-jelly-hop-a9/sources.md` §1). No quote was used before that check.
+
+### E3. Session 06: the first Godot import of a fresh capture copy aborted
+- **Symptom:** `import attempt 1: exit 134`, then `Abort trap: 6` with a C++ backtrace (`/Users/kiran/Documents/jellyhop-a9-film-work/validate-20261209-233903/import-1.log`).
+- **Fix:** none needed. `run_captures.sh` retries the import once for this case, and `import attempt 2: exit 0` followed. The next fresh copy (the takes) imported on the first attempt. Not investigated further. It matches the A5 note that a fresh-cache import can need a second run (A9-CHECKLIST.md 9.1).
+
+### E4. Session 06: an Explain drawing overlapped its own label
+- **Symptom:** in the first still of `E3_Committed`, the final check mark sat on top of the label "our choice", and the fork wasn't over its plate.
+- **Revealed by:** looking at the contact sheet of the four Explain stills (the show-tell "stills first" step).
+- **Fix:** I moved the label under the bar, the fork over the plate and the jelly's end point to the right, then re-rendered and looked again (`youtube/claude-liam-jelly-hop-a9/explain/PICTURES.md`).
+
+### E5. Session 06: the transcript excerpt's credential scan matched its own search command
+- **Symptom:** `scan hits 8, redactions 2` for `sessions/a9/05-fixes-excerpts-report-film-prep.excerpt.md`.
+- **Revealed by:** the hit list. All 8 hits are on excerpt line 239: session 05's own `grep` command that searched the earlier excerpts for `sk-`, `api_key`, `token=` and `Authorization`. The 2 redactions changed that grep pattern's text (`token=…` became `token=[REDACTED]`). No credential was found.
+- **Fix:** none made. The excerpt keeps the redacted command, and its hit list says what happened. I'm reporting it so nobody reads it as a leaked key.
+
 ## Considered, not included (no failure recorded)
 - **R1 "within 1 tick":** session 03 chose to assert each position crossing on the crossing tick itself, because "within 1 tick" would let a one-tick-late fork pass (`sessions/a9/03-build-resume.jsonl:838`). That was a design decision made before running; no run failed because of it.
 - **Meaning of the cooldown count:** session 03 defined the Idle entry tick as cooldown tick 0, with `cooldown_left()` reading 47 on entry (`sessions/a9/03-build-resume.jsonl:838`). That was a definition, not a failure. The teach projects count Idle ticks instead (`b.ticks >= b.cooldown`, so the jelly is ignored on Idle ticks 0–47), and their checks assert the same tick, Idle tick 48, as R5.

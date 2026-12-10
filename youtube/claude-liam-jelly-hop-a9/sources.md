@@ -1,40 +1,25 @@
-# Sources for the A9 film's Explain beats (candidates; Kiran confirms before any go into SOURCES.md)
+# Sources for the A9 film's Explain beats
 
-Found and read by Claude Code in session 05 (2026-12-09). Each entry gives the URL, what was read, and exactly what it supports. Quotes are short and verbatim from the page read. Not yet added to SOURCES.md.
+Updated by Claude Code, session 06 (2026-12-09), after Kiran's decision 4 (2026-12-09): Explain uses one primary source, Jeff Orkin's GDC 2006 paper; the Dark Souls blog analysis is dropped; the committed-telegraph rule is introduced as **our own design choice**, not attributed to any game. The session 05 version of this file is in git history.
 
-## 1. Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R." (Game Developers Conference 2006)
-- **URL:** https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a course-handout copy of the paper; the paper names Orkin's site, http://www.jorkin.com). GDC Vault listing of the talk: https://gdcvault.com/play/1013394/Three-States-and-a-Plan (not opened).
-- **Read:** pages 1–2 of the PDF.
-- **Supports:**
-  - that FSMs are among the most common game-AI techniques: "Nearly every game that exhibits any A.I. at all uses some form of an FSM to control character behavior, and A* to plan paths." (p. 1);
-  - that a commercial shooter, F.E.A.R. (Monolith), used a deliberately small FSM: "The FSM for characters in F.E.A.R. has only three states" (p. 1); "The three states in our state machine are Goto, Animate, and UseSmartObject." (p. 2);
-  - that deciding *when to switch* is the hard part: "The tricky part of modeling character behavior is determining when to switch between these two states" (p. 2).
-- **Does not support:** anything about telegraphing or fairness. F.E.A.R. adds a planner on top of the FSM; the film must not say its AI is *only* an FSM.
+## 1. Primary source: Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R." (Game Developers Conference 2006)
 
-## 2. Damian Isla, "GDC 2005 Proceeding: Handling Complexity in the Halo 2 AI" (Game Developer, 2005-03-11)
-- **URL:** https://gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai
-- **Read:** the page text, by a fetch agent in this session (quotes as it reported them, from the verbatim page text).
-- **Supports:**
-  - that Halo 2 (Bungie) structures its AI as a hierarchical state machine: "the Halo 2 AI implements a hierarchical finite state machine (HFSM) or a behavior tree, or even more specifically, a behavior DAG (directed acyclic graph)";
-  - that HFSMs are a standard technique: "HFSMs are a well-known and time-honored technique for decision-making."
-- **Does not support:** telegraphing. Halo 2's AI is far larger ("on the order of 50 different behaviors"), so the film presents our five-state fork as the small end of the same idea, not as Halo's design.
+- **URL read:** https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a university course-handout copy of the paper). GDC Vault listing of the talk: https://gdcvault.com/play/1013394/Three-States-and-a-Plan (not opened).
+- **How it was read (session 06):** the PDF was fetched (18 pages; SHA-256 `72965c88cbb2fd4185834e5aebd36a969960452878b75ff484daf2dc849a143b`). The fetch tool returned only raw bytes, so I extracted the text locally with `pdftotext -layout` and searched it. **Pages read: 1 and 2.** Page 1 is headed "Three States and a Plan: The A.I. of F.E.A.R." / "Jeff Orkin" / "Monolith Productions / M.I.T. Media Lab, Cognitive Machines Group". The copy and the extracted text are kept outside the repository (`/tmp/a9s06/orkin/`).
+- **The film's claim:** "FSMs are common in commercial game AI; F.E.A.R.'s soldiers use a small state machine with a planner on top." Verbatim support:
+  - p. 1: "Nearly every game that exhibits any A.I. at all uses some form of an FSM to control character behavior, and A* to plan paths."
+  - p. 1: "The FSM for characters in F.E.A.R. has only three states, and we use A* to plan sequences of actions as well as to plan paths." (This is the "planner on top".)
+  - p. 2: "The three states in our state machine are Goto, Animate, and UseSmartObject."
+  - p. 2: "The tricky part of modeling character behavior is determining when to switch between these two states" (usable for E1: the rules that decide when to switch are the hard part).
+- **Does not support:** anything about telegraphs, warnings or fairness. The film must not say F.E.A.R.'s AI is *only* an FSM: the paper is about the planner.
 
-## 3. Jerry Zhang, "Anatomy of an Enemy Attack in Dark Souls 3" (Game Developer, guest blog, 2022-05-31)
-- **URL:** https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3
-- **Read:** the page text, by a fetch agent in this session.
-- **Supports:**
-  - that a commercial action game's enemy attack has a readable wind-up before the hit and a recovery after it: "Generally, the attack animation has three phases: Anticipation, Attack, and Recovery.";
-  - the opening pose as a telegraph: "It's telegraphing an attack, notifying the player to prepare for a response.";
-  - the recovery as the player's opening: "usually the phase that gives players the Window of Opportunity".
-- **Caveat, to be said on screen:** this is one developer-blogger's analysis of the game, not a FromSoftware postmortem or interview.
+## Our design choice (no source)
 
-## Without a source: "my own reading of the game"
+- **The committed telegraph.** Once the warning starts, the attack can't be cancelled, delayed or brought forward. This is **our design choice** for this game (CHANGE-BRIEF.md §1, Kiran's decision: "an attack that is committed once Telegraph starts"). The film introduces it as our choice, and attributes it to no game and no source.
+- Also unsourced, and so not claimed: how other games choose a telegraph's length, and any comparison of the 48-tick cooldown with a commercial game's recovery.
 
-These are labelled as such in the film, or cut:
-- The fairness rule that a telegraph, once started, is **committed** (cannot be cancelled, delayed or brought forward). It is this project's design rule (CHANGE-BRIEF.md §1, Kiran's decision). None of the three sources states it as a rule.
-- Any comparison between the fork's 48-tick cooldown and a commercial game's recovery window, beyond what source 3 says.
-- Any claim about how other games choose their telegraph length.
+## Not used
 
-## Searched, not used
-- Web search "GDC talk enemy attack telegraphing design state machine" (standard): it found no single GDC talk covering telegraphing and state machines together. Other results (Unity blog, Medium and Substack posts) were not read and are not used.
-- A GDC 2023 Psychonauts 2 boss-fight talk write-up appeared in the results; not read, not used.
+- **Jerry Zhang, "Anatomy of an Enemy Attack in Dark Souls 3"** (Game Developer guest blog, 2022): removed (Kiran's decision 4). It was one blogger's analysis, not a primary source.
+- **Damian Isla, "Handling Complexity in the Halo 2 AI"** (GDC 2005): not used. The Explain beats need only the Orkin claim. Kiran allowed it as a second primary source "if you use it"; the beat sheet doesn't, so it isn't cited.
+- Session 05's search results (Unity blog, Medium and Substack posts, a Psychonauts 2 talk write-up): not read, not used.

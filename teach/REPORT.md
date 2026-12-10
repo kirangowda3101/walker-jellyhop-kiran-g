@@ -1,6 +1,6 @@
 # REPORT — Teaching a reactive fork state machine (A9)
 
-Drafted by Claude Code (session 05). Kiran writes or approves every section before submission. Pending items are marked.
+Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Pending items are marked.
 
 ## 1. Learner, objectives and rationale
 
@@ -42,7 +42,7 @@ The fork emits `ai_event("shadow")` and `ai_event("down")` on the start ticks, w
 
 **Level 2 and the scenarios.** `godot/game/level2.tscn` is the same session script with `level = 2`. It has six plates with gaps of 150, 150, 120, 150 and 170 px and reactive forks on plates 2–5 (`slice_tuning.gd:97–99`). Level 1, built by `Game.new()` with no level argument, keeps every fork in CYCLE mode (R9: `logs/godot_test_a9_level1_60fps.log`). Level 1's win screen loads Level 2 on L (`session.gd:436–437`). Headless coverage of the CHANGE-BRIEF.md §4.6 scenarios:
 1. **A single reactive fork** (approach, linger, bait then cross): R1–R5, on plate 2's fork.
-2. **Two adjacent reactive forks: partly.** R7 (c) has a second reactive fork (fork 2) telegraph and strike while fork 1 is the checkpoint fork (`godot/tests/test_a9_respawn.gd:6–7`), and `test_a9_commit.gd:62` drives fork 2. No test asserts two adjacent forks tracking at once with staggered telegraphs, or uses the 120 px gap between plates 3 and 4. That part is left to play.
+2. **Two adjacent reactive forks: partly.** R7 (c) has a second reactive fork (fork 2) telegraph and strike while fork 1 is the checkpoint fork (`godot/tests/test_a9_respawn.gd:6–7`), and `test_a9_commit.gd:62` drives fork 2. No rule test asserts two adjacent forks tracking at once with staggered telegraphs, or uses the 120 px gap between plates 3 and 4. Since session 06, the film's scripted-input take of scenario 2 asserts it in its own capture checks (`s2-both-forks-active-together`, `s2-staggered`: fork 2 Telegraph 174, fork 3 Telegraph 246; `youtube/claude-liam-jelly-hop-a9/capture/take-s2-godot.log`). That is a capture-driver check, not one of the counted rule tests. How it plays is still left to a person.
 3. **Respawn on a reactive checkpoint plate** while a neighbour's committed attack finishes: R7 (a)–(c) (`logs/godot_test_a9_respawn_60fps.log`).
 
 **Debug view.** `godot/features/fork/ai_debug_view.gd`: one node per reactive fork, hidden by default and toggled by `toggle_ai_debug` (F3, Level 2 only; `session.gd:77–78`, `:423–427`). It draws the 220 px and 125 px bands, the state name and ticks in state, the aim count and cooldown, the held flag, and a line to the jelly with `dx` while in Track. It reads the fork only through its getters. `test_a9_debug` checks that F3 flips its visibility and that the state-trace MD5 is the same with the view on and off (`logs/godot_test_a9_debug_60fps.log`).
@@ -81,7 +81,32 @@ The state machine uses no randomness. Its transitions depend only on integer tic
 - **The L key isn't shown on screen.** Level 1's win-screen text is unchanged, because `test_slice.gd:794` asserts its exact lines. README.md documents the shortcut (CHANGE-BRIEF.md Revision 1).
 - **The cost fixture is test-only.** Level 2 has 4 reactive forks; the 8-fork measurement uses `cost_ai_fixture.gd`, which isn't part of the game.
 - **Wall-time caveat.** The cost is a difference of whole-frame wall times, on one machine (Apple M4), headless. It isn't a profiler measurement of `advance()` alone, and it doesn't cover a windowed or GPU-bound frame.
-- **Not yet checked by eye.** The scenarios have been checked headless only, and scenario 2 only partly (2.1). Whether the Telegraph reads well and feels fair in play, and whether the debug view shows the decision the tests assert, are human checks that are still PENDING (TEST-REPORT.md, A9, "Human checks"; `sessions/a9/A9-HUMAN-CHECKS.md`).
+- **Not yet checked by eye.** The scenarios have been checked by the headless rule tests, with scenario 2 only partly covered (2.1). They have also been checked in six scripted-input film takes, rendered by Godot (2.6). Neither is a human judgement. Whether the Telegraph reads well and feels fair in play, and whether the debug view shows the decision the tests assert, are human checks that are still PENDING (TEST-REPORT.md, A9, "Human checks"; `sessions/a9/A9-HUMAN-RECORD.md`, which replaces A9-HUMAN-CHECKS.md).
+
+### 2.5 The Ex2 and Ex3 scaffolding (session 05 design; labelled in session 06)
+
+- **The problem it solves.** §5 asks for separate exercise scenarios, "so unfinished earlier exercises do not block later checks". Revision 2 adds that the provided prerequisites "must not hand the learner an earlier exercise's finished answer in a form they can copy". Session 04's shared `common/provided.gd` broke the second rule: it held Exercise 1's whole answer and Exercise 2's (`teach/DEBUGGING.md` D4).
+- **The design.** Each later scene's own fork script reaches its starting state through a fixed rig, not through the technique:
+  - Ex2 (`ex2_commit/ex2_fork.gd:22–39`): Track on the first tick the jelly is inside 125 px, then Telegraph exactly 5 ticks later on the fork's own `clock`, whatever the jelly does.
+  - Ex3 (`ex3_recover/ex3_fork.gd:23–48`): the same, with the Stab scheduled 72 ticks after the Telegraph on that clock, and Idle gated by the learner's `cooldown_over()`.
+  - Neither rig has the 220 px band, a Track → Idle rule, a consecutive count or a `b.ticks >= 72` countdown.
+- **Why the timing still matches.** Track + 5 is the 6th strike-band tick when the jelly walks straight in and stays, the same tick Exercise 1's rule gives (Revision 1: the Idle → Track tick counts). The Telegraph starts on `s+49` in every Ex2 and Ex3 run, as in session 04, and all PASS/FAIL lines are unchanged (`logs/{starter,solution}_check_{telegraph,recovery}_60fps.log`).
+- **What a learner sees differently from Exercise 1.**
+  - Track starts at the orange strike band, not the blue detection band: tick 50 at dx 125, against tick 31 at dx 220 in Exercise 1 (`logs/starter_check_telegraph_60fps.log:6`, `logs/solution_check_detection_60fps.log:6`).
+  - The aim display stays 0, because the rig never writes `b.aim`.
+- **Control.** The Ex2 rig's logic in the Ex1 stub fails `check_detection` 3 passed / 5 failed (`logs/a9-rigcopy-ex1_check_detection_60fps.log:20`), so it can't serve as Exercise 1's answer.
+- **Labelling** (Kiran's decision 1, 2026-12-09: the rigs are approved, labelled clearly). Session 06 added a `SCRIPTED SCAFFOLDING - not part of the technique` header to both rig files in both projects, giving the two reasons above. It also added a small `scripted setup` line under the on-screen state display while the rig drives the state: Ex2 in Idle and Track, Ex3 in Track and Telegraph. Exercise 1 and the check files are unchanged. After the change, the six checks give the same results as session 05, the check files still `cmp` identical, and the logs are byte-identical to the committed ones.
+- Rationale for this choice from Kiran's side: PENDING (Kiran).
+
+### 2.6 Film coverage (session 06)
+
+- The film's Show segment uses **actual Godot gameplay captures** (Kiran's decision 3). These are six scripted-input takes of the real game at rev `18a5abc`, recorded natively at 3840 × 2160 by Movie Maker. Each carries `Scripted input — real game, not human play` on every frame. Each take asserts its own route and rules, and passed both headless and while recording (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`, Session 06).
+- The takes cover the three §4.6 scenarios, plus the three short beats in Kiran's decision 2:
+  - **L loads Level 2** from Level 1's win screen (Level 1 won by key events, 0 splats);
+  - **Esc freezes the forks mid-telegraph** (91 paused ticks, every counter unchanged, resume by exactly 1 tick, Stab after 72 playing ticks);
+  - **Level 1 keeps its fixed cycle** (all 5 forks CYCLE; cycle position +1 on every one of 2875 fork-ticks checked; fork 1 strikes its empty plate with the jelly on P0; F3 shows nothing).
+- These are scripted runs, not playtests. Human play is still pending (`sessions/a9/A9-HUMAN-RECORD.md`).
+- **One limit seen in the footage:** Level 2's intro looks like Level 1's, so the L take doesn't visibly say "Level 2". The scene change is proven by the take's checks, not by the picture.
 
 ## 3. Predicted vs observed
 
