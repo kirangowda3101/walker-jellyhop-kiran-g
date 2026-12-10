@@ -50,6 +50,14 @@ func _main() -> void:
 	check("precondition-physics-ticks-per-second-60", Engine.physics_ticks_per_second == 60,
 		"Engine.physics_ticks_per_second=%d; project.godot physics/common/physics_ticks_per_second=%s" % [
 		Engine.physics_ticks_per_second, str(cfg.get_value("physics", "common/physics_ticks_per_second", "absent"))])
+	# The rule checks compare against the tuning block (T.AI_*), so pin that block to the brief's literal values
+	# (CHANGE-BRIEF.md §4.3 and Revision 1). Without this, a drifted tuning value would pass every rule test.
+	check("brief-values-pinned", T.AI_DETECT_PX == 220.0 and T.AI_STRIKE_PX == 125.0 and T.AI_AIM_TICKS == 6
+		and T.AI_TELEGRAPH_TICKS == 72 and T.AI_COOLDOWN_TICKS == 48 and T.ticks(T.STRIKE_DOWN) == 7
+		and T.ticks(T.STRIKE_HOLD) == 18 and T.ticks(T.STRIKE_UP) == 17,
+		"detect %.1f (220) strike %.1f (125) aim %d (6) telegraph %d (72) cooldown %d (48) down %d (7) hold %d (18) up %d (17)" % [
+		T.AI_DETECT_PX, T.AI_STRIKE_PX, T.AI_AIM_TICKS, T.AI_TELEGRAPH_TICKS, T.AI_COOLDOWN_TICKS,
+		T.ticks(T.STRIKE_DOWN), T.ticks(T.STRIKE_HOLD), T.ticks(T.STRIKE_UP)])
 	if failures == 0:
 		await run()
 	await finish()

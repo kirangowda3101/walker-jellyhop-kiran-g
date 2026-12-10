@@ -239,3 +239,48 @@ prompt-1 is the handout's Step 1 prompt verbatim; prompt-5a starts with the hand
 - None. A7 is individual work. Claude assisted with implementation, testing, and documentation as recorded in `SOURCES.md`.
 
 **A7 film.** Built by Claude Code (session 10; `sessions/a7/session-10-film.jsonl`, labelled excerpt; prompt `sessions/a7/prompt-10-film.txt` with its launch note) using the course-provided Brutalist godot-gamedev workflow with the walker modifier, run from `~/Documents/brutalist.art`. Narration: the local Kokoro text-to-speech voice "Liam" (no paid tools). Scripted captures came from a disposable copy of `c1bbb13`; preview captures are labelled as fixtures. I watched the full export with sound before posting it on YouTube (unlisted, https://youtu.be/psEwyakDqjA; reviewer access checked in a private window on 2026-11-18). Records: `youtube/claude-liam-jelly-hop-a7/`.
+
+## Assignment 9 — game-AI technique and teaching projects: sources, tools and AI contributions
+
+Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.jsonl`) from the A9 prompts, session logs, CHANGE-BRIEF.md and the commits, for Kiran to check. Status: **not yet reviewed by Kiran.**
+
+**Starting point**
+- The same game, Jelly Hop: Fork From Above, from tag `a8` (`0e349ea`).
+
+**Tools**
+- Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer. Headless for every test, check and cost run.
+- Claude Code, model `claude-opus-5-5`, `claude_code_version` `2.1.332`. Both values are recorded in every A9 transcript: `sessions/a9/01-inspect-baseline-plan.jsonl`, `02-build-technique-and-rule-tests.jsonl`, `03-build-resume.jsonl` and `04-review-cost-teach-evidence.jsonl`. The prompts are in `prompts/a9/01-*.md` to `04-*.md`.
+- Claude (claude.ai chat): drafted CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8 from Kiran's decisions (CHANGE-BRIEF.md, "Authorship").
+
+**Assets**
+- `teach/starter/` and `teach/solution/` use only code-drawn greybox shapes: `ColorRect` nodes and `_draw()` calls (`draw_rect`, `draw_circle`, `draw_line`, `draw_string` with Godot's built-in fallback font). They use no image, audio, font file or model, and no art from the game.
+- No third-party assets and no new generative-model output in A9. Level 2 reuses the game's existing art.
+- `teach/` is under the MIT licence, copyright 2026 Kiran Gowda (`teach/LICENSE`).
+
+**Produced by AI**
+- **Claude Code** (session in brackets; prompts in `prompts/a9/`):
+  - the inspection, baseline and plan (01, `sessions/a9/01-report.md`);
+  - the reactive fork state machine in `godot/features/fork/fork.gd`, the Level 2 build path in `godot/game/session.gd`, the A9 tuning block in `godot/game/slice_tuning.gd`, the explicit 60 Hz line in `godot/project.godot`, `godot/game/level2.tscn` and `godot/features/fork/ai_debug_view.gd` (03);
+  - the rule tests `godot/tests/a9_base.gd` and `godot/tests/test_a9_*.gd` (03), and the `brief-values-pinned` check added to `a9_base.gd` (04);
+  - the CLAUDE.md A9 drafts (03, `86dba3d`) and the A9 command update (04);
+  - the cost script `godot/tests/cost_ai.gd` and its fixture `godot/tests/cost_ai_fixture.gd` (04);
+  - both teaching projects, `teach/starter/` and `teach/solution/`, with their checks (04);
+  - drafts of `teach/DEBUGGING.md`, `sessions/a9/frictional-notes.md`, `sessions/a9/04-outstanding.md`, and these A9 sections of TEST-REPORT.md, README.md and SOURCES.md (04).
+- **Claude (claude.ai chat):** CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8. It also pointed out three separate pieces of code a learner could write (CHANGE-BRIEF.md, "Authorship").
+
+**Written or decided by Kiran**
+- CHANGE-BRIEF.md §2 (the learner), §3 (learning objectives), §5 (exercise plan, including the three failure messages the checks print word for word), §6 (predicted learner challenges) and the last answer in §8. These are merged with no wording changes (CHANGE-BRIEF.md, "Authorship").
+- The design decisions listed in CHANGE-BRIEF.md "Kiran's decisions" and "Kiran's review".
+- Revision 1's decisions (`a145d36`, after the inspection session):
+  - strike band 125 px;
+  - L, not N, loads Level 2;
+  - Level 1's win-screen text unchanged;
+  - F3 in Level 2 only;
+  - a test-only fixture for the cost;
+  - the aim count includes the Idle → Track tick.
+- Replacing `scripts/run-test.sh` with the A9 handout version (`565d257`).
+- `teach/TUTORIAL.md` and `teach/REPORT.md` are his to write; neither exists yet.
+
+**Commercial-game claims:** none yet.
+
+**Collaborators:** none. A9 is individual work, with AI assistance as recorded above.

@@ -1,0 +1,125 @@
+{
+  "budget_ms_per_fork_per_tick": 0.02,
+  "case_order": [
+    "empty",
+    "forks_off",
+    "forks_8"
+  ],
+  "cases": {
+    "empty": {
+      "conditions": {},
+      "conditions_held": true,
+      "engine_physics": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "engine_process": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "frames": 300,
+      "wall": {
+        "max_ms": 0.006,
+        "mean_ms": 0.00246,
+        "min_ms": 0.002,
+        "p95_ms": 0.003,
+        "stdev_ms": 0.000591
+      }
+    },
+    "forks_8": {
+      "conditions": {
+        "all_track_through_measurement": true,
+        "debug_views_visible": 0,
+        "fork_states": [
+          "TRACK/361 dx 210.0",
+          "TRACK/361 dx 185.0",
+          "TRACK/361 dx 160.0",
+          "TRACK/361 dx 135.0",
+          "TRACK/361 dx 135.0",
+          "TRACK/361 dx 160.0",
+          "TRACK/361 dx 185.0",
+          "TRACK/361 dx 210.0"
+        ],
+        "measured_ticks": 300,
+        "reactive_forks": 8,
+        "state": "PLAYING"
+      },
+      "conditions_held": true,
+      "engine_physics": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "engine_process": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "frames": 300,
+      "wall": {
+        "max_ms": 0.227,
+        "mean_ms": 0.147187,
+        "min_ms": 0.104,
+        "p95_ms": 0.189,
+        "stdev_ms": 0.02317
+      }
+    },
+    "forks_off": {
+      "conditions": {
+        "all_track_through_measurement": null,
+        "debug_views_visible": 0,
+        "fork_states": [],
+        "measured_ticks": 300,
+        "reactive_forks": 0,
+        "state": "PLAYING"
+      },
+      "conditions_held": true,
+      "engine_physics": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "engine_process": {
+        "max_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "p95_ms": 0.0,
+        "stdev_ms": 0.0
+      },
+      "frames": 300,
+      "wall": {
+        "max_ms": 0.167,
+        "mean_ms": 0.066,
+        "min_ms": 0.032,
+        "p95_ms": 0.102,
+        "stdev_ms": 0.02165
+      }
+    }
+  },
+  "conditions_held": true,
+  "created_at": "2026-12-10T03:26:32",
+  "display_server": "headless",
+  "engine": "4.7.2-stable (official)",
+  "forks": 8,
+  "forks_8_minus_forks_off_wall_ms": 0.081187,
+  "forks_off_minus_empty_wall_ms": 0.06354,
+  "measure_frames": 300,
+  "per_fork_ms_this_run": 0.010148,
+  "physics_ticks_per_second": 60,
+  "rendering_method": "gl_compatibility",
+  "scope": "Headless CPU time per frame at --fixed-fps 60 (one physics tick per frame; dummy renderer). wall (primary) = time between process frames seen by this script: one whole frame including its physics tick. engine_physics = Performance.TIME_PHYSICS_PROCESS and engine_process = Performance.TIME_PROCESS, reference only (they do not separate cases headless).",
+  "verdict_note": "One run only. The verdict is made across three runs in three fresh processes (see TEST-REPORT.md, A9).",
+  "warmup_frames": 60
+}

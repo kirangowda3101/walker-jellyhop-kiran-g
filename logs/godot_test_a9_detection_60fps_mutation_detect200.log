@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+FAIL brief-values-pinned: detect 200.0 (220) strike 125.0 (125) aim 6 (6) telegraph 72 (72) cooldown 48 (48) down 7 (7) hold 18 (18) up 17 (17)
+A9: 2 checks / 1 failures

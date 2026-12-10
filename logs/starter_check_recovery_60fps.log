@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS physics-ticks-per-second-is-60: Engine.physics_ticks_per_second = 60
+SCENE res://ex3_recover/ex3_recover.tscn loaded on tick 1
+TRACE tick 2: dx=345 IDLE aim=0 cooldown=0 (ticks in state 1)
+TRACE tick 31: dx=220 TRACK aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 50: dx=125 TRACK aim=1 cooldown=0 (ticks in state 19)
+TRACE tick 51: dx=120 TRACK aim=2 cooldown=0 (ticks in state 20)
+TRACE tick 52: dx=120 TRACK aim=3 cooldown=0 (ticks in state 21)
+TRACE tick 53: dx=120 TRACK aim=4 cooldown=0 (ticks in state 22)
+TRACE tick 54: dx=120 TRACK aim=5 cooldown=0 (ticks in state 23)
+TRACE tick 55: dx=120 TELEGRAPH aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 127: dx=120 STAB aim=0 cooldown=0 (ticks in state 0)
+PASS provided-detection-and-telegraph-reach-stab: Telegraph from s+49, Stab from s+121 (expected Telegraph + 72)
+FAIL stab-7-ticks-down-then-18-ticks-hold: Stab ticks S..S+24 show STAB x25 (expected DOWN x7, HOLD x18)
+  MESSAGE: The Stab must show 7 ticks going down (DOWN), then 18 ticks held down (HOLD). stab_part() decides which, from the ticks in Stab.
+FAIL stab-lasts-25-ticks-then-retract: Stab for 129 ticks from S = s+121; then -
+  MESSAGE: The fork never left Stab. After 25 Stab ticks (7 down + 18 hold), switch to Retract.
+FAIL retract-lasts-17-ticks-then-idle: Retract for 0 ticks from none; then -
+  MESSAGE: The fork never reached Retract, so the Retract could not be checked.
+FAIL cooldown-idle-48-ticks-ignoring-the-jelly: Idle from I = none for 0 ticks, then -, with the jelly in the strike band (dx <= 125) on Idle ticks 0..47: true
+  MESSAGE: The fork never went back to Idle after the attack, so the cooldown could not be checked.
+FAIL reacts-again-on-idle-tick-48: Idle tick 48 (-): -; next Telegraph - (expected I+53)
+  MESSAGE: The fork never went back to Idle after the attack, so the end of the cooldown could not be checked.
+CHECK RECOVERY (Exercise 3): 7 checks, 2 passed, 5 failed
+RESULT: FAIL

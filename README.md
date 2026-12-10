@@ -333,3 +333,52 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - No vsync debug key was added in A7.
 
 **Film:** https://youtu.be/psEwyakDqjA (YouTube, unlisted; reviewer access checked in a private window on 2026-11-18). File `claude-liam-jelly-hop-a7.mp4`, 622.967 s, 3840 × 2160, 30 fps, SHA-256 `deb57025203a194150e436b4ce198af71d85ad0b3b76bd7ded0b98dda71411ac` (the SHA-256 is of the uploaded file, which YouTube re-encodes). Game-source revision shown: `c1bbb13` (game source unchanged in the tagged commit). Film sources and QC: [`youtube/claude-liam-jelly-hop-a7/`](youtube/claude-liam-jelly-hop-a7/), file record in [MEDIA.md](youtube/claude-liam-jelly-hop-a7/MEDIA.md) (MP4, audio and the full session transcript kept out of git).
+
+## Assignment 9 — teach one game-AI technique (tag `a9`, not yet tagged)
+
+**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revision 1.
+
+**What A9 added**
+- **A reactive fork, a finite state machine:** Idle → Track → Telegraph → Stab → Retract → Idle, in `godot/features/fork/fork.gd` (`REACTIVE` mode; the fixed `CYCLE` mode is unchanged).
+  - A fork tracks the jelly within 220 px.
+  - It starts a 72-tick (1.2 s) Telegraph after 6 consecutive ticks with the jelly within 125 px of its centre.
+  - Once the Telegraph starts, the attack is committed.
+  - It strikes for 7 + 18 ticks, retracts for 17, then ignores the jelly for a 48-tick cooldown.
+  - Every rule counts physics ticks. The tuning block is `AI_*` in `godot/game/slice_tuning.gd`.
+- **Level 2** (`godot/game/level2.tscn`): six plates and four reactive forks, the same width as Level 1. Level 1 is unchanged, with fixed-cycle forks.
+- **AI debug view** (`godot/features/fork/ai_debug_view.gd`), Level 2 only. It shows each fork's detection band (220 px) and strike band (125 px), its state and ticks in state, the aim count, the cooldown, and a line to the jelly while tracking.
+- **Rule tests** `godot/tests/test_a9_*.gd` (R1–R11 and RR) and a CPU cost script, `godot/tests/cost_ai.gd`.
+- **Teaching projects** `teach/starter/` and `teach/solution/`: three greybox exercises with automatic checks. Also `teach/DEBUGGING.md` (draft) and `teach/LICENSE` (MIT).
+
+**Play Level 2**
+- **Directly:** open `godot/` in Godot 4.7.2, open `res://game/level2.tscn` and press **F6** (Run Current Scene). From a terminal: `godot --path godot res://game/level2.tscn`.
+- **From Level 1:** finish Level 1 and wait for "press any key to play again", then press **L**. This shortcut is **not shown on screen**, by design: Level 1's win-screen text stays exactly as at a8, because an earlier test asserts it (CHANGE-BRIEF.md Revision 1). N still mutes the music, and every other key still replays Level 1.
+- **F3** shows or hides the AI debug view, in Level 2 only. It never skips, pauses or restarts. In Level 1, F3 is an ordinary key, as at a8.
+- The other controls are unchanged: A / D or ← / → move; Space, ↑ or W hop; Esc pause; M mute all; N mute music.
+
+**Teaching projects** (`teach/`; exercise plan in CHANGE-BRIEF.md §5)
+- Each is a standalone Godot 4.7 project. Open `teach/starter/project.godot` (or `teach/solution/project.godot`) in the editor.
+- There is one scene per exercise: `ex1_detect/ex1_detect.tscn`, `ex2_commit/ex2_commit.tscn` and `ex3_recover/ex3_recover.tscn`. Use F6 on the open scene; A / D move the jelly and R restarts.
+- The learner edits only `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd` and `ex3_recover/ex3_your_code.gd`. The starter has stubs there; the solution has the answers.
+- Exercise 2 provides working detection; Exercise 3 provides detection and the Telegraph. An unfinished earlier exercise never blocks a later check.
+- Check from the repository root:
+  ```bash
+  godot --headless --path teach/starter --import    # once per fresh clone; likewise teach/solution
+  GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60   # Exercise 1
+  GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_telegraph.gd 60   # Exercise 2
+  GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_recovery.gd 60    # Exercise 3
+  ```
+- Each check prints one PASS or FAIL line per assertion and a MESSAGE after each FAIL, and exits 1 on any failure.
+- On the untouched starter every check fails, by design. On `teach/solution` every check passes.
+- Logs: `logs/starter_<check>_60fps.log` and `logs/solution_<check>_60fps.log`.
+
+**Tests**: the commands are in CLAUDE.md, "Project context (A9)"; the results are in TEST-REPORT.md, "A9".
+
+**Known limitations**
+- Nobody has yet checked by eye, in play, whether the Telegraph reads well and the debug view shows the decision (TEST-REPORT.md, A9, "Human checks": PENDING).
+- The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only.
+- The automated checks prove the tick-level behaviour, not that a learner understood it. No learner tryout has happened yet.
+- `teach/TUTORIAL.md` (Kiran's) is not written yet. The exercise headers and this section are the only instructions so far.
+- The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
+
+**Film:** PENDING.

@@ -1,0 +1,265 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 75,
+  "duration_ms": 1309108,
+  "terminal_reason": "completed",
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01THphJ5dj3vDQnuZ3AD1QCg",
+      "tool_input": {
+        "command": "set -Eeuo pipefail; trap 'echo \"ERR: $BASH_COMMAND\" >&2' ERR\ncd /Users/kiran/Documents/walker-jellyhop-kiran-g\nfor n in 1 2 3; do rm -rf \"/tmp/a9-wrong-ex$n\"; rsync -a --exclude '.godot/' teach/solution/ \"/tmp/a9-wrong-ex$n/\"; done\npython3 -I - <<'EOF'\nimport pathlib\ndef edit(path, old, new):\n    p = pathlib.Path(path); s = p.read_text(); assert s.count(old) == 1, (path, old); p.write_text(s.replace(old, new))\n# ex1: the count builds up across separate visits (never reset when the jelly leaves the strike band)\nedit(\"/tmp/a9-wrong-ex1/ex1_detect/ex1_your_code.gd\",\n     \"\\t\\tif dx <= STRIKE_PX:\\n\\t\\t\\tb.aim += 1\\n\\t\\telse:\\n\\t\\t\\tb.aim = 0\\n\",\n     \"\\t\\tif dx <= STRIKE_PX:\\n\\t\\t\\tb.aim += 1   # WRONG ANSWER (typical): no reset when the jelly leaves the strike band\\n\")\n# ex2: the countdown is cancelled when the jelly leaves range\nedit(\"/tmp/a9-wrong-ex2/ex2_commit/ex2_your_code.gd\",\n     \"\\t# Committed: dx is deliberately not used. Only the tick count decides.\\n\",\n     \"\\tif dx > DETECT_PX:   # WRONG ANSWER (typical): the attack is cancelled when the jelly leaves range\\n\\t\\tb.enter(Brain.IDLE)\\n\\t\\treturn\\n\")\n# ex3: the fork reacts before its cooldown is over (the cooldown is never started)\nedit(\"/tmp/a9-wrong-ex3/ex3_recover/ex3_your_code.gd\",\n     \"\\t\\tb.enter(Brain.IDLE)\\n\\t\\tb.cooldown = COOLDOWN_TICKS\\n\",\n     \"\\t\\tb.enter(Brain.IDLE)   # WRONG ANSWER (typical): the cooldown is never started\\n\")\nprint(\"edited\")\nEOF\nfor n in 1 2 3; do diff -u teach/solution/$( [ $n = 1 ] && echo ex1_detect/ex1 || ([ $n = 2 ] && echo ex2_commit/ex2 || echo ex3_recover/ex3))_your_code.gd /tmp/a9-wrong-ex$n/$( [ $n = 1 ] && echo ex1_detect/ex1 || ([ $n = 2 ] && echo ex2_commit/ex2 || echo ex3_recover/ex3))_your_code.gd || true; done",
+        "description": "Create the three wrong-answer copies and show diffs"
+      }
+    }
+  ]
+}
+
+=== LOG SIZE ===
+-rw-r--r--  1 kiran  staff   1.7M Dec  9 22:37 sessions/a9/04-review-cost-teach-evidence.jsonl
+
+=== TRACKED CHANGES ===
+ M CLAUDE.md
+ M README.md
+ M SOURCES.md
+ M TEST-REPORT.md
+ M godot/tests/a9_base.gd
+ M logs/godot_test_a9_aim_60fps.log
+ M logs/godot_test_a9_commit_60fps.log
+ M logs/godot_test_a9_cooldown_60fps.log
+ M logs/godot_test_a9_debug_60fps.log
+ M logs/godot_test_a9_detection_60fps.log
+ M logs/godot_test_a9_events_60fps.log
+ M logs/godot_test_a9_freeze_60fps.log
+ M logs/godot_test_a9_harmless_60fps.log
+ M logs/godot_test_a9_level1_60fps.log
+ M logs/godot_test_a9_rates_144fps.log
+ M logs/godot_test_a9_rates_30fps.log
+ M logs/godot_test_a9_respawn_60fps.log
+ M logs/godot_test_a9_strike_60fps.log
+
+=== NEW FILES (non-evidence) ===
+?? godot/tests/cost_ai.gd
+?? godot/tests/cost_ai_fixture.gd
+?? logs/a9-wrong-ex1_check_detection_60fps.log
+?? logs/a9-wrong-ex2_check_telegraph_60fps.log
+?? logs/a9-wrong-ex3_check_recovery_60fps.log
+?? logs/godot_cost_ai_60fps.log
+?? logs/godot_cost_ai_60fps_attempt1.log
+?? logs/godot_cost_ai_60fps_run1.log
+?? logs/godot_cost_ai_60fps_run2.log
+?? logs/godot_cost_ai_60fps_run3.log
+?? logs/godot_test_a9_detection_60fps_mutation_detect200.log
+?? logs/solution_check_detection_60fps.log
+?? logs/solution_check_recovery_60fps.log
+?? logs/solution_check_telegraph_60fps.log
+?? logs/starter_check_detection_60fps.log
+?? logs/starter_check_recovery_60fps.log
+?? logs/starter_check_telegraph_60fps.log
+?? prompts/a9/04-review-cost-teach-evidence.md
+?? sessions/a6/session-4a.jsonl
+?? sessions/a6/session-4d.jsonl
+?? sessions/a6/session-7a.jsonl
+?? sessions/a6/session-7c.jsonl
+?? sessions/a9/03-build-resume.jsonl
+?? sessions/a9/04-outstanding.md
+?? sessions/a9/04-review-bundle.txt
+?? sessions/a9/04-review-cost-teach-evidence.jsonl
+?? sessions/a9/frictional-notes.md
+?? teach/
+
+=== TEACH TREE ===
+teach/DEBUGGING.md
+teach/LICENSE
+teach/solution/common/brain.gd
+teach/solution/common/brain.gd.uid
+teach/solution/common/fork_base.gd
+teach/solution/common/fork_base.gd.uid
+teach/solution/common/jelly.gd
+teach/solution/common/jelly.gd.uid
+teach/solution/common/provided.gd
+teach/solution/common/provided.gd.uid
+teach/solution/ex1_detect/ex1_detect.tscn
+teach/solution/ex1_detect/ex1_fork.gd
+teach/solution/ex1_detect/ex1_fork.gd.uid
+teach/solution/ex1_detect/ex1_your_code.gd
+teach/solution/ex1_detect/ex1_your_code.gd.uid
+teach/solution/ex2_commit/ex2_commit.tscn
+teach/solution/ex2_commit/ex2_fork.gd
+teach/solution/ex2_commit/ex2_fork.gd.uid
+teach/solution/ex2_commit/ex2_your_code.gd
+teach/solution/ex2_commit/ex2_your_code.gd.uid
+teach/solution/ex3_recover/ex3_fork.gd
+teach/solution/ex3_recover/ex3_fork.gd.uid
+teach/solution/ex3_recover/ex3_recover.tscn
+teach/solution/ex3_recover/ex3_your_code.gd
+teach/solution/ex3_recover/ex3_your_code.gd.uid
+teach/solution/project.godot
+teach/solution/tests/check_base.gd
+teach/solution/tests/check_base.gd.uid
+teach/solution/tests/check_detection.gd
+teach/solution/tests/check_detection.gd.uid
+teach/solution/tests/check_recovery.gd
+teach/solution/tests/check_recovery.gd.uid
+teach/solution/tests/check_telegraph.gd
+teach/solution/tests/check_telegraph.gd.uid
+teach/starter/common/brain.gd
+teach/starter/common/brain.gd.uid
+teach/starter/common/fork_base.gd
+teach/starter/common/fork_base.gd.uid
+teach/starter/common/jelly.gd
+teach/starter/common/jelly.gd.uid
+teach/starter/common/provided.gd
+teach/starter/common/provided.gd.uid
+teach/starter/ex1_detect/ex1_detect.tscn
+teach/starter/ex1_detect/ex1_fork.gd
+teach/starter/ex1_detect/ex1_fork.gd.uid
+teach/starter/ex1_detect/ex1_your_code.gd
+teach/starter/ex1_detect/ex1_your_code.gd.uid
+teach/starter/ex2_commit/ex2_commit.tscn
+teach/starter/ex2_commit/ex2_fork.gd
+teach/starter/ex2_commit/ex2_fork.gd.uid
+teach/starter/ex2_commit/ex2_your_code.gd
+teach/starter/ex2_commit/ex2_your_code.gd.uid
+teach/starter/ex3_recover/ex3_fork.gd
+teach/starter/ex3_recover/ex3_fork.gd.uid
+teach/starter/ex3_recover/ex3_recover.tscn
+teach/starter/ex3_recover/ex3_your_code.gd
+teach/starter/ex3_recover/ex3_your_code.gd.uid
+teach/starter/project.godot
+teach/starter/tests/check_base.gd
+teach/starter/tests/check_base.gd.uid
+teach/starter/tests/check_detection.gd
+teach/starter/tests/check_detection.gd.uid
+teach/starter/tests/check_recovery.gd
+teach/starter/tests/check_recovery.gd.uid
+teach/starter/tests/check_telegraph.gd
+teach/starter/tests/check_telegraph.gd.uid
+
+=== DIFF STAT ===
+ CLAUDE.md                              |  18 +++-
+ README.md                              |  49 ++++++++++
+ SOURCES.md                             |  45 ++++++++++
+ TEST-REPORT.md                         | 157 +++++++++++++++++++++++++++++++++
+ godot/tests/a9_base.gd                 |   8 ++
+ logs/godot_test_a9_aim_60fps.log       |   3 +-
+ logs/godot_test_a9_commit_60fps.log    |   3 +-
+ logs/godot_test_a9_cooldown_60fps.log  |   3 +-
+ logs/godot_test_a9_debug_60fps.log     |   3 +-
+ logs/godot_test_a9_detection_60fps.log |   3 +-
+ logs/godot_test_a9_events_60fps.log    |   3 +-
+ logs/godot_test_a9_freeze_60fps.log    |   3 +-
+ logs/godot_test_a9_harmless_60fps.log  |   3 +-
+ logs/godot_test_a9_level1_60fps.log    |   3 +-
+ logs/godot_test_a9_rates_144fps.log    |   3 +-
+ logs/godot_test_a9_rates_30fps.log     |   3 +-
+ logs/godot_test_a9_respawn_60fps.log   |   3 +-
+ logs/godot_test_a9_strike_60fps.log    |   3 +-
+ 18 files changed, 302 insertions(+), 14 deletions(-)
+
+=== FINAL REPORT ===
+I finished all five parts, and nothing is committed. All A9 rule tests pass, the forks meet the CPU budget at about half of it, and both teaching projects behave as required. The one open design question is that the untouched starter does not print the §5 messages (see section 3).
+
+## 1. Part 1 review
+
+**Earlier tests unchanged.** `git diff 0e349ea --stat -- godot/tests/` lists only new files: `a9_base.gd` (+337) and the 12 `test_a9_*.gd`, 1488 insertions in total. No earlier test was edited.
+
+**Real loop and read-only queries only.** Every grep hit is allowed:
+- `a9_base.gd:37` `_physics_process` and `test_a9_rates.gd:12` `_process` are definitions on the tests' own sampler and clock nodes, not calls into game code.
+- `test_a9_harmless.gd:224` `level = next` is a local variable inside the explorer.
+- Every other hit is a read or a comment.
+- No `advance`, `hold_raised`, `restart_at_safe`, `reset_cycle` or `_apply` calls, and no `action_press` or `test_control`.
+- All key input goes through `send()` → `Input.parse_input_event` + `flush_buffered_events` (`a9_base.gd:131–140`). `shadow_on_screen()` only reads.
+
+**One real gap, fixed.** No expected value is looser than the brief; the only tolerances are float epsilons (1e-9 on `warning`, 1e-6 s on RR). But the tests compared the bands and tick counts against the code's own tuning constants (`T.AI_*`), not the brief's numbers. If a constant drifted, the tests would have moved with it, and nothing pinned 220 or 125.
+- **Fix:** a new check, `brief-values-pinned`, in `a9_base.gd`, right after the 60 Hz precondition (which is still first). It compares the eight values with 220, 125, 6, 72, 48, 7, 18 and 17.
+- **Proof:** I set the detection band to 200 px temporarily. The test failed on the pin with exit 1. I restored the file (empty git diff) and the clean rerun passed.
+- **Reruns:** all 13 A9 runs exit 0, each with exactly one more check, and none of the logs contains an error pattern. No game code changed, so I did not rerun the earlier suites.
+
+The full assertion table is in TEST-REPORT.md, "A9".
+
+## 2. Cost
+
+CPU: Apple M4. The measure is wall time per frame; at 60 fps that is one physics tick plus the rest of the frame.
+
+| Run | empty | forks_off | forks_8 | difference | per fork |
+|---|---|---|---|---|---|
+| 1 | 0.0025 ms | 0.0660 ms | 0.1472 ms | 0.0812 ms | 0.01015 ms |
+| 2 | 0.0022 ms | 0.0710 ms | 0.1446 ms | 0.0736 ms | 0.00921 ms |
+| 3 | 0.0022 ms | 0.0798 ms | 0.1391 ms | 0.0593 ms | 0.00742 ms |
+
+**Verdict: meets budget.** Every run is under 0.02 ms per fork per tick. The difference (0.059–0.081 ms) is well outside the run-to-run spread (0.0138 ms for forks_off, 0.0081 ms for forks_8). Each run confirmed the session stayed in PLAYING and all 8 forks were tracking for all 300 measured ticks.
+
+The first attempt failed on my own bug. A script error while freeing a node aborted the intro skip, so the forks weren't tracking for the whole measurement. Godot's built-in timing monitors also read 0 when run headless. I kept that run's log and JSON, marked as failed, and did not use it for the verdict.
+
+## 3. Exercise checks
+
+The four check files are byte-identical in both projects (`cmp`). Neither project's logs contain a script, shader or loading error.
+
+| Check | Solution | Starter |
+|---|---|---|
+| check_detection | exit 0, 8 PASS / 0 FAIL | exit 1, 4 PASS / 4 FAIL, e.g. "The fork did not start tracking on the first tick the jelly was within 220 px …" |
+| check_telegraph | exit 0, 6 / 0 | exit 1, 4 / 2: "Stab never started. Count the Telegraph ticks and switch to Stab when 72 have passed …" |
+| check_recovery | exit 0, 7 / 0 | exit 1, 2 / 5: "The Stab must show 7 ticks going down …", "The fork never left Stab …" |
+
+Logs are `logs/solution_<check>_60fps.log` and `logs/starter_<check>_60fps.log`.
+
+**Wrong-answer runs** (each exit 1; the §5 message matches the brief word for word):
+- **Ex1, count builds across visits:** 6 / 2. "Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band." (`logs/a9-wrong-ex1_check_detection_60fps.log:21`)
+- **Ex2, countdown cancelled on leaving:** 5 / 1. "Leaving range changed the attack time. Finish the committed countdown independently of detection." (`logs/a9-wrong-ex2_check_telegraph_60fps.log:39`)
+- **Ex3, cooldown never started:** 5 / 2. "The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires." (`logs/a9-wrong-ex3_check_recovery_60fps.log:30`)
+
+**Decision for you:** a §5 message prints only when that exact mistake is seen. An empty stub doesn't make those mistakes, so the starter prints my own per-assertion messages instead. If you want the starter to show the §5 text too, I need your call on how.
+
+## 4. Files
+
+**Tracked, modified:** CLAUDE.md, README.md, SOURCES.md, TEST-REPORT.md, `godot/tests/a9_base.gd`, and the 13 A9 logs the reruns overwrote.
+
+`git diff --stat`: 18 files changed, 302 insertions, 14 deletions. Of these, 3 insertions and 1 deletion are in each of the 13 logs.
+
+**New:**
+- **Tests:** `godot/tests/cost_ai.gd` and `cost_ai_fixture.gd`.
+- **Teaching projects:** both under `teach/`, each with 3 scripts in `common/`, three exercise folders, `tests/` and `project.godot`.
+- **Documents:** `teach/LICENSE`, `teach/DEBUGGING.md`, `sessions/a9/frictional-notes.md`, `sessions/a9/04-outstanding.md`.
+- **Evidence:** four `evidence/cost-ai-*.json`; the first is the failed attempt.
+- **Logs:** 17 new logs (cost runs, mutation, teach checks, wrong answers).
+- **Other:** the `.uid` files the imports generated.
+
+`prompts/a9/04-review-cost-teach-evidence.md` also shows as untracked; I didn't create it.
+
+## 5. Still pending (all yours unless noted; details in `sessions/a9/04-outstanding.md`)
+
+- the human checks: debug view in play, Telegraph readability and fairness, the L key;
+- teach/TUTORIAL.md;
+- your review of DEBUGGING.md;
+- the fresh-clone walkthrough;
+- the real tryout;
+- teach/REPORT.md;
+- FRICTIONAL.md;
+- the film;
+- SUBMISSION.md;
+- reviewing and committing this session's changes;
+- tag a9 and its fresh-clone verification.
+
+I can run the automated parts of the clone checks, the film and the SUBMISSION.md draft if you ask.
+
+## 6. Small choices I made
+
+- **Cost:**
+  - I measure wall time per frame, because the engine's timing monitors read 0 headless; they're still in the JSON.
+  - The fixture subclasses the real session and overrides only its level builder, so the session still advances the forks.
+  - The forks sit 135–210 px from the jelly, so all 8 track every tick without striking.
+  - Like `cost_effects.gd`, it sets `test_mode` and removes the effects driver in both game cases.
+  - The cases run in a fixed order: empty, forks_off, forks_8.
+- **Teaching projects:**
+  - **How the learner counts ticks:**
+    - The fork adds 1 to its tick count at the start of every tick.
+    - The learner compares counts (`>= 72`, `>= 25`, `>= 17`).
+    - The cooldown is `b.ticks >= b.cooldown`, so the fork ignores the jelly on Idle ticks 0–47, the same tick as R5.
+  - **Unfinished exercises:** Exercises 1 and 2 stop at Telegraph and Stab, so an unfinished later exercise doesn't break the earlier scene.
+  - **Starter stubs:** the Exercise 3 stub's `cooldown_over` returns true, so the provided detection still works.
+  - **Provided code in the starter:** `teach/starter/common/provided.gd` contains working detection and the Telegraph countdown, because §5 says Exercises 2 and 3 provide them. That means the Exercise 1 answer is readable in the starter.
+- **Ignore rules:** `.gitignore` already covers `teach/*/.godot/` through its existing `.godot/` line, so I didn't change it.
+- **Blocked command:** a command removing the `/tmp/a9-wrong-exN` folders was blocked by a safety check. The folders didn't exist yet, so I reran it without the removal.

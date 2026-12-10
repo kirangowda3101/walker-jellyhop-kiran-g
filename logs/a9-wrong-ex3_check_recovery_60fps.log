@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS physics-ticks-per-second-is-60: Engine.physics_ticks_per_second = 60
+SCENE res://ex3_recover/ex3_recover.tscn loaded on tick 1
+TRACE tick 2: dx=345 IDLE aim=0 cooldown=0 (ticks in state 1)
+TRACE tick 31: dx=220 TRACK aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 50: dx=125 TRACK aim=1 cooldown=0 (ticks in state 19)
+TRACE tick 51: dx=120 TRACK aim=2 cooldown=0 (ticks in state 20)
+TRACE tick 52: dx=120 TRACK aim=3 cooldown=0 (ticks in state 21)
+TRACE tick 53: dx=120 TRACK aim=4 cooldown=0 (ticks in state 22)
+TRACE tick 54: dx=120 TRACK aim=5 cooldown=0 (ticks in state 23)
+TRACE tick 55: dx=120 TELEGRAPH aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 127: dx=120 DOWN aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 134: dx=120 HOLD aim=0 cooldown=0 (ticks in state 7)
+TRACE tick 152: dx=120 RETRACT aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 169: dx=120 IDLE aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 170: dx=120 TRACK aim=1 cooldown=0 (ticks in state 0)
+TRACE tick 171: dx=120 TRACK aim=2 cooldown=0 (ticks in state 1)
+TRACE tick 172: dx=120 TRACK aim=3 cooldown=0 (ticks in state 2)
+TRACE tick 173: dx=120 TRACK aim=4 cooldown=0 (ticks in state 3)
+TRACE tick 174: dx=120 TRACK aim=5 cooldown=0 (ticks in state 4)
+TRACE tick 175: dx=120 TELEGRAPH aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 247: dx=120 DOWN aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 254: dx=120 HOLD aim=0 cooldown=0 (ticks in state 7)
+PASS provided-detection-and-telegraph-reach-stab: Telegraph from s+49, Stab from s+121 (expected Telegraph + 72)
+PASS stab-7-ticks-down-then-18-ticks-hold: Stab ticks S..S+24 show DOWN x7, HOLD x18 (expected DOWN x7, HOLD x18)
+PASS stab-lasts-25-ticks-then-retract: Stab for 25 ticks from S = s+121; then RETRACT
+PASS retract-lasts-17-ticks-then-idle: Retract for 17 ticks from S+25; then IDLE
+FAIL cooldown-idle-48-ticks-ignoring-the-jelly: Idle from I = S+42 for 1 ticks, then TRACK, with the jelly in the strike band (dx <= 125) on Idle ticks 0..47: true
+  MESSAGE: The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.
+FAIL reacts-again-on-idle-tick-48: Idle tick 48 (S+90): TELEGRAPH; next Telegraph I+6 (expected I+53)
+  MESSAGE: The fork reacted on Idle tick 1; it must react again on Idle tick 48, not before.
+CHECK RECOVERY (Exercise 3): 7 checks, 5 passed, 2 failed
+RESULT: FAIL

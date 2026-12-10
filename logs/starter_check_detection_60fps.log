@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS physics-ticks-per-second-is-60: Engine.physics_ticks_per_second = 60
+SCENE res://ex1_detect/ex1_detect.tscn loaded on tick 1
+TRACE tick 2: dx=345 IDLE aim=0 cooldown=0 (ticks in state 1)
+PASS route-ran-as-planned: dx on s+25 220, s+28 225, s+41 220, s+60 125, s+65 130, s+70 125, s+75 130, s+85 125
+PASS idle-while-farther-than-220: ticks s..s+24 (dx 345 down to 225): IDLE
+FAIL track-on-first-tick-within-220: tick s+25, dx 220: IDLE
+  MESSAGE: The fork did not start tracking on the first tick the jelly was within 220 px (dx = 220). Switch Idle -> Track when dx <= 220 (<=, not <).
+FAIL idle-on-first-tick-beyond-220: tick s+27, dx 220: IDLE; tick s+28, dx 225: IDLE
+  MESSAGE: The fork did not go back to Idle on the first tick the jelly was farther than 220 px (dx = 225). Switch Track -> Idle when dx > 220.
+FAIL aim-counts-consecutive-strike-band-ticks: visit 1 (dx 125 on ticks s+60..s+64): aim [0, 0, 0, 0, 0], states IDLE
+  MESSAGE: aim did not count the consecutive ticks with dx <= 125 (expected 1, 2, 3, 4, 5). Add 1 on each tick the jelly is in the strike band (<=, not <).
+PASS no-telegraph-after-interrupted-contact: first Telegraph tick: none; visits of 5 band ticks on s+60..64 and s+70..74, each followed by a step out; aim on s+65 (out): 0
+FAIL telegraph-on-6th-consecutive-strike-band-tick: visit 3 starts on s+80 and stays; first Telegraph tick none (expected s+85)
+  MESSAGE: The fork never started Telegraph. Switch Track -> Telegraph on the 6th consecutive tick with dx <= 125.
+CHECK DETECTION (Exercise 1): 8 checks, 4 passed, 4 failed
+RESULT: FAIL

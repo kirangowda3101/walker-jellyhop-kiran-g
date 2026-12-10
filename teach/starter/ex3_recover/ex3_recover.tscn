@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://common/jelly.gd" id="1_jelly"]
+[ext_resource type="Script" path="res://ex3_recover/ex3_fork.gd" id="2_fork"]
+
+[node name="Ex3Recover" type="Node2D"]
+
+[node name="Floor" type="ColorRect" parent="."]
+offset_top = 500.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.32, 0.27, 0.24, 1)
+
+[node name="Help" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 540.0
+offset_right = 1256.0
+offset_bottom = 700.0
+text = "Exercise 3 - Recover before attacking again
+A / D or the arrow keys: move the jelly    R: restart
+Your code: ex3_recover/ex3_your_code.gd
+Blue band: detection (220 px)    Orange band: strike (125 px)"
+
+[node name="Fork" type="Node2D" parent="."]
+position = Vector2(640, 500)
+script = ExtResource("2_fork")
+jelly_path = NodePath("../Jelly")
+
+[node name="Jelly" type="Node2D" parent="."]
+position = Vector2(295, 500)
+script = ExtResource("1_jelly")

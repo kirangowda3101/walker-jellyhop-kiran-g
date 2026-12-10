@@ -1,6 +1,7 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+PASS brief-values-pinned: detect 220.0 (220) strike 125.0 (125) aim 6 (6) telegraph 72 (72) cooldown 48 (48) down 7 (7) hold 18 (18) up 17 (17)
 RUN debug-off start_tick=1 level=2
 PASS R11-off-four-views-hidden-by-default: debug views 4, visible [false, false, false, false]
 TICK debug-off t=2 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
@@ -871,7 +872,7 @@ TICK debug-on t=823 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/24/a0
 PASS R11-f3-again-hides-views: visible [false, false, false, false], state PLAYING
 TRACEMD5 on 7ca1f2c3b645de8d73b6e1204f155cdf lines=410
 PASS R11-state-trace-md5-same-debug-on-and-off: debug off 7ca1f2c3b645de8d73b6e1204f155cdf (410 lines), debug on 7ca1f2c3b645de8d73b6e1204f155cdf (410 lines)
-A9 DEBUG: 7 checks / 0 failures
+A9 DEBUG: 8 checks / 0 failures
 WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).

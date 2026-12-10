@@ -842,3 +842,160 @@ Kiran wrote each verdict before the Claude reading it is paired with, except the
 ### The point where I disagreed with Claude (A7)
 
 Kiran: In its r1 comparison (TUNING.md, "A7 — landing, r1: Claude's comparison"), Claude could not confirm a visible difference at rig frames 2 and 4, because the change was inside its ±2 px estimate from unzoomed stills. I saw r1 slightly flatter at frames 2 and 4 in Preview and kept it. I agreed with Claude's prediction that at normal speed the two versions would be hard to tell apart.
+
+## A9
+
+Written by Claude Code (session 04), from the runs in this session and the reports of sessions 01 and 03. Not yet reviewed by Kiran.
+
+- **Source revision:** `ccdc925` (`git log -1 --format=%h`), plus this session's uncommitted changes:
+  - `godot/tests/a9_base.gd` (one added check);
+  - new: `godot/tests/cost_ai.gd`, `godot/tests/cost_ai_fixture.gd` and `teach/`.
+  No game file changed in session 04.
+- **Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:** Compatibility (`gl_compatibility`), headless for every run below.
+- **Wrapper:** the A9 handout `scripts/run-test.sh`, log `logs/<project>_<test>_<rate>.log`.
+- **Physics:** 60 ticks/s, stated in `godot/project.godot`, `teach/starter/project.godot` and `teach/solution/project.godot`.
+
+### Earlier suites: baseline before and after
+
+| Run | Before (session 01, at `0e349ea`; `sessions/a9/01-report.md`, Part B) | After (session 03; `sessions/a9/03-review-bundle.txt`, section 3) |
+|---|---|---|
+| test_game @60 | 25/0 | 25/0 |
+| test_slice @60 | 61/0 | 61/0 |
+| test_keyboard @60 | 12/0 | 12/0 |
+| test_a3_assets @60 | 36/0 | 36/0 |
+| test_fork_warning @30/60/144 | 29/0 ×3 | 29/0 ×3 |
+| test_materials @30/60/144 | 108/0 ×3 | 108/0 ×3 |
+| test_land_puff_config / _state @60 | 51/0, 24/0 | 51/0, 24/0 |
+| test_dome_glints_config / _state @60 | 45/0, 27/0 | 45/0, 27/0 |
+| test_a7_pins @30/60/144 | 31/0 ×3 | 31/0 ×3 |
+| test_a7_scoot_readback / land_readback @60 | 62/0, 135/0 | 62/0, 135/0 |
+| test_a7_visual_structure @60 | 29/0 | 29/0 |
+| test_a7_visual_state @30/60/144 | 132/0 ×3 | 132/0 ×3 |
+| test_a7_edges @30/60/144 | 397/0 ×3 | 397/0 ×3 |
+| cost_effects @60 (supplemental) | control separates; effects not distinguishable within spread | same verdicts |
+| check_lifecycle_peak @60 (supplemental) | peak 2; 24 created / 24 left | same |
+| probe_a7_entry_order @30/60/144 (supplemental) | 96 runs | 96 runs |
+
+All 26 counted and 5 supplemental runs exited 0 both times. Session 04 changed no game code, so these runs were not repeated; the session 03 logs (`logs/godot_<test>_<rate>fps.log`) are the evidence. `git diff 0e349ea --stat -- godot/tests/` lists only new files (`a9_base.gd` and the 12 `test_a9_*.gd`), so no earlier test was edited.
+
+### A9 rule tests (R1–R11, RR)
+
+**Mode:** headless, through the wrapper. The jelly is driven only by real key events (`Input.parse_input_event` + `Input.flush_buffered_events`) through the game loop. A sampler at physics priority 1000 records state; the tests make read-only queries only.
+
+Every test asserts `Engine.physics_ticks_per_second == 60` first. Its second check, `brief-values-pinned` (added in session 04), pins the tuning block to 220, 125, 6, 72, 48, 7, 18 and 17. That is why each count is one higher than in session 03.
+
+| Test @ rate | Rule | Exit | Summary (log:line) |
+|---|---|---|---|
+| test_a9_detection @60 | R1 | 0 | A9 DETECTION: 10 checks / 0 failures (`logs/godot_test_a9_detection_60fps.log:267`) |
+| test_a9_aim @60 | R2 | 0 | A9 AIM: 7 / 0 (`logs/godot_test_a9_aim_60fps.log:175`) |
+| test_a9_commit @60 | R3 | 0 | A9 COMMIT: 20 / 0 (`logs/godot_test_a9_commit_60fps.log:667`) |
+| test_a9_strike @60 | R4 | 0 | A9 STRIKE: 18 / 0 (`logs/godot_test_a9_strike_60fps.log:393`) |
+| test_a9_cooldown @60 | R5 | 0 | A9 COOLDOWN: 9 / 0 (`logs/godot_test_a9_cooldown_60fps.log:258`) |
+| test_a9_events @60 | R6 | 0 | A9 EVENTS: 33 / 0 (`logs/godot_test_a9_events_60fps.log:1305`) |
+| test_a9_respawn @60 | R7 (a), (b), (c) | 0 | A9 RESPAWN: 19 / 0 (`logs/godot_test_a9_respawn_60fps.log:798`) |
+| test_a9_freeze @60 | R8 | 0 | A9 FREEZE: 8 / 0 (`logs/godot_test_a9_freeze_60fps.log:309`) |
+| test_a9_level1 @60 | R9 (plus the earlier suites above) | 0 | A9 LEVEL1: 12 / 0 (`logs/godot_test_a9_level1_60fps.log:21`) |
+| test_a9_harmless @60 | R10 | 0 | A9 HARMLESS: 62 / 0 (`logs/godot_test_a9_harmless_60fps.log:113`) |
+| test_a9_debug @60 | R11 (automated part) | 0 | A9 DEBUG: 8 / 0 (`logs/godot_test_a9_debug_60fps.log:875`) |
+| test_a9_rates @30 | RR | 0 | A9 RATES: 5 / 0; Telegraph 72 physics ticks, 1.200000 s, one frame 0.033333 s (`logs/godot_test_a9_rates_30fps.log:176–178`) |
+| test_a9_rates @144 | RR | 0 | A9 RATES: 5 / 0; Telegraph 72 physics ticks, 1.201389 s, one frame 0.006944 s (`logs/godot_test_a9_rates_144fps.log:176–178`) |
+
+None of these logs contains `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource`.
+
+**Pin mutation:**
+- `AI_DETECT_PX` was temporarily set to 200.0 in `slice_tuning.gd`.
+- Result: `FAIL brief-values-pinned: detect 200.0 (220) ...`, exit 1 (`logs/godot_test_a9_detection_60fps_mutation_detect200.log:4`).
+- The file was restored from a backup; `git diff --stat` on it was empty, and the clean rerun gave 10/0.
+
+### Assertions against the brief (session 04 review)
+
+| Rule | What is asserted | Expected value | Tolerance |
+|---|---|---|---|
+| Precondition | `Engine.physics_ticks_per_second` | 60 | exact |
+| Values | `brief-values-pinned` | 220.0, 125.0, 6, 72, 48, 7, 18, 17 | exact |
+| R1 | Idle → Track and Track → Idle on the crossing tick (dx ≤ 220 / dx > 220); presence loss within 1 tick | 220 px | the crossing tick itself, stricter than "within 1 tick"; the one-tick-late control must fail |
+| R2 | Telegraph on the 6th consecutive tick with dx ≤ 125; reset on leaving; Revision 1's Track-tick count | 125 px, 6 ticks | exact tick |
+| R3 | Telegraph ticks 0–71 consecutive; Stab − Telegraph | 72 | exact |
+| R4 | DOWN, HOLD, Retract lengths; Stab length | 7, 18, 17; 25 | exact; literal 7, 18, 17 also asserted |
+| R5 | Idle n = 0–47 while in the band; Track on Idle tick 48; Telegraph on tick 53 | 48 | exact |
+| R6 | `warning` on Telegraph tick k; 0 in Idle and Track; one shadow and one down event per attack on the start ticks | (k + 1) / 72 | abs 1e-9 (float) |
+| R7 | held at once, or finish then hold; fresh cooldown on return; the other fork's Stab on Telegraph tick 72 | 48, 72, 25, 17 | exact |
+| R8 | frozen in intro, pause and win; resumes by 1 tick | +1 | exact |
+| R10 | soundness and coverage over k = 0–200 | the brief's known-safe table | exact |
+| R11 | state-trace MD5 with debug on and off | equal | exact |
+| RR | Telegraph physics ticks; game time | 72; 1.2 s | exact; ≤ one frame period + 1e-6 s (float) |
+
+Nothing is looser than CHANGE-BRIEF.md and Revision 1. The only tolerances are float epsilons: 1e-9 on `warning`, and 1e-6 s added to RR's one-frame tolerance.
+
+### CPU cost (CHANGE-BRIEF.md §4.7)
+
+**Setup:**
+- `godot/tests/cost_ai.gd` with the test-only fixture `godot/tests/cost_ai_fixture.gd`: the real session, with only `_build_level()` overridden.
+- Three cases:
+  - `empty`: a bare Node2D;
+  - `forks_off`: table, one plate and the jelly;
+  - `forks_8`: the same, plus 8 REACTIVE forks at ±135, ±160, ±185 and ±210 px from the jelly. The jelly is inside every 220 px detection band and outside every 125 px strike band, so all 8 track every tick. Debug views are hidden.
+- 60 warm-up frames, then 300 timed frames per case. `--fixed-fps 60`: one physics tick per frame.
+- Three fresh processes, one wrapper call each: `./scripts/run-test.sh cost_ai.gd 60 300`.
+- CPU: `Apple M4` (`sysctl -n machdep.cpu.brand_string`).
+
+**Timed:** wall time between consecutive process frames, which is one whole engine frame: its physics tick, where the session's `_advance_forks()` calls each fork's `advance()`, plus its idle step and the dummy render. The engine monitors `TIME_PHYSICS_PROCESS` and `TIME_PROCESS` read 0.0000 ms headless, so they are recorded but not used.
+
+**Conditions:** each run checked them after the timed loop. The session was in PLAYING; in forks_8, all 8 forks were in TRACK with ticks in state 361 ≥ 300 measured; no debug view was visible.
+
+| Run | Log | Evidence | empty | forks_off | forks_8 | forks_8 − forks_off | Per fork |
+|---|---|---|---|---|---|---|---|
+| 1 | `logs/godot_cost_ai_60fps_run1.log` | `evidence/cost-ai-1796873192.6552.json` | 0.0025 ms | 0.0660 ms | 0.1472 ms | 0.0812 ms | 0.01015 ms |
+| 2 | `logs/godot_cost_ai_60fps_run2.log` | `evidence/cost-ai-1796873193.19657.json` | 0.0022 ms | 0.0710 ms | 0.1446 ms | 0.0736 ms | 0.00921 ms |
+| 3 | `logs/godot_cost_ai_60fps_run3.log` | `evidence/cost-ai-1796873193.65203.json` | 0.0022 ms | 0.0798 ms | 0.1391 ms | 0.0593 ms | 0.00742 ms |
+
+**Spread:**
+- Per-fork cost ranges from 0.00742 to 0.01015 ms (range 0.00273 ms, mean 0.00892 ms).
+- Across runs, the case means spread by 0.0138 ms (forks_off) and 0.0081 ms (forks_8).
+- The forks_8 − forks_off difference (0.0593–0.0812 ms) is larger than either spread, so it is resolved.
+- The control separates: forks_off − empty is +0.0635 to +0.0775 ms.
+
+**Verdict: meets budget.** Every run is under 0.02 ms per fork per tick; the highest, 0.01015 ms, is about half the budget. That is ≤ 0.081 ms per tick for 8 forks against the 0.16 ms budget, on this machine, headless, with all 8 forks in Track.
+
+**Failed first attempt:** `logs/godot_cost_ai_60fps_attempt1.log` and `evidence/cost-ai-1796872988.64068.json` (`"conditions_held": false`). A SCRIPT ERROR in the script's own setup skipped the intro-skip key, so the forks were not in Track for the whole measurement. It is not used for the verdict (`teach/DEBUGGING.md` B2).
+
+### Exercise checks (CHANGE-BRIEF.md §5)
+
+**Setup:**
+- Each project was imported once with `godot --headless --path teach/<project> --import`; exit 0 for both.
+- The checks in `teach/{starter,solution}/tests/` are byte-identical: `cmp` reported no difference for `check_base.gd`, `check_detection.gd`, `check_telegraph.gd` and `check_recovery.gd`.
+- Apart from `project.godot`'s name, the projects differ only in the three learner files (`diff -rq`).
+
+**Results:** run with `GODOT_PROJECT=teach/<project> ./scripts/run-test.sh <check>.gd 60`.
+
+| Check | Project | Exit | PASS / FAIL lines | Message(s) printed | Log |
+|---|---|---|---|---|---|
+| check_detection | solution | 0 | 8 / 0 | none | `logs/solution_check_detection_60fps.log` |
+| check_telegraph | solution | 0 | 6 / 0 | none | `logs/solution_check_telegraph_60fps.log` |
+| check_recovery | solution | 0 | 7 / 0 | none | `logs/solution_check_recovery_60fps.log` |
+| check_detection | starter | 1 | 4 / 4 | `The fork did not start tracking on the first tick the jelly was within 220 px (dx = 220). Switch Idle -> Track when dx <= 220 (<=, not <).` and 3 more, one per failed assertion | `logs/starter_check_detection_60fps.log` |
+| check_telegraph | starter | 1 | 4 / 2 | `Stab never started. Count the Telegraph ticks and switch to Stab when 72 have passed (Telegraph ticks 0 to 71, Stab on tick 72).` (both runs) | `logs/starter_check_telegraph_60fps.log` |
+| check_recovery | starter | 1 | 2 / 5 | `The Stab must show 7 ticks going down (DOWN), then 18 ticks held down (HOLD). ...`, `The fork never left Stab. ...` and 3 "could not be checked" messages | `logs/starter_check_recovery_60fps.log` |
+
+- No teach log contains `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource`, so every starter failure is an assertion failure.
+- Each §5 failure message is printed only when that particular mistake is observed. A do-nothing stub doesn't make those mistakes, so the starter prints the messages for the assertions it does fail.
+
+**Typical wrong answers** (copies of teach/solution with one §5 mistake each, `GODOT_PROJECT=/tmp/a9-wrong-exN`):
+
+| Exercise | Mistake | Exit | PASS / FAIL | §5 message printed word for word | Log |
+|---|---|---|---|---|---|
+| 1 | count builds up across separate visits (no reset) | 1 | 6 / 2 | `Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band.` | `logs/a9-wrong-ex1_check_detection_60fps.log:21` |
+| 2 | countdown cancelled when the jelly leaves range | 1 | 5 / 1 | `Leaving range changed the attack time. Finish the committed countdown independently of detection.` | `logs/a9-wrong-ex2_check_telegraph_60fps.log:39` |
+| 3 | cooldown never started (reacts on Idle tick 1) | 1 | 5 / 2 | `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.` | `logs/a9-wrong-ex3_check_recovery_60fps.log:30` |
+
+Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-line grep (`grep -qxF`).
+
+### Human checks
+
+| Check | Owner | Result |
+|---|---|---|
+| Debug view in play (Level 2, F3): does it show the decision the tests assert? (R11) | Kiran | **PENDING** |
+| Telegraph readability and fairness in play, several runs of each scenario (§4.6: single fork, two adjacent forks, respawn on a reactive checkpoint) | Kiran | **PENDING** |
+| L on Level 1's win screen loads Level 2; N only mutes; Enter replays | Kiran | **PENDING** |
+| Fresh-clone walkthrough (clone, import, run the game, both teach projects and every check) | Kiran | **PENDING** |
+| Learner tryout (objective 4, the learner's explanation) | Kiran | **PENDING** |

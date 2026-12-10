@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS physics-ticks-per-second-is-60: Engine.physics_ticks_per_second = 60
+SCENE res://ex2_commit/ex2_commit.tscn loaded on tick 1
+TRACE tick 2: dx=345 IDLE aim=0 cooldown=0 (ticks in state 1)
+TRACE tick 31: dx=220 TRACK aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 50: dx=125 TRACK aim=1 cooldown=0 (ticks in state 19)
+TRACE tick 51: dx=120 TRACK aim=2 cooldown=0 (ticks in state 20)
+TRACE tick 52: dx=120 TRACK aim=3 cooldown=0 (ticks in state 21)
+TRACE tick 53: dx=120 TRACK aim=4 cooldown=0 (ticks in state 22)
+TRACE tick 54: dx=120 TRACK aim=5 cooldown=0 (ticks in state 23)
+TRACE tick 55: dx=120 TELEGRAPH aim=0 cooldown=0 (ticks in state 0)
+PASS A-provided-detection-starts-telegraph: first Telegraph tick s+49
+TRACE tick 127: dx=120 STAB aim=0 cooldown=0 (ticks in state 0)
+RUN A telegraph=s+49 stab=T+72 telegraph_ticks_before_stab=72
+PASS A-stays-stab-on-telegraph-tick-72: Telegraph on T = s+49 for 72 consecutive ticks; first Stab tick T+72 (expected T+72)
+SCENE res://ex2_commit/ex2_commit.tscn loaded on tick 226
+TRACE tick 227: dx=345 IDLE aim=0 cooldown=0 (ticks in state 1)
+TRACE tick 256: dx=220 TRACK aim=0 cooldown=0 (ticks in state 0)
+TRACE tick 275: dx=125 TRACK aim=1 cooldown=0 (ticks in state 19)
+TRACE tick 276: dx=120 TRACK aim=2 cooldown=0 (ticks in state 20)
+TRACE tick 277: dx=120 TRACK aim=3 cooldown=0 (ticks in state 21)
+TRACE tick 278: dx=120 TRACK aim=4 cooldown=0 (ticks in state 22)
+TRACE tick 279: dx=120 TRACK aim=5 cooldown=0 (ticks in state 23)
+TRACE tick 280: dx=120 TELEGRAPH aim=0 cooldown=0 (ticks in state 0)
+PASS B-provided-detection-starts-telegraph: first Telegraph tick s+49
+TRACE tick 352: dx=120 STAB aim=0 cooldown=0 (ticks in state 0)
+PASS B-route-left-and-returned: Telegraph ticks with the jelly outside 220 px: 9; dx on T+72: 120
+RUN B telegraph=s+49 stab=T+72 telegraph_ticks_before_stab=72
+PASS B-leaves-and-returns-stab-still-on-telegraph-tick-72: Telegraph on T = s+49 for 72 consecutive ticks; first Stab tick T+72 (expected T+72)
+CHECK TELEGRAPH (Exercise 2): 6 checks, 6 passed, 0 failed
+RESULT: PASS
