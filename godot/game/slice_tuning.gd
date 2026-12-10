@@ -85,6 +85,19 @@ const WIN_FADE_TIME := 1.5                    ## DEFAULT
 const ROOM_PARALLAX := false                  ## DEFAULT: static room; parallax only if approved
 const ROOM_BRIGHTNESS := 1.0                  ## DEFAULT: unchanged; flagged for review
 
+# ---- A9: reactive forks (CHANGE-BRIEF.md §4.3 and Revision 1). Physics ticks at 60 per second. ----
+## Stab and Retract reuse STRIKE_DOWN, STRIKE_HOLD and STRIKE_UP (R4): 7 + 18 ticks, then 17.
+const AI_DETECT_PX := 220.0                   ## DECIDED (brief R1): plate half-width 100 + smallest gap 120
+const AI_STRIKE_PX := 125.0                   ## DECIDED (Revision 1): covers the standable plate (124.5 px)
+const AI_AIM_TICKS := 6                       ## DECIDED (brief R2): consecutive strike-band ticks
+const AI_TELEGRAPH_TICKS := 72                ## DECIDED (brief R3): 1.2 s, committed
+const AI_COOLDOWN_TICKS := 48                 ## DECIDED (brief R5): 0.8 s Idle after Retract
+
+# ---- A9: Level 2 layout (same total width as Level 1, so the dome and level width are unchanged) ----
+const L2_PLATE_GAPS := [150.0, 150.0, 120.0, 150.0, 170.0]  ## DEFAULT: edge to edge, plate 1 -> 6
+const L2_SAUCE_IN_GAP := [false, true, false, true, true]   ## DEFAULT: sauce in gaps 2, 4 and 5
+const L2_FORKS := [null, "reactive", "reactive", "reactive", "reactive", null]  ## DEFAULT: reactive forks on plates 2-5
+
 # ---- Derived values ----
 static func plate_lefts() -> Array[float]:
 	var out: Array[float] = [FIRST_PLATE_LEFT]
@@ -115,3 +128,10 @@ static func level_width() -> float:
 
 static func ticks(seconds: float) -> int:
 	return int(round(seconds * 60.0))
+
+static func plate_lefts_from(gaps: Array) -> Array[float]:
+	## plate_lefts() for any list of gaps (A9: Level 2 uses L2_PLATE_GAPS).
+	var out: Array[float] = [FIRST_PLATE_LEFT]
+	for gap in gaps:
+		out.append(out.back() + plate_width() + gap)
+	return out

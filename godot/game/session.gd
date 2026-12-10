@@ -9,6 +9,8 @@ const Fork = preload("res://features/fork/fork.gd")
 const SoundEvents = preload("res://audio/sound_events.gd")
 const MusicController = preload("res://audio/music_controller.gd")
 const T = preload("res://game/slice_tuning.gd")
+const AiDebugView = preload("res://features/fork/ai_debug_view.gd")
+const LEVEL2_SCENE := "res://game/level2.tscn"
 enum State { INTRO, PLAYING, PAUSED, SPLAT, REFORM, WON }
 const ART := "res://assets/art/"
 
@@ -35,6 +37,9 @@ var prompt_shown: bool = false
 var won_once: bool = false   # SFX-WIN plays once per run
 var sound: Node
 var music: Node
+## A9: 1 = Level 1 exactly as at tag a8 (fixed-cycle forks); 2 = Level 2 (reactive forks), set by level2.tscn.
+@export var level: int = 1
+var ai_debug_views: Array = []   # Level 2 only: one debug view per reactive fork, hidden by default
 
 func _ready() -> void:
 	process_physics_priority = 10
@@ -49,6 +54,9 @@ func _ready() -> void:
 	player.sound = sound
 	add_child(player)
 	player.reset_at(spawn_point(0))
+	for fork in forks:
+		if fork and fork.mode == Fork.Mode.REACTIVE:
+			fork.target = player   # A9: the jelly the reactive fork reads (position only)
 	camera = Camera2D.new()
 	camera.position_smoothing_speed = T.CAMERA_SMOOTHING
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS   # moves in physics ticks (deterministic)
@@ -66,6 +74,8 @@ func _ready() -> void:
 func _setup_input() -> void:
 	# SLICE-BRIEF.md §6 (decided 2026-10-02).
 	var actions := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "jump": [KEY_SPACE, KEY_UP, KEY_W], "pause": [KEY_ESCAPE], "mute_all": [KEY_M], "mute_music": [KEY_N]}
+	if level == 2:
+		actions["toggle_ai_debug"] = [KEY_F3]   # A9 R11; Level 2 only (Revision 1)
 	for action in actions:
 		if InputMap.has_action(action):
 			continue
@@ -108,7 +118,7 @@ func _build_level() -> void:
 	_add_solid(Rect2(-64, -400, 64, 1120))                  # left end wall
 	_add_solid(Rect2(width, -400, 64, 1120))                # right end wall
 	# Plates: sprite plus a solid box whose top is the landing surface.
-	var lefts := T.plate_lefts()
+	var lefts := T.plate_lefts() if level == 1 else T.plate_lefts_from(T.L2_PLATE_GAPS)
 	var land_y := T.plate_landing_y()
 	var half := T.plate_landing_half_width()
 	for i in range(lefts.size()):
@@ -122,8 +132,20 @@ func _build_level() -> void:
 		var body := _add_solid(Rect2(center - half, land_y, half * 2.0, T.TABLE_TOP - land_y))
 		plates.append({"index": i, "left": lefts[i], "center": center, "body": body})
 		# One fork per plate that has one (SLICE-BRIEF.md §5).
-		var cycle = T.FORK_CYCLES[i]
-		if cycle == null:
+		var cycle = T.FORK_CYCLES[i] if level == 1 else T.L2_FORKS[i]
+		if cycle is String:
+			# A9 Level 2: a reactive fork. It reads the jelly's position and whether play is on; it writes neither.
+			var reactive := Fork.new()
+			reactive.position = Vector2(center, land_y)
+			add_child(reactive)
+			reactive.setup_reactive(i, func() -> bool: return state == State.PLAYING)
+			forks.append(reactive)
+			var view := AiDebugView.new()
+			view.fork = reactive
+			view.visible = false
+			reactive.add_child(view)
+			ai_debug_views.append(view)
+		elif cycle == null:
 			forks.append(null)
 		else:
 			var fork := Fork.new()
@@ -132,10 +154,12 @@ func _build_level() -> void:
 			fork.setup(i, cycle)
 			forks.append(fork)
 	# Sauce in some gaps, centred in the gap, sitting on the table top.
-	for g in range(T.PLATE_GAPS.size()):
-		if not T.SAUCE_IN_GAP[g]:
+	var gaps: Array = T.PLATE_GAPS if level == 1 else T.L2_PLATE_GAPS
+	var sauce_in: Array = T.SAUCE_IN_GAP if level == 1 else T.L2_SAUCE_IN_GAP
+	for g in range(gaps.size()):
+		if not sauce_in[g]:
 			continue
-		var gap_center: float = lefts[g] + T.plate_width() + T.PLATE_GAPS[g] / 2.0
+		var gap_center: float = lefts[g] + T.plate_width() + gaps[g] / 2.0
 		var sauce := _sprite("ENV-SAUCE.png", T.SAUCE_SCALE)
 		sauce.centered = false
 		sauce.offset = Vector2(-470.0, -151.0)   # canvas centre x; bottom opaque row 150
@@ -396,6 +420,11 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or event.echo or not event.pressed:
 		return
+	if level == 2 and event.is_action_pressed("toggle_ai_debug"):
+		# A9 R11: F3 only shows or hides the debug view; it never skips, restarts or pauses.
+		for view in ai_debug_views:
+			view.visible = not view.visible
+		return
 	# M and N only toggle mute; muting never changes game state, so they never skip or restart.
 	if event.is_action_pressed("mute_all") or event.is_action_pressed("mute_music"):
 		toggle_mute(event.is_action_pressed("mute_all"))
@@ -404,6 +433,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_session()   # any key skips the pan; the skip key never hops (fresh press rule)
 	elif state == State.WON:
 		if prompt_shown:
+			if level == 1 and event.physical_keycode == KEY_L:
+				get_tree().change_scene_to_file(LEVEL2_SCENE)   # A9 Revision 1: L loads Level 2
+				return
 			start_session()   # any key plays again, on the first plate, with no intro pan
 	elif event.is_action_pressed("pause"):
 		set_paused(state != State.PAUSED)

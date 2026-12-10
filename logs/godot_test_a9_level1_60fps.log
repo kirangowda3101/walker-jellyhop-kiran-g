@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+PASS R9-level1-default-level-is-1: Game.new().level = 1
+PASS R9-level1-every-fork-cycle: fork modes ["CYCLE", "CYCLE", "CYCLE", "CYCLE", "CYCLE"] (want 5 CYCLE)
+PASS R9-level1-layout-from-a8-constants: 6 plates at the a8 centres: true; sauce areas 3
+PASS R9-level1-no-debug-views-or-action: debug views 0; InputMap has toggle_ai_debug: false
+PASS R9-level1-cycle-harmless-in-unchanged: harmless_in(k) vs the a8 formula, 5 forks x k = 0..200: 0 mismatches
+PASS R9-level1-in-intro: state INTRO
+TICK level1 t=3 st=INTRO x=260.00 y=497.96 floor=false cp=0 | 
+INPUT level1 tick=3 key=F3 pressed=true
+TICK level1 t=4 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=5 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+INPUT level1 tick=5 key=F3 pressed=false
+TICK level1 t=6 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+PASS R9-level1-f3-skips-intro-as-any-key: state after F3 in the intro: PLAYING
+PASS R9-main-tscn-is-level1: main.tscn level = 1
+PASS R9-level2-tscn-is-level2: level2.tscn level = 2
+PASS R9-level2-same-width-dome-unchanged: last plate left: Level 1 1899.9510, Level 2 1899.9510 (dome_left() 2249.9412 is shared)
+A9 LEVEL1: 11 checks / 0 failures
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

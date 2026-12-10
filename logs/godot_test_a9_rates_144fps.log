@@ -1,0 +1,181 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+RUN rates start_tick=0 level=2
+TICK rates t=1 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+TICK rates t=2 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+INPUT rates tick=2 key=Enter pressed=true
+TICK rates t=3 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/1/a0/c0 w=0.0000 dx=350.0 f2=IDLE/1/a0/c0 w=0.0000 dx=700.0 f3=IDLE/1/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/1/a0/c0 w=0.0000 dx=1370.0
+TICK rates t=4 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/2/a0/c0 w=0.0000 dx=350.0 f2=IDLE/2/a0/c0 w=0.0000 dx=700.0 f3=IDLE/2/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/2/a0/c0 w=0.0000 dx=1370.0
+INPUT rates tick=4 key=Enter pressed=false
+TICK rates t=5 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/3/a0/c0 w=0.0000 dx=350.0 f2=IDLE/3/a0/c0 w=0.0000 dx=700.0 f3=IDLE/3/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/3/a0/c0 w=0.0000 dx=1370.0
+TICK rates t=6 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/4/a0/c0 w=0.0000 dx=350.0 f2=IDLE/4/a0/c0 w=0.0000 dx=700.0 f3=IDLE/4/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/4/a0/c0 w=0.0000 dx=1370.0
+INPUT rates tick=6 key=D pressed=true
+TICK rates t=7 st=PLAYING x=260.71 y=497.88 floor=true cp=0 | f1=IDLE/5/a0/c0 w=0.0000 dx=349.3 f2=IDLE/5/a0/c0 w=0.0000 dx=699.3 f3=IDLE/5/a0/c0 w=0.0000 dx=1019.3 f4=IDLE/5/a0/c0 w=0.0000 dx=1369.2
+TICK rates t=8 st=PLAYING x=262.13 y=497.88 floor=true cp=0 | f1=IDLE/6/a0/c0 w=0.0000 dx=347.9 f2=IDLE/6/a0/c0 w=0.0000 dx=697.8 f3=IDLE/6/a0/c0 w=0.0000 dx=1017.8 f4=IDLE/6/a0/c0 w=0.0000 dx=1367.8
+TICK rates t=9 st=PLAYING x=264.26 y=497.88 floor=true cp=0 | f1=IDLE/7/a0/c0 w=0.0000 dx=345.7 f2=IDLE/7/a0/c0 w=0.0000 dx=695.7 f3=IDLE/7/a0/c0 w=0.0000 dx=1015.7 f4=IDLE/7/a0/c0 w=0.0000 dx=1365.7
+TICK rates t=10 st=PLAYING x=267.11 y=497.88 floor=true cp=0 | f1=IDLE/8/a0/c0 w=0.0000 dx=342.9 f2=IDLE/8/a0/c0 w=0.0000 dx=692.9 f3=IDLE/8/a0/c0 w=0.0000 dx=1012.9 f4=IDLE/8/a0/c0 w=0.0000 dx=1362.8
+TICK rates t=11 st=PLAYING x=270.66 y=497.88 floor=true cp=0 | f1=IDLE/9/a0/c0 w=0.0000 dx=339.3 f2=IDLE/9/a0/c0 w=0.0000 dx=689.3 f3=IDLE/9/a0/c0 w=0.0000 dx=1009.3 f4=IDLE/9/a0/c0 w=0.0000 dx=1359.3
+TICK rates t=12 st=PLAYING x=274.93 y=497.88 floor=true cp=0 | f1=IDLE/10/a0/c0 w=0.0000 dx=335.1 f2=IDLE/10/a0/c0 w=0.0000 dx=685.0 f3=IDLE/10/a0/c0 w=0.0000 dx=1005.0 f4=IDLE/10/a0/c0 w=0.0000 dx=1355.0
+TICK rates t=13 st=PLAYING x=279.91 y=497.88 floor=true cp=0 | f1=IDLE/11/a0/c0 w=0.0000 dx=330.1 f2=IDLE/11/a0/c0 w=0.0000 dx=680.1 f3=IDLE/11/a0/c0 w=0.0000 dx=1000.1 f4=IDLE/11/a0/c0 w=0.0000 dx=1350.0
+TICK rates t=14 st=PLAYING x=285.24 y=497.88 floor=true cp=0 | f1=IDLE/12/a0/c0 w=0.0000 dx=324.7 f2=IDLE/12/a0/c0 w=0.0000 dx=674.7 f3=IDLE/12/a0/c0 w=0.0000 dx=994.7 f4=IDLE/12/a0/c0 w=0.0000 dx=1344.7
+TICK rates t=15 st=PLAYING x=290.57 y=497.88 floor=true cp=0 | f1=IDLE/13/a0/c0 w=0.0000 dx=319.4 f2=IDLE/13/a0/c0 w=0.0000 dx=669.4 f3=IDLE/13/a0/c0 w=0.0000 dx=989.4 f4=IDLE/13/a0/c0 w=0.0000 dx=1339.4
+TICK rates t=16 st=PLAYING x=295.91 y=497.88 floor=true cp=0 | f1=IDLE/14/a0/c0 w=0.0000 dx=314.1 f2=IDLE/14/a0/c0 w=0.0000 dx=664.1 f3=IDLE/14/a0/c0 w=0.0000 dx=984.1 f4=IDLE/14/a0/c0 w=0.0000 dx=1334.0
+TICK rates t=17 st=PLAYING x=301.24 y=497.88 floor=true cp=0 | f1=IDLE/15/a0/c0 w=0.0000 dx=308.7 f2=IDLE/15/a0/c0 w=0.0000 dx=658.7 f3=IDLE/15/a0/c0 w=0.0000 dx=978.7 f4=IDLE/15/a0/c0 w=0.0000 dx=1328.7
+TICK rates t=18 st=PLAYING x=306.57 y=497.88 floor=true cp=0 | f1=IDLE/16/a0/c0 w=0.0000 dx=303.4 f2=IDLE/16/a0/c0 w=0.0000 dx=653.4 f3=IDLE/16/a0/c0 w=0.0000 dx=973.4 f4=IDLE/16/a0/c0 w=0.0000 dx=1323.4
+TICK rates t=19 st=PLAYING x=311.91 y=497.88 floor=true cp=0 | f1=IDLE/17/a0/c0 w=0.0000 dx=298.1 f2=IDLE/17/a0/c0 w=0.0000 dx=648.1 f3=IDLE/17/a0/c0 w=0.0000 dx=968.1 f4=IDLE/17/a0/c0 w=0.0000 dx=1318.0
+TICK rates t=20 st=PLAYING x=317.24 y=497.88 floor=true cp=0 | f1=IDLE/18/a0/c0 w=0.0000 dx=292.7 f2=IDLE/18/a0/c0 w=0.0000 dx=642.7 f3=IDLE/18/a0/c0 w=0.0000 dx=962.7 f4=IDLE/18/a0/c0 w=0.0000 dx=1312.7
+TICK rates t=21 st=PLAYING x=322.57 y=497.88 floor=true cp=0 | f1=IDLE/19/a0/c0 w=0.0000 dx=287.4 f2=IDLE/19/a0/c0 w=0.0000 dx=637.4 f3=IDLE/19/a0/c0 w=0.0000 dx=957.4 f4=IDLE/19/a0/c0 w=0.0000 dx=1307.4
+TICK rates t=22 st=PLAYING x=327.91 y=497.88 floor=true cp=0 | f1=IDLE/20/a0/c0 w=0.0000 dx=282.1 f2=IDLE/20/a0/c0 w=0.0000 dx=632.1 f3=IDLE/20/a0/c0 w=0.0000 dx=952.1 f4=IDLE/20/a0/c0 w=0.0000 dx=1302.0
+TICK rates t=23 st=PLAYING x=333.24 y=497.88 floor=true cp=0 | f1=IDLE/21/a0/c0 w=0.0000 dx=276.7 f2=IDLE/21/a0/c0 w=0.0000 dx=626.7 f3=IDLE/21/a0/c0 w=0.0000 dx=946.7 f4=IDLE/21/a0/c0 w=0.0000 dx=1296.7
+TICK rates t=24 st=PLAYING x=338.57 y=497.88 floor=true cp=0 | f1=IDLE/22/a0/c0 w=0.0000 dx=271.4 f2=IDLE/22/a0/c0 w=0.0000 dx=621.4 f3=IDLE/22/a0/c0 w=0.0000 dx=941.4 f4=IDLE/22/a0/c0 w=0.0000 dx=1291.4
+INPUT rates tick=24 key=Space pressed=true
+TICK rates t=25 st=PLAYING x=343.91 y=487.21 floor=false cp=0 | f1=IDLE/23/a0/c0 w=0.0000 dx=266.1 f2=IDLE/23/a0/c0 w=0.0000 dx=616.1 f3=IDLE/23/a0/c0 w=0.0000 dx=936.1 f4=IDLE/23/a0/c0 w=0.0000 dx=1286.0
+TICK rates t=26 st=PLAYING x=349.24 y=477.08 floor=false cp=0 | f1=IDLE/24/a0/c0 w=0.0000 dx=260.7 f2=IDLE/24/a0/c0 w=0.0000 dx=610.7 f3=IDLE/24/a0/c0 w=0.0000 dx=930.7 f4=IDLE/24/a0/c0 w=0.0000 dx=1280.7
+INPUT rates tick=26 key=Space pressed=false
+TICK rates t=27 st=PLAYING x=354.57 y=467.48 floor=false cp=0 | f1=IDLE/25/a0/c0 w=0.0000 dx=255.4 f2=IDLE/25/a0/c0 w=0.0000 dx=605.4 f3=IDLE/25/a0/c0 w=0.0000 dx=925.4 f4=IDLE/25/a0/c0 w=0.0000 dx=1275.4
+TICK rates t=28 st=PLAYING x=359.91 y=458.41 floor=false cp=0 | f1=IDLE/26/a0/c0 w=0.0000 dx=250.1 f2=IDLE/26/a0/c0 w=0.0000 dx=600.1 f3=IDLE/26/a0/c0 w=0.0000 dx=920.1 f4=IDLE/26/a0/c0 w=0.0000 dx=1270.0
+TICK rates t=29 st=PLAYING x=365.24 y=449.88 floor=false cp=0 | f1=IDLE/27/a0/c0 w=0.0000 dx=244.7 f2=IDLE/27/a0/c0 w=0.0000 dx=594.7 f3=IDLE/27/a0/c0 w=0.0000 dx=914.7 f4=IDLE/27/a0/c0 w=0.0000 dx=1264.7
+TICK rates t=30 st=PLAYING x=370.57 y=441.88 floor=false cp=0 | f1=IDLE/28/a0/c0 w=0.0000 dx=239.4 f2=IDLE/28/a0/c0 w=0.0000 dx=589.4 f3=IDLE/28/a0/c0 w=0.0000 dx=909.4 f4=IDLE/28/a0/c0 w=0.0000 dx=1259.4
+TICK rates t=31 st=PLAYING x=375.91 y=434.41 floor=false cp=0 | f1=IDLE/29/a0/c0 w=0.0000 dx=234.1 f2=IDLE/29/a0/c0 w=0.0000 dx=584.1 f3=IDLE/29/a0/c0 w=0.0000 dx=904.1 f4=IDLE/29/a0/c0 w=0.0000 dx=1254.0
+TICK rates t=32 st=PLAYING x=381.24 y=427.48 floor=false cp=0 | f1=IDLE/30/a0/c0 w=0.0000 dx=228.7 f2=IDLE/30/a0/c0 w=0.0000 dx=578.7 f3=IDLE/30/a0/c0 w=0.0000 dx=898.7 f4=IDLE/30/a0/c0 w=0.0000 dx=1248.7
+TICK rates t=33 st=PLAYING x=386.57 y=421.08 floor=false cp=0 | f1=IDLE/31/a0/c0 w=0.0000 dx=223.4 f2=IDLE/31/a0/c0 w=0.0000 dx=573.4 f3=IDLE/31/a0/c0 w=0.0000 dx=893.4 f4=IDLE/31/a0/c0 w=0.0000 dx=1243.4
+TICK rates t=34 st=PLAYING x=391.91 y=415.21 floor=false cp=0 | f1=TRACK/0/a0/c0 w=0.0000 dx=218.1 f2=IDLE/32/a0/c0 w=0.0000 dx=568.1 f3=IDLE/32/a0/c0 w=0.0000 dx=888.1 f4=IDLE/32/a0/c0 w=0.0000 dx=1238.0
+TICK rates t=35 st=PLAYING x=397.24 y=409.88 floor=false cp=0 | f1=TRACK/1/a0/c0 w=0.0000 dx=212.7 f2=IDLE/33/a0/c0 w=0.0000 dx=562.7 f3=IDLE/33/a0/c0 w=0.0000 dx=882.7 f4=IDLE/33/a0/c0 w=0.0000 dx=1232.7
+TICK rates t=36 st=PLAYING x=402.57 y=405.08 floor=false cp=0 | f1=TRACK/2/a0/c0 w=0.0000 dx=207.4 f2=IDLE/34/a0/c0 w=0.0000 dx=557.4 f3=IDLE/34/a0/c0 w=0.0000 dx=877.4 f4=IDLE/34/a0/c0 w=0.0000 dx=1227.4
+TICK rates t=37 st=PLAYING x=407.91 y=400.81 floor=false cp=0 | f1=TRACK/3/a0/c0 w=0.0000 dx=202.1 f2=IDLE/35/a0/c0 w=0.0000 dx=552.1 f3=IDLE/35/a0/c0 w=0.0000 dx=872.1 f4=IDLE/35/a0/c0 w=0.0000 dx=1222.0
+TICK rates t=38 st=PLAYING x=413.24 y=397.08 floor=false cp=0 | f1=TRACK/4/a0/c0 w=0.0000 dx=196.7 f2=IDLE/36/a0/c0 w=0.0000 dx=546.7 f3=IDLE/36/a0/c0 w=0.0000 dx=866.7 f4=IDLE/36/a0/c0 w=0.0000 dx=1216.7
+TICK rates t=39 st=PLAYING x=418.57 y=393.88 floor=false cp=0 | f1=TRACK/5/a0/c0 w=0.0000 dx=191.4 f2=IDLE/37/a0/c0 w=0.0000 dx=541.4 f3=IDLE/37/a0/c0 w=0.0000 dx=861.4 f4=IDLE/37/a0/c0 w=0.0000 dx=1211.4
+TICK rates t=40 st=PLAYING x=423.91 y=391.21 floor=false cp=0 | f1=TRACK/6/a0/c0 w=0.0000 dx=186.1 f2=IDLE/38/a0/c0 w=0.0000 dx=536.1 f3=IDLE/38/a0/c0 w=0.0000 dx=856.1 f4=IDLE/38/a0/c0 w=0.0000 dx=1206.0
+TICK rates t=41 st=PLAYING x=429.24 y=389.08 floor=false cp=0 | f1=TRACK/7/a0/c0 w=0.0000 dx=180.7 f2=IDLE/39/a0/c0 w=0.0000 dx=530.7 f3=IDLE/39/a0/c0 w=0.0000 dx=850.7 f4=IDLE/39/a0/c0 w=0.0000 dx=1200.7
+TICK rates t=42 st=PLAYING x=434.57 y=387.48 floor=false cp=0 | f1=TRACK/8/a0/c0 w=0.0000 dx=175.4 f2=IDLE/40/a0/c0 w=0.0000 dx=525.4 f3=IDLE/40/a0/c0 w=0.0000 dx=845.4 f4=IDLE/40/a0/c0 w=0.0000 dx=1195.4
+TICK rates t=43 st=PLAYING x=439.91 y=386.41 floor=false cp=0 | f1=TRACK/9/a0/c0 w=0.0000 dx=170.1 f2=IDLE/41/a0/c0 w=0.0000 dx=520.1 f3=IDLE/41/a0/c0 w=0.0000 dx=840.1 f4=IDLE/41/a0/c0 w=0.0000 dx=1190.0
+TICK rates t=44 st=PLAYING x=445.24 y=385.88 floor=false cp=0 | f1=TRACK/10/a0/c0 w=0.0000 dx=164.7 f2=IDLE/42/a0/c0 w=0.0000 dx=514.7 f3=IDLE/42/a0/c0 w=0.0000 dx=834.7 f4=IDLE/42/a0/c0 w=0.0000 dx=1184.7
+TICK rates t=45 st=PLAYING x=450.57 y=385.88 floor=false cp=0 | f1=TRACK/11/a0/c0 w=0.0000 dx=159.4 f2=IDLE/43/a0/c0 w=0.0000 dx=509.4 f3=IDLE/43/a0/c0 w=0.0000 dx=829.4 f4=IDLE/43/a0/c0 w=0.0000 dx=1179.4
+TICK rates t=46 st=PLAYING x=455.91 y=386.41 floor=false cp=0 | f1=TRACK/12/a0/c0 w=0.0000 dx=154.1 f2=IDLE/44/a0/c0 w=0.0000 dx=504.1 f3=IDLE/44/a0/c0 w=0.0000 dx=824.1 f4=IDLE/44/a0/c0 w=0.0000 dx=1174.0
+TICK rates t=47 st=PLAYING x=461.24 y=387.48 floor=false cp=0 | f1=TRACK/13/a0/c0 w=0.0000 dx=148.7 f2=IDLE/45/a0/c0 w=0.0000 dx=498.7 f3=IDLE/45/a0/c0 w=0.0000 dx=818.7 f4=IDLE/45/a0/c0 w=0.0000 dx=1168.7
+TICK rates t=48 st=PLAYING x=466.57 y=389.08 floor=false cp=0 | f1=TRACK/14/a0/c0 w=0.0000 dx=143.4 f2=IDLE/46/a0/c0 w=0.0000 dx=493.4 f3=IDLE/46/a0/c0 w=0.0000 dx=813.4 f4=IDLE/46/a0/c0 w=0.0000 dx=1163.4
+TICK rates t=49 st=PLAYING x=471.91 y=391.21 floor=false cp=0 | f1=TRACK/15/a0/c0 w=0.0000 dx=138.1 f2=IDLE/47/a0/c0 w=0.0000 dx=488.1 f3=IDLE/47/a0/c0 w=0.0000 dx=808.1 f4=IDLE/47/a0/c0 w=0.0000 dx=1158.0
+TICK rates t=50 st=PLAYING x=477.24 y=393.88 floor=false cp=0 | f1=TRACK/16/a0/c0 w=0.0000 dx=132.7 f2=IDLE/48/a0/c0 w=0.0000 dx=482.7 f3=IDLE/48/a0/c0 w=0.0000 dx=802.7 f4=IDLE/48/a0/c0 w=0.0000 dx=1152.7
+TICK rates t=51 st=PLAYING x=482.57 y=397.08 floor=false cp=0 | f1=TRACK/17/a0/c0 w=0.0000 dx=127.4 f2=IDLE/49/a0/c0 w=0.0000 dx=477.4 f3=IDLE/49/a0/c0 w=0.0000 dx=797.4 f4=IDLE/49/a0/c0 w=0.0000 dx=1147.4
+TICK rates t=52 st=PLAYING x=487.91 y=400.81 floor=false cp=0 | f1=TRACK/18/a1/c0 w=0.0000 dx=122.1 f2=IDLE/50/a0/c0 w=0.0000 dx=472.1 f3=IDLE/50/a0/c0 w=0.0000 dx=792.1 f4=IDLE/50/a0/c0 w=0.0000 dx=1142.0
+TICK rates t=53 st=PLAYING x=493.24 y=405.08 floor=false cp=0 | f1=TRACK/19/a2/c0 w=0.0000 dx=116.7 f2=IDLE/51/a0/c0 w=0.0000 dx=466.7 f3=IDLE/51/a0/c0 w=0.0000 dx=786.7 f4=IDLE/51/a0/c0 w=0.0000 dx=1136.7
+TICK rates t=54 st=PLAYING x=498.57 y=409.88 floor=false cp=0 | f1=TRACK/20/a3/c0 w=0.0000 dx=111.4 f2=IDLE/52/a0/c0 w=0.0000 dx=461.4 f3=IDLE/52/a0/c0 w=0.0000 dx=781.4 f4=IDLE/52/a0/c0 w=0.0000 dx=1131.4
+TICK rates t=55 st=PLAYING x=503.91 y=415.21 floor=false cp=0 | f1=TRACK/21/a4/c0 w=0.0000 dx=106.1 f2=IDLE/53/a0/c0 w=0.0000 dx=456.1 f3=IDLE/53/a0/c0 w=0.0000 dx=776.1 f4=IDLE/53/a0/c0 w=0.0000 dx=1126.0
+TICK rates t=56 st=PLAYING x=509.24 y=421.08 floor=false cp=0 | f1=TRACK/22/a5/c0 w=0.0000 dx=100.7 f2=IDLE/54/a0/c0 w=0.0000 dx=450.7 f3=IDLE/54/a0/c0 w=0.0000 dx=770.7 f4=IDLE/54/a0/c0 w=0.0000 dx=1120.7
+EVENT rates tick=57 fork=1 name=shadow
+TICK rates t=57 st=PLAYING x=514.57 y=427.48 floor=false cp=0 | f1=TELEGRAPH/0/a0/c0 w=0.0139 dx=95.4 f2=IDLE/55/a0/c0 w=0.0000 dx=445.4 f3=IDLE/55/a0/c0 w=0.0000 dx=765.4 f4=IDLE/55/a0/c0 w=0.0000 dx=1115.4
+TICK rates t=58 st=PLAYING x=519.91 y=434.41 floor=false cp=0 | f1=TELEGRAPH/1/a0/c0 w=0.0278 dx=90.1 f2=IDLE/56/a0/c0 w=0.0000 dx=440.1 f3=IDLE/56/a0/c0 w=0.0000 dx=760.1 f4=IDLE/56/a0/c0 w=0.0000 dx=1110.0
+TICK rates t=59 st=PLAYING x=525.24 y=441.88 floor=false cp=0 | f1=TELEGRAPH/2/a0/c0 w=0.0417 dx=84.7 f2=IDLE/57/a0/c0 w=0.0000 dx=434.7 f3=IDLE/57/a0/c0 w=0.0000 dx=754.7 f4=IDLE/57/a0/c0 w=0.0000 dx=1104.7
+TICK rates t=60 st=PLAYING x=530.57 y=449.88 floor=false cp=0 | f1=TELEGRAPH/3/a0/c0 w=0.0556 dx=79.4 f2=IDLE/58/a0/c0 w=0.0000 dx=429.4 f3=IDLE/58/a0/c0 w=0.0000 dx=749.4 f4=IDLE/58/a0/c0 w=0.0000 dx=1099.4
+TICK rates t=61 st=PLAYING x=535.91 y=458.41 floor=false cp=0 | f1=TELEGRAPH/4/a0/c0 w=0.0694 dx=74.1 f2=IDLE/59/a0/c0 w=0.0000 dx=424.1 f3=IDLE/59/a0/c0 w=0.0000 dx=744.1 f4=IDLE/59/a0/c0 w=0.0000 dx=1094.0
+TICK rates t=62 st=PLAYING x=541.24 y=467.48 floor=false cp=0 | f1=TELEGRAPH/5/a0/c0 w=0.0833 dx=68.7 f2=IDLE/60/a0/c0 w=0.0000 dx=418.7 f3=IDLE/60/a0/c0 w=0.0000 dx=738.7 f4=IDLE/60/a0/c0 w=0.0000 dx=1088.7
+TICK rates t=63 st=PLAYING x=546.57 y=477.08 floor=false cp=0 | f1=TELEGRAPH/6/a0/c0 w=0.0972 dx=63.4 f2=IDLE/61/a0/c0 w=0.0000 dx=413.4 f3=IDLE/61/a0/c0 w=0.0000 dx=733.4 f4=IDLE/61/a0/c0 w=0.0000 dx=1083.4
+TICK rates t=64 st=PLAYING x=551.91 y=487.21 floor=false cp=0 | f1=TELEGRAPH/7/a0/c0 w=0.1111 dx=58.1 f2=IDLE/62/a0/c0 w=0.0000 dx=408.1 f3=IDLE/62/a0/c0 w=0.0000 dx=728.1 f4=IDLE/62/a0/c0 w=0.0000 dx=1078.0
+TICK rates t=65 st=PLAYING x=557.24 y=497.88 floor=false cp=0 | f1=TELEGRAPH/8/a0/c0 w=0.1250 dx=52.7 f2=IDLE/63/a0/c0 w=0.0000 dx=402.7 f3=IDLE/63/a0/c0 w=0.0000 dx=722.7 f4=IDLE/63/a0/c0 w=0.0000 dx=1072.7
+TICK rates t=66 st=PLAYING x=562.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/9/a0/c0 w=0.1389 dx=47.4 f2=IDLE/64/a0/c0 w=0.0000 dx=397.4 f3=IDLE/64/a0/c0 w=0.0000 dx=717.4 f4=IDLE/64/a0/c0 w=0.0000 dx=1067.4
+TICK rates t=67 st=PLAYING x=567.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/10/a0/c0 w=0.1528 dx=42.1 f2=IDLE/65/a0/c0 w=0.0000 dx=392.1 f3=IDLE/65/a0/c0 w=0.0000 dx=712.1 f4=IDLE/65/a0/c0 w=0.0000 dx=1062.0
+INPUT rates tick=67 key=D pressed=false
+TICK rates t=68 st=PLAYING x=572.17 y=497.88 floor=true cp=1 | f1=TELEGRAPH/11/a0/c0 w=0.1667 dx=37.8 f2=IDLE/66/a0/c0 w=0.0000 dx=387.8 f3=IDLE/66/a0/c0 w=0.0000 dx=707.8 f4=IDLE/66/a0/c0 w=0.0000 dx=1057.8
+INPUT rates tick=68 key=A pressed=true
+TICK rates t=69 st=PLAYING x=575.73 y=497.88 floor=true cp=1 | f1=TELEGRAPH/12/a0/c0 w=0.1806 dx=34.3 f2=IDLE/67/a0/c0 w=0.0000 dx=384.2 f3=IDLE/67/a0/c0 w=0.0000 dx=704.2 f4=IDLE/67/a0/c0 w=0.0000 dx=1054.2
+TICK rates t=70 st=PLAYING x=578.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/13/a0/c0 w=0.1944 dx=31.4 f2=IDLE/68/a0/c0 w=0.0000 dx=381.4 f3=IDLE/68/a0/c0 w=0.0000 dx=701.4 f4=IDLE/68/a0/c0 w=0.0000 dx=1051.4
+TICK rates t=71 st=PLAYING x=580.71 y=497.88 floor=true cp=1 | f1=TELEGRAPH/14/a0/c0 w=0.2083 dx=29.3 f2=IDLE/69/a0/c0 w=0.0000 dx=379.3 f3=IDLE/69/a0/c0 w=0.0000 dx=699.3 f4=IDLE/69/a0/c0 w=0.0000 dx=1049.2
+TICK rates t=72 st=PLAYING x=582.13 y=497.88 floor=true cp=1 | f1=TELEGRAPH/15/a0/c0 w=0.2222 dx=27.9 f2=IDLE/70/a0/c0 w=0.0000 dx=377.8 f3=IDLE/70/a0/c0 w=0.0000 dx=697.8 f4=IDLE/70/a0/c0 w=0.0000 dx=1047.8
+TICK rates t=73 st=PLAYING x=582.84 y=497.88 floor=true cp=1 | f1=TELEGRAPH/16/a0/c0 w=0.2361 dx=27.1 f2=IDLE/71/a0/c0 w=0.0000 dx=377.1 f3=IDLE/71/a0/c0 w=0.0000 dx=697.1 f4=IDLE/71/a0/c0 w=0.0000 dx=1047.1
+TICK rates t=74 st=PLAYING x=582.84 y=497.88 floor=true cp=1 | f1=TELEGRAPH/17/a0/c0 w=0.2500 dx=27.1 f2=IDLE/72/a0/c0 w=0.0000 dx=377.1 f3=IDLE/72/a0/c0 w=0.0000 dx=697.1 f4=IDLE/72/a0/c0 w=0.0000 dx=1047.1
+TICK rates t=75 st=PLAYING x=582.13 y=497.88 floor=true cp=1 | f1=TELEGRAPH/18/a0/c0 w=0.2639 dx=27.9 f2=IDLE/73/a0/c0 w=0.0000 dx=377.8 f3=IDLE/73/a0/c0 w=0.0000 dx=697.8 f4=IDLE/73/a0/c0 w=0.0000 dx=1047.8
+TICK rates t=76 st=PLAYING x=580.71 y=497.88 floor=true cp=1 | f1=TELEGRAPH/19/a0/c0 w=0.2778 dx=29.3 f2=IDLE/74/a0/c0 w=0.0000 dx=379.3 f3=IDLE/74/a0/c0 w=0.0000 dx=699.3 f4=IDLE/74/a0/c0 w=0.0000 dx=1049.2
+TICK rates t=77 st=PLAYING x=578.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/20/a0/c0 w=0.2917 dx=31.4 f2=IDLE/75/a0/c0 w=0.0000 dx=381.4 f3=IDLE/75/a0/c0 w=0.0000 dx=701.4 f4=IDLE/75/a0/c0 w=0.0000 dx=1051.4
+TICK rates t=78 st=PLAYING x=575.73 y=497.88 floor=true cp=1 | f1=TELEGRAPH/21/a0/c0 w=0.3056 dx=34.3 f2=IDLE/76/a0/c0 w=0.0000 dx=384.2 f3=IDLE/76/a0/c0 w=0.0000 dx=704.2 f4=IDLE/76/a0/c0 w=0.0000 dx=1054.2
+TICK rates t=79 st=PLAYING x=572.17 y=497.88 floor=true cp=1 | f1=TELEGRAPH/22/a0/c0 w=0.3194 dx=37.8 f2=IDLE/77/a0/c0 w=0.0000 dx=387.8 f3=IDLE/77/a0/c0 w=0.0000 dx=707.8 f4=IDLE/77/a0/c0 w=0.0000 dx=1057.8
+TICK rates t=80 st=PLAYING x=567.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/23/a0/c0 w=0.3333 dx=42.1 f2=IDLE/78/a0/c0 w=0.0000 dx=392.1 f3=IDLE/78/a0/c0 w=0.0000 dx=712.1 f4=IDLE/78/a0/c0 w=0.0000 dx=1062.0
+TICK rates t=81 st=PLAYING x=562.93 y=497.88 floor=true cp=1 | f1=TELEGRAPH/24/a0/c0 w=0.3472 dx=47.1 f2=IDLE/79/a0/c0 w=0.0000 dx=397.0 f3=IDLE/79/a0/c0 w=0.0000 dx=717.0 f4=IDLE/79/a0/c0 w=0.0000 dx=1067.0
+TICK rates t=82 st=PLAYING x=557.60 y=497.88 floor=true cp=1 | f1=TELEGRAPH/25/a0/c0 w=0.3611 dx=52.4 f2=IDLE/80/a0/c0 w=0.0000 dx=402.4 f3=IDLE/80/a0/c0 w=0.0000 dx=722.4 f4=IDLE/80/a0/c0 w=0.0000 dx=1072.4
+TICK rates t=83 st=PLAYING x=552.26 y=497.88 floor=true cp=1 | f1=TELEGRAPH/26/a0/c0 w=0.3750 dx=57.7 f2=IDLE/81/a0/c0 w=0.0000 dx=407.7 f3=IDLE/81/a0/c0 w=0.0000 dx=727.7 f4=IDLE/81/a0/c0 w=0.0000 dx=1077.7
+INPUT rates tick=83 key=Space pressed=true
+TICK rates t=84 st=PLAYING x=546.93 y=487.21 floor=false cp=1 | f1=TELEGRAPH/27/a0/c0 w=0.3889 dx=63.1 f2=IDLE/82/a0/c0 w=0.0000 dx=413.0 f3=IDLE/82/a0/c0 w=0.0000 dx=733.0 f4=IDLE/82/a0/c0 w=0.0000 dx=1083.0
+TICK rates t=85 st=PLAYING x=541.60 y=477.08 floor=false cp=1 | f1=TELEGRAPH/28/a0/c0 w=0.4028 dx=68.4 f2=IDLE/83/a0/c0 w=0.0000 dx=418.4 f3=IDLE/83/a0/c0 w=0.0000 dx=738.4 f4=IDLE/83/a0/c0 w=0.0000 dx=1088.4
+INPUT rates tick=85 key=Space pressed=false
+TICK rates t=86 st=PLAYING x=536.26 y=467.48 floor=false cp=1 | f1=TELEGRAPH/29/a0/c0 w=0.4167 dx=73.7 f2=IDLE/84/a0/c0 w=0.0000 dx=423.7 f3=IDLE/84/a0/c0 w=0.0000 dx=743.7 f4=IDLE/84/a0/c0 w=0.0000 dx=1093.7
+TICK rates t=87 st=PLAYING x=530.93 y=458.41 floor=false cp=1 | f1=TELEGRAPH/30/a0/c0 w=0.4306 dx=79.1 f2=IDLE/85/a0/c0 w=0.0000 dx=429.0 f3=IDLE/85/a0/c0 w=0.0000 dx=749.0 f4=IDLE/85/a0/c0 w=0.0000 dx=1099.0
+TICK rates t=88 st=PLAYING x=525.60 y=449.88 floor=false cp=1 | f1=TELEGRAPH/31/a0/c0 w=0.4444 dx=84.4 f2=IDLE/86/a0/c0 w=0.0000 dx=434.4 f3=IDLE/86/a0/c0 w=0.0000 dx=754.4 f4=IDLE/86/a0/c0 w=0.0000 dx=1104.4
+TICK rates t=89 st=PLAYING x=520.26 y=441.88 floor=false cp=1 | f1=TELEGRAPH/32/a0/c0 w=0.4583 dx=89.7 f2=IDLE/87/a0/c0 w=0.0000 dx=439.7 f3=IDLE/87/a0/c0 w=0.0000 dx=759.7 f4=IDLE/87/a0/c0 w=0.0000 dx=1109.7
+TICK rates t=90 st=PLAYING x=514.93 y=434.41 floor=false cp=1 | f1=TELEGRAPH/33/a0/c0 w=0.4722 dx=95.1 f2=IDLE/88/a0/c0 w=0.0000 dx=445.0 f3=IDLE/88/a0/c0 w=0.0000 dx=765.0 f4=IDLE/88/a0/c0 w=0.0000 dx=1115.0
+TICK rates t=91 st=PLAYING x=509.60 y=427.48 floor=false cp=1 | f1=TELEGRAPH/34/a0/c0 w=0.4861 dx=100.4 f2=IDLE/89/a0/c0 w=0.0000 dx=450.4 f3=IDLE/89/a0/c0 w=0.0000 dx=770.4 f4=IDLE/89/a0/c0 w=0.0000 dx=1120.4
+TICK rates t=92 st=PLAYING x=504.26 y=421.08 floor=false cp=1 | f1=TELEGRAPH/35/a0/c0 w=0.5000 dx=105.7 f2=IDLE/90/a0/c0 w=0.0000 dx=455.7 f3=IDLE/90/a0/c0 w=0.0000 dx=775.7 f4=IDLE/90/a0/c0 w=0.0000 dx=1125.7
+TICK rates t=93 st=PLAYING x=498.93 y=415.21 floor=false cp=1 | f1=TELEGRAPH/36/a0/c0 w=0.5139 dx=111.1 f2=IDLE/91/a0/c0 w=0.0000 dx=461.0 f3=IDLE/91/a0/c0 w=0.0000 dx=781.0 f4=IDLE/91/a0/c0 w=0.0000 dx=1131.0
+TICK rates t=94 st=PLAYING x=493.60 y=409.88 floor=false cp=1 | f1=TELEGRAPH/37/a0/c0 w=0.5278 dx=116.4 f2=IDLE/92/a0/c0 w=0.0000 dx=466.4 f3=IDLE/92/a0/c0 w=0.0000 dx=786.4 f4=IDLE/92/a0/c0 w=0.0000 dx=1136.4
+TICK rates t=95 st=PLAYING x=488.26 y=405.08 floor=false cp=1 | f1=TELEGRAPH/38/a0/c0 w=0.5417 dx=121.7 f2=IDLE/93/a0/c0 w=0.0000 dx=471.7 f3=IDLE/93/a0/c0 w=0.0000 dx=791.7 f4=IDLE/93/a0/c0 w=0.0000 dx=1141.7
+TICK rates t=96 st=PLAYING x=482.93 y=400.81 floor=false cp=1 | f1=TELEGRAPH/39/a0/c0 w=0.5556 dx=127.1 f2=IDLE/94/a0/c0 w=0.0000 dx=477.0 f3=IDLE/94/a0/c0 w=0.0000 dx=797.0 f4=IDLE/94/a0/c0 w=0.0000 dx=1147.0
+TICK rates t=97 st=PLAYING x=477.60 y=397.08 floor=false cp=1 | f1=TELEGRAPH/40/a0/c0 w=0.5694 dx=132.4 f2=IDLE/95/a0/c0 w=0.0000 dx=482.4 f3=IDLE/95/a0/c0 w=0.0000 dx=802.4 f4=IDLE/95/a0/c0 w=0.0000 dx=1152.4
+TICK rates t=98 st=PLAYING x=472.26 y=393.88 floor=false cp=1 | f1=TELEGRAPH/41/a0/c0 w=0.5833 dx=137.7 f2=IDLE/96/a0/c0 w=0.0000 dx=487.7 f3=IDLE/96/a0/c0 w=0.0000 dx=807.7 f4=IDLE/96/a0/c0 w=0.0000 dx=1157.7
+TICK rates t=99 st=PLAYING x=466.93 y=391.21 floor=false cp=1 | f1=TELEGRAPH/42/a0/c0 w=0.5972 dx=143.1 f2=IDLE/97/a0/c0 w=0.0000 dx=493.0 f3=IDLE/97/a0/c0 w=0.0000 dx=813.0 f4=IDLE/97/a0/c0 w=0.0000 dx=1163.0
+TICK rates t=100 st=PLAYING x=461.60 y=389.08 floor=false cp=1 | f1=TELEGRAPH/43/a0/c0 w=0.6111 dx=148.4 f2=IDLE/98/a0/c0 w=0.0000 dx=498.4 f3=IDLE/98/a0/c0 w=0.0000 dx=818.4 f4=IDLE/98/a0/c0 w=0.0000 dx=1168.4
+TICK rates t=101 st=PLAYING x=456.26 y=387.48 floor=false cp=1 | f1=TELEGRAPH/44/a0/c0 w=0.6250 dx=153.7 f2=IDLE/99/a0/c0 w=0.0000 dx=503.7 f3=IDLE/99/a0/c0 w=0.0000 dx=823.7 f4=IDLE/99/a0/c0 w=0.0000 dx=1173.7
+TICK rates t=102 st=PLAYING x=450.93 y=386.41 floor=false cp=1 | f1=TELEGRAPH/45/a0/c0 w=0.6389 dx=159.1 f2=IDLE/100/a0/c0 w=0.0000 dx=509.0 f3=IDLE/100/a0/c0 w=0.0000 dx=829.0 f4=IDLE/100/a0/c0 w=0.0000 dx=1179.0
+TICK rates t=103 st=PLAYING x=445.60 y=385.88 floor=false cp=1 | f1=TELEGRAPH/46/a0/c0 w=0.6528 dx=164.4 f2=IDLE/101/a0/c0 w=0.0000 dx=514.4 f3=IDLE/101/a0/c0 w=0.0000 dx=834.4 f4=IDLE/101/a0/c0 w=0.0000 dx=1184.4
+TICK rates t=104 st=PLAYING x=440.26 y=385.88 floor=false cp=1 | f1=TELEGRAPH/47/a0/c0 w=0.6667 dx=169.7 f2=IDLE/102/a0/c0 w=0.0000 dx=519.7 f3=IDLE/102/a0/c0 w=0.0000 dx=839.7 f4=IDLE/102/a0/c0 w=0.0000 dx=1189.7
+TICK rates t=105 st=PLAYING x=434.93 y=386.41 floor=false cp=1 | f1=TELEGRAPH/48/a0/c0 w=0.6806 dx=175.1 f2=IDLE/103/a0/c0 w=0.0000 dx=525.0 f3=IDLE/103/a0/c0 w=0.0000 dx=845.0 f4=IDLE/103/a0/c0 w=0.0000 dx=1195.0
+TICK rates t=106 st=PLAYING x=429.60 y=387.48 floor=false cp=1 | f1=TELEGRAPH/49/a0/c0 w=0.6944 dx=180.4 f2=IDLE/104/a0/c0 w=0.0000 dx=530.4 f3=IDLE/104/a0/c0 w=0.0000 dx=850.4 f4=IDLE/104/a0/c0 w=0.0000 dx=1200.4
+TICK rates t=107 st=PLAYING x=424.26 y=389.08 floor=false cp=1 | f1=TELEGRAPH/50/a0/c0 w=0.7083 dx=185.7 f2=IDLE/105/a0/c0 w=0.0000 dx=535.7 f3=IDLE/105/a0/c0 w=0.0000 dx=855.7 f4=IDLE/105/a0/c0 w=0.0000 dx=1205.7
+TICK rates t=108 st=PLAYING x=418.93 y=391.21 floor=false cp=1 | f1=TELEGRAPH/51/a0/c0 w=0.7222 dx=191.1 f2=IDLE/106/a0/c0 w=0.0000 dx=541.0 f3=IDLE/106/a0/c0 w=0.0000 dx=861.0 f4=IDLE/106/a0/c0 w=0.0000 dx=1211.0
+TICK rates t=109 st=PLAYING x=413.60 y=393.88 floor=false cp=1 | f1=TELEGRAPH/52/a0/c0 w=0.7361 dx=196.4 f2=IDLE/107/a0/c0 w=0.0000 dx=546.4 f3=IDLE/107/a0/c0 w=0.0000 dx=866.4 f4=IDLE/107/a0/c0 w=0.0000 dx=1216.4
+TICK rates t=110 st=PLAYING x=408.26 y=397.08 floor=false cp=1 | f1=TELEGRAPH/53/a0/c0 w=0.7500 dx=201.7 f2=IDLE/108/a0/c0 w=0.0000 dx=551.7 f3=IDLE/108/a0/c0 w=0.0000 dx=871.7 f4=IDLE/108/a0/c0 w=0.0000 dx=1221.7
+TICK rates t=111 st=PLAYING x=402.93 y=400.81 floor=false cp=1 | f1=TELEGRAPH/54/a0/c0 w=0.7639 dx=207.1 f2=IDLE/109/a0/c0 w=0.0000 dx=557.0 f3=IDLE/109/a0/c0 w=0.0000 dx=877.0 f4=IDLE/109/a0/c0 w=0.0000 dx=1227.0
+TICK rates t=112 st=PLAYING x=397.60 y=405.08 floor=false cp=1 | f1=TELEGRAPH/55/a0/c0 w=0.7778 dx=212.4 f2=IDLE/110/a0/c0 w=0.0000 dx=562.4 f3=IDLE/110/a0/c0 w=0.0000 dx=882.4 f4=IDLE/110/a0/c0 w=0.0000 dx=1232.4
+TICK rates t=113 st=PLAYING x=392.26 y=409.88 floor=false cp=1 | f1=TELEGRAPH/56/a0/c0 w=0.7917 dx=217.7 f2=IDLE/111/a0/c0 w=0.0000 dx=567.7 f3=IDLE/111/a0/c0 w=0.0000 dx=887.7 f4=IDLE/111/a0/c0 w=0.0000 dx=1237.7
+TICK rates t=114 st=PLAYING x=386.93 y=415.21 floor=false cp=1 | f1=TELEGRAPH/57/a0/c0 w=0.8056 dx=223.1 f2=IDLE/112/a0/c0 w=0.0000 dx=573.0 f3=IDLE/112/a0/c0 w=0.0000 dx=893.0 f4=IDLE/112/a0/c0 w=0.0000 dx=1243.0
+TICK rates t=115 st=PLAYING x=381.60 y=421.08 floor=false cp=1 | f1=TELEGRAPH/58/a0/c0 w=0.8194 dx=228.4 f2=IDLE/113/a0/c0 w=0.0000 dx=578.4 f3=IDLE/113/a0/c0 w=0.0000 dx=898.4 f4=IDLE/113/a0/c0 w=0.0000 dx=1248.4
+TICK rates t=116 st=PLAYING x=376.26 y=427.48 floor=false cp=1 | f1=TELEGRAPH/59/a0/c0 w=0.8333 dx=233.7 f2=IDLE/114/a0/c0 w=0.0000 dx=583.7 f3=IDLE/114/a0/c0 w=0.0000 dx=903.7 f4=IDLE/114/a0/c0 w=0.0000 dx=1253.7
+TICK rates t=117 st=PLAYING x=370.93 y=434.41 floor=false cp=1 | f1=TELEGRAPH/60/a0/c0 w=0.8472 dx=239.1 f2=IDLE/115/a0/c0 w=0.0000 dx=589.0 f3=IDLE/115/a0/c0 w=0.0000 dx=909.0 f4=IDLE/115/a0/c0 w=0.0000 dx=1259.0
+TICK rates t=118 st=PLAYING x=365.60 y=441.88 floor=false cp=1 | f1=TELEGRAPH/61/a0/c0 w=0.8611 dx=244.4 f2=IDLE/116/a0/c0 w=0.0000 dx=594.4 f3=IDLE/116/a0/c0 w=0.0000 dx=914.4 f4=IDLE/116/a0/c0 w=0.0000 dx=1264.4
+TICK rates t=119 st=PLAYING x=360.26 y=449.88 floor=false cp=1 | f1=TELEGRAPH/62/a0/c0 w=0.8750 dx=249.7 f2=IDLE/117/a0/c0 w=0.0000 dx=599.7 f3=IDLE/117/a0/c0 w=0.0000 dx=919.7 f4=IDLE/117/a0/c0 w=0.0000 dx=1269.7
+TICK rates t=120 st=PLAYING x=354.93 y=458.41 floor=false cp=1 | f1=TELEGRAPH/63/a0/c0 w=0.8889 dx=255.1 f2=IDLE/118/a0/c0 w=0.0000 dx=605.0 f3=IDLE/118/a0/c0 w=0.0000 dx=925.0 f4=IDLE/118/a0/c0 w=0.0000 dx=1275.0
+TICK rates t=121 st=PLAYING x=349.60 y=467.48 floor=false cp=1 | f1=TELEGRAPH/64/a0/c0 w=0.9028 dx=260.4 f2=IDLE/119/a0/c0 w=0.0000 dx=610.4 f3=IDLE/119/a0/c0 w=0.0000 dx=930.4 f4=IDLE/119/a0/c0 w=0.0000 dx=1280.4
+TICK rates t=122 st=PLAYING x=344.26 y=477.08 floor=false cp=1 | f1=TELEGRAPH/65/a0/c0 w=0.9167 dx=265.7 f2=IDLE/120/a0/c0 w=0.0000 dx=615.7 f3=IDLE/120/a0/c0 w=0.0000 dx=935.7 f4=IDLE/120/a0/c0 w=0.0000 dx=1285.7
+TICK rates t=123 st=PLAYING x=338.93 y=487.21 floor=false cp=1 | f1=TELEGRAPH/66/a0/c0 w=0.9306 dx=271.1 f2=IDLE/121/a0/c0 w=0.0000 dx=621.0 f3=IDLE/121/a0/c0 w=0.0000 dx=941.0 f4=IDLE/121/a0/c0 w=0.0000 dx=1291.0
+TICK rates t=124 st=PLAYING x=333.60 y=497.88 floor=false cp=1 | f1=TELEGRAPH/67/a0/c0 w=0.9444 dx=276.4 f2=IDLE/122/a0/c0 w=0.0000 dx=626.4 f3=IDLE/122/a0/c0 w=0.0000 dx=946.4 f4=IDLE/122/a0/c0 w=0.0000 dx=1296.4
+TICK rates t=125 st=PLAYING x=328.26 y=497.88 floor=true cp=0 | f1=TELEGRAPH/68/a0/c0 w=0.9583 dx=281.7 f2=IDLE/123/a0/c0 w=0.0000 dx=631.7 f3=IDLE/123/a0/c0 w=0.0000 dx=951.7 f4=IDLE/123/a0/c0 w=0.0000 dx=1301.7
+TICK rates t=126 st=PLAYING x=322.93 y=497.88 floor=true cp=0 | f1=TELEGRAPH/69/a0/c0 w=0.9722 dx=287.1 f2=IDLE/124/a0/c0 w=0.0000 dx=637.0 f3=IDLE/124/a0/c0 w=0.0000 dx=957.0 f4=IDLE/124/a0/c0 w=0.0000 dx=1307.0
+INPUT rates tick=126 key=A pressed=false
+TICK rates t=127 st=PLAYING x=318.66 y=497.88 floor=true cp=0 | f1=TELEGRAPH/70/a0/c0 w=0.9861 dx=291.3 f2=IDLE/125/a0/c0 w=0.0000 dx=641.3 f3=IDLE/125/a0/c0 w=0.0000 dx=961.3 f4=IDLE/125/a0/c0 w=0.0000 dx=1311.3
+TICK rates t=128 st=PLAYING x=315.46 y=497.88 floor=true cp=0 | f1=TELEGRAPH/71/a0/c0 w=1.0000 dx=294.5 f2=IDLE/126/a0/c0 w=0.0000 dx=644.5 f3=IDLE/126/a0/c0 w=0.0000 dx=964.5 f4=IDLE/126/a0/c0 w=0.0000 dx=1314.5
+EVENT rates tick=129 fork=1 name=down
+TICK rates t=129 st=PLAYING x=313.33 y=497.88 floor=true cp=0 | f1=STAB/0/a0/c0 w=0.0000 dx=296.7 f2=IDLE/127/a0/c0 w=0.0000 dx=646.6 f3=IDLE/127/a0/c0 w=0.0000 dx=966.6 f4=IDLE/127/a0/c0 w=0.0000 dx=1316.6
+TICK rates t=130 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/1/a0/c0 w=0.0000 dx=297.7 f2=IDLE/128/a0/c0 w=0.0000 dx=647.7 f3=IDLE/128/a0/c0 w=0.0000 dx=967.7 f4=IDLE/128/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=131 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/2/a0/c0 w=0.0000 dx=297.7 f2=IDLE/129/a0/c0 w=0.0000 dx=647.7 f3=IDLE/129/a0/c0 w=0.0000 dx=967.7 f4=IDLE/129/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=132 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/3/a0/c0 w=0.0000 dx=297.7 f2=IDLE/130/a0/c0 w=0.0000 dx=647.7 f3=IDLE/130/a0/c0 w=0.0000 dx=967.7 f4=IDLE/130/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=133 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/4/a0/c0 w=0.0000 dx=297.7 f2=IDLE/131/a0/c0 w=0.0000 dx=647.7 f3=IDLE/131/a0/c0 w=0.0000 dx=967.7 f4=IDLE/131/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=134 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/5/a0/c0 w=0.0000 dx=297.7 f2=IDLE/132/a0/c0 w=0.0000 dx=647.7 f3=IDLE/132/a0/c0 w=0.0000 dx=967.7 f4=IDLE/132/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=135 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/6/a0/c0 w=0.0000 dx=297.7 f2=IDLE/133/a0/c0 w=0.0000 dx=647.7 f3=IDLE/133/a0/c0 w=0.0000 dx=967.7 f4=IDLE/133/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=136 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/7/a0/c0 w=0.0000 dx=297.7 f2=IDLE/134/a0/c0 w=0.0000 dx=647.7 f3=IDLE/134/a0/c0 w=0.0000 dx=967.7 f4=IDLE/134/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=137 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/8/a0/c0 w=0.0000 dx=297.7 f2=IDLE/135/a0/c0 w=0.0000 dx=647.7 f3=IDLE/135/a0/c0 w=0.0000 dx=967.7 f4=IDLE/135/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=138 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/9/a0/c0 w=0.0000 dx=297.7 f2=IDLE/136/a0/c0 w=0.0000 dx=647.7 f3=IDLE/136/a0/c0 w=0.0000 dx=967.7 f4=IDLE/136/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=139 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/10/a0/c0 w=0.0000 dx=297.7 f2=IDLE/137/a0/c0 w=0.0000 dx=647.7 f3=IDLE/137/a0/c0 w=0.0000 dx=967.7 f4=IDLE/137/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=140 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/11/a0/c0 w=0.0000 dx=297.7 f2=IDLE/138/a0/c0 w=0.0000 dx=647.7 f3=IDLE/138/a0/c0 w=0.0000 dx=967.7 f4=IDLE/138/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=141 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/12/a0/c0 w=0.0000 dx=297.7 f2=IDLE/139/a0/c0 w=0.0000 dx=647.7 f3=IDLE/139/a0/c0 w=0.0000 dx=967.7 f4=IDLE/139/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=142 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/13/a0/c0 w=0.0000 dx=297.7 f2=IDLE/140/a0/c0 w=0.0000 dx=647.7 f3=IDLE/140/a0/c0 w=0.0000 dx=967.7 f4=IDLE/140/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=143 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/14/a0/c0 w=0.0000 dx=297.7 f2=IDLE/141/a0/c0 w=0.0000 dx=647.7 f3=IDLE/141/a0/c0 w=0.0000 dx=967.7 f4=IDLE/141/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=144 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/15/a0/c0 w=0.0000 dx=297.7 f2=IDLE/142/a0/c0 w=0.0000 dx=647.7 f3=IDLE/142/a0/c0 w=0.0000 dx=967.7 f4=IDLE/142/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=145 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/16/a0/c0 w=0.0000 dx=297.7 f2=IDLE/143/a0/c0 w=0.0000 dx=647.7 f3=IDLE/143/a0/c0 w=0.0000 dx=967.7 f4=IDLE/143/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=146 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/17/a0/c0 w=0.0000 dx=297.7 f2=IDLE/144/a0/c0 w=0.0000 dx=647.7 f3=IDLE/144/a0/c0 w=0.0000 dx=967.7 f4=IDLE/144/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=147 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/18/a0/c0 w=0.0000 dx=297.7 f2=IDLE/145/a0/c0 w=0.0000 dx=647.7 f3=IDLE/145/a0/c0 w=0.0000 dx=967.7 f4=IDLE/145/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=148 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/19/a0/c0 w=0.0000 dx=297.7 f2=IDLE/146/a0/c0 w=0.0000 dx=647.7 f3=IDLE/146/a0/c0 w=0.0000 dx=967.7 f4=IDLE/146/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=149 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/20/a0/c0 w=0.0000 dx=297.7 f2=IDLE/147/a0/c0 w=0.0000 dx=647.7 f3=IDLE/147/a0/c0 w=0.0000 dx=967.7 f4=IDLE/147/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=150 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/21/a0/c0 w=0.0000 dx=297.7 f2=IDLE/148/a0/c0 w=0.0000 dx=647.7 f3=IDLE/148/a0/c0 w=0.0000 dx=967.7 f4=IDLE/148/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=151 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/22/a0/c0 w=0.0000 dx=297.7 f2=IDLE/149/a0/c0 w=0.0000 dx=647.7 f3=IDLE/149/a0/c0 w=0.0000 dx=967.7 f4=IDLE/149/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=152 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/23/a0/c0 w=0.0000 dx=297.7 f2=IDLE/150/a0/c0 w=0.0000 dx=647.7 f3=IDLE/150/a0/c0 w=0.0000 dx=967.7 f4=IDLE/150/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=153 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/24/a0/c0 w=0.0000 dx=297.7 f2=IDLE/151/a0/c0 w=0.0000 dx=647.7 f3=IDLE/151/a0/c0 w=0.0000 dx=967.7 f4=IDLE/151/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=154 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/0/a0/c0 w=0.0000 dx=297.7 f2=IDLE/152/a0/c0 w=0.0000 dx=647.7 f3=IDLE/152/a0/c0 w=0.0000 dx=967.7 f4=IDLE/152/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=155 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/1/a0/c0 w=0.0000 dx=297.7 f2=IDLE/153/a0/c0 w=0.0000 dx=647.7 f3=IDLE/153/a0/c0 w=0.0000 dx=967.7 f4=IDLE/153/a0/c0 w=0.0000 dx=1317.7
+TICK rates t=156 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/2/a0/c0 w=0.0000 dx=297.7 f2=IDLE/154/a0/c0 w=0.0000 dx=647.7 f3=IDLE/154/a0/c0 w=0.0000 dx=967.7 f4=IDLE/154/a0/c0 w=0.0000 dx=1317.7
+RATE frames=375 physics_ticks_sampled=156 frame_period=0.006944 frames_per_tick=2.404
+PASS RR-one-telegraph-and-stab: Telegraph starts [57], Stab starts [129]
+PASS RR-telegraph-72-physics-ticks: Telegraph 57 -> Stab 129: 72 physics ticks
+PASS RR-telegraph-1.2-s-within-one-frame: game time 1.201389 s (|dt - 1.2| = 0.001389, one frame period 0.006944 s)
+A9 RATES: 4 checks / 0 failures
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

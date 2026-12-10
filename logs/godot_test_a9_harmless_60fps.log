@@ -1,0 +1,116 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+PASS R10-model-constants-match-tuning: aim 6 telegraph 72 stab 25 up 17 cooldown 48
+RUN states start_tick=1 level=2
+INPUT states tick=3 key=Enter pressed=true
+INPUT states tick=5 key=Enter pressed=false
+INPUT states tick=7 key=D pressed=true
+INPUT states tick=25 key=Space pressed=true
+INPUT states tick=27 key=Space pressed=false
+EVENT states tick=58 fork=1 name=shadow
+INPUT states tick=68 key=D pressed=false
+INPUT states tick=69 key=A pressed=true
+INPUT states tick=84 key=Space pressed=true
+INPUT states tick=86 key=Space pressed=false
+INPUT states tick=127 key=A pressed=false
+EVENT states tick=130 fork=1 name=down
+INPUT states tick=173 key=D pressed=true
+INPUT states tick=181 key=Space pressed=true
+INPUT states tick=183 key=Space pressed=false
+INPUT states tick=224 key=D pressed=false
+EVENT states tick=225 fork=1 name=shadow
+EVENT states tick=297 fork=1 name=down
+EVENT states tick=435 fork=1 name=shadow
+PASS R10-model-matches-real-trace: 438 consecutive tick pairs; mismatches []
+GROUPS ["IDLE", "TRACK", "TELEGRAPH", "STAB", "RETRACT", "IDLE-cooldown", "STAB-pending", "RETRACT-pending", "IDLE-held"]
+PASS R10-chosen-states-cover-idle-track-telegraph-stab-retract-held: kinds sampled ["IDLE", "TRACK", "TELEGRAPH", "STAB", "RETRACT", "IDLE-cooldown", "STAB-pending", "RETRACT-pending", "IDLE-held"]; missing []
+EXPLORE from IDLE/0/a0/c0 widest_set=1551 states_visited=157225 unsafe_k=78-200
+PASS R10-sound-t2-IDLE/0/a0/c0: harmless_in true on 78 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t2-IDLE/0/a0/c0: known-safe row 'Idle, c = 0 cooldown left': k in [0, 0]; false at []
+EXPLORE from IDLE/16/a0/c0 widest_set=1551 states_visited=157225 unsafe_k=78-200
+PASS R10-sound-t19-IDLE/16/a0/c0: harmless_in true on 78 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t19-IDLE/16/a0/c0: known-safe row 'Idle, c = 0 cooldown left': k in [0, 0]; false at []
+EXPLORE from TRACK/0/a0/c0 widest_set=1551 states_visited=157225 unsafe_k=78-200
+PASS R10-sound-t35-TRACK/0/a0/c0: harmless_in true on 78 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t35-TRACK/0/a0/c0: known-safe row 'Track': k in [0, 71]; false at []
+EXPLORE from TRACK/16/a0/c0 widest_set=1551 states_visited=157225 unsafe_k=78-200
+PASS R10-sound-t51-TRACK/16/a0/c0: harmless_in true on 78 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t51-TRACK/16/a0/c0: known-safe row 'Track': k in [0, 71]; false at []
+EXPLORE from TELEGRAPH/0/a0/c0 widest_set=297 states_visited=5836 unsafe_k=72-113
+PASS R10-sound-t58-TELEGRAPH/0/a0/c0: harmless_in true on 72 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t58-TELEGRAPH/0/a0/c0: known-safe row 'Telegraph, L = 72 left': k in [0, 71]; false at []
+EXPLORE from STAB/0/a0/c0 widest_set=873 states_visited=48172 unsafe_k=0-41,167-200
+PASS R10-sound-t130-STAB/0/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t130-STAB/0/a0/c0: known-safe row 'STAB, r = 42 left': k in [42, 89]; false at []
+EXPLORE from STAB/16/a0/c0 widest_set=1001 states_visited=63212 unsafe_k=0-25,151-200
+PASS R10-sound-t146-STAB/16/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t146-STAB/16/a0/c0: known-safe row 'STAB, r = 26 left': k in [26, 73]; false at []
+EXPLORE from RETRACT/0/a0/c0 widest_set=1073 states_visited=72572 unsafe_k=0-16,142-200
+PASS R10-sound-t155-RETRACT/0/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t155-RETRACT/0/a0/c0: known-safe row 'RETRACT, r = 17 left': k in [17, 64]; false at []
+EXPLORE from RETRACT/8/a0/c0 widest_set=1137 states_visited=81436 unsafe_k=0-8,134-200
+PASS R10-sound-t163-RETRACT/8/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t163-RETRACT/8/a0/c0: known-safe row 'RETRACT, r = 9 left': k in [9, 56]; false at []
+EXPLORE from RETRACT/16/a0/c0 widest_set=1201 states_visited=90812 unsafe_k=0-0,126-200
+PASS R10-sound-t171-RETRACT/16/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t171-RETRACT/16/a0/c0: known-safe row 'RETRACT, r = 1 left': k in [1, 48]; false at []
+EXPLORE from IDLE/0/a0/c47 widest_set=1209 states_visited=92020 unsafe_k=125-200
+PASS R10-sound-t172-IDLE/0/a0/c47: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t172-IDLE/0/a0/c47: known-safe row 'Idle, c = 47 cooldown left': k in [0, 47]; false at []
+EXPLORE from TELEGRAPH/5/a0/c0 widest_set=337 states_visited=7436 unsafe_k=67-108
+PASS R10-sound-t230-TELEGRAPH/5/a0/c0: harmless_in true on 67 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t230-TELEGRAPH/5/a0/c0: known-safe row 'Telegraph, L = 67 left': k in [0, 66]; false at []
+EXPLORE from STAB/6/a0/c0 widest_set=921 states_visited=53572 unsafe_k=0-35,161-200
+PASS R10-sound-t303-STAB/6/a0/c0: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t303-STAB/6/a0/c0: known-safe row 'STAB, r = 36 left': k in [36, 83]; false at []
+EXPLORE from STAB/7/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-34
+PASS R10-sound-t304-STAB/7/a0/c0/P: harmless_in true on 166 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t304-STAB/7/a0/c0/P: known-safe row 'STAB, r = 35 left': k in [35, 82]; false at []
+EXPLORE from STAB/16/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-25
+PASS R10-sound-t313-STAB/16/a0/c0/P: harmless_in true on 175 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t313-STAB/16/a0/c0/P: known-safe row 'STAB, r = 26 left': k in [26, 73]; false at []
+EXPLORE from STAB/24/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-17
+PASS R10-sound-t321-STAB/24/a0/c0/P: harmless_in true on 183 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t321-STAB/24/a0/c0/P: known-safe row 'STAB, r = 18 left': k in [18, 65]; false at []
+EXPLORE from RETRACT/0/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-16
+PASS R10-sound-t322-RETRACT/0/a0/c0/P: harmless_in true on 184 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t322-RETRACT/0/a0/c0/P: known-safe row 'RETRACT, r = 17 left': k in [17, 64]; false at []
+EXPLORE from RETRACT/8/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-8
+PASS R10-sound-t330-RETRACT/8/a0/c0/P: harmless_in true on 192 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t330-RETRACT/8/a0/c0/P: known-safe row 'RETRACT, r = 9 left': k in [9, 56]; false at []
+EXPLORE from RETRACT/16/a0/c0/P widest_set=1 states_visited=200 unsafe_k=0-0
+PASS R10-sound-t338-RETRACT/16/a0/c0/P: harmless_in true on 200 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t338-RETRACT/16/a0/c0/P: known-safe row 'RETRACT, r = 1 left': k in [1, 48]; false at []
+EXPLORE from IDLE/0/a0/c0/H widest_set=1 states_visited=200 unsafe_k=none
+PASS R10-sound-t339-IDLE/0/a0/c0/H: harmless_in true on 201 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t339-IDLE/0/a0/c0/H: known-safe row 'held': k in [0, 200]; false at []
+EXPLORE from IDLE/0/a0/c0/H widest_set=1 states_visited=200 unsafe_k=none
+PASS R10-sound-t360-IDLE/0/a0/c0/H: harmless_in true on 201 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t360-IDLE/0/a0/c0/H: known-safe row 'held': k in [0, 200]; false at []
+EXPLORE from IDLE/0/a0/c0/H widest_set=1 states_visited=200 unsafe_k=none
+PASS R10-sound-t381-IDLE/0/a0/c0/H: harmless_in true on 201 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t381-IDLE/0/a0/c0/H: known-safe row 'held': k in [0, 200]; false at []
+EXPLORE from IDLE/0/a0/c47 widest_set=1209 states_visited=92020 unsafe_k=125-200
+PASS R10-sound-t382-IDLE/0/a0/c47: harmless_in true on 125 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t382-IDLE/0/a0/c47: known-safe row 'Idle, c = 47 cooldown left': k in [0, 47]; false at []
+EXPLORE from IDLE/46/a0/c1 widest_set=1544 states_visited=155675 unsafe_k=79-200
+PASS R10-sound-t428-IDLE/46/a0/c1: harmless_in true on 79 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t428-IDLE/46/a0/c1: known-safe row 'Idle, c = 1 cooldown left': k in [0, 1]; false at []
+EXPLORE from IDLE/47/a0/c0 widest_set=1551 states_visited=157225 unsafe_k=78-200
+PASS R10-sound-t429-IDLE/47/a0/c0: harmless_in true on 78 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t429-IDLE/47/a0/c0: known-safe row 'Idle, c = 0 cooldown left': k in [0, 0]; false at []
+EXPLORE from TRACK/4/a5/c0 widest_set=1551 states_visited=157220 unsafe_k=73-200
+PASS R10-sound-t434-TRACK/4/a5/c0: harmless_in true on 73 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t434-TRACK/4/a5/c0: known-safe row 'Track': k in [0, 71]; false at []
+EXPLORE from TELEGRAPH/10/a0/c0 widest_set=377 states_visited=9236 unsafe_k=62-103
+PASS R10-sound-t445-TELEGRAPH/10/a0/c0: harmless_in true on 62 of k = 0..200; true where an unraised state is reachable: []
+PASS R10-coverage-t445-TELEGRAPH/10/a0/c0: known-safe row 'Telegraph, L = 62 left': k in [0, 61]; false at []
+PASS R10-control-false-everywhere-fails-coverage: a stub returning false everywhere fails coverage on 27 of 27 chosen ticks
+PASS R10-control-true-everywhere-fails-soundness: a stub returning true everywhere fails soundness on 24 of 27 chosen ticks
+PASS R10-control-telegraph-one-tick-too-long-fails-soundness: a stub true for k <= L in Telegraph fails soundness on 3 of 3 Telegraph ticks
+A9 HARMLESS: 61 checks / 0 failures
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

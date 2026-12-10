@@ -1,0 +1,252 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 63,
+  "duration_ms": 1265822,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== TRACKED CHANGES ===
+ M CHANGE-BRIEF.md
+ M CLAUDE.md
+ M godot/features/fork/fork.gd
+ M godot/game/session.gd
+ M godot/game/slice_tuning.gd
+ M godot/project.godot
+ M logs/cost_effects_60fps.log
+ M logs/probe_a7_entry_order_144fps.log
+ M logs/probe_a7_entry_order_30fps.log
+ M logs/probe_a7_entry_order_60fps.log
+ M logs/test_a7_visual_state_144fps.log
+ M logs/test_a7_visual_state_60fps.log
+ M logs/test_dome_glints_state_60fps.log
+ M logs/test_fork_warning_60fps.log
+ M logs/test_land_puff_state_60fps.log
+ M logs/test_slice_60fps.log
+
+=== NEW FILES (non-evidence) ===
+?? godot/features/fork/ai_debug_view.gd
+?? godot/game/level2.tscn
+?? godot/tests/a9_base.gd
+?? godot/tests/test_a9_aim.gd
+?? godot/tests/test_a9_commit.gd
+?? godot/tests/test_a9_cooldown.gd
+?? godot/tests/test_a9_debug.gd
+?? godot/tests/test_a9_detection.gd
+?? godot/tests/test_a9_events.gd
+?? godot/tests/test_a9_freeze.gd
+?? godot/tests/test_a9_harmless.gd
+?? godot/tests/test_a9_level1.gd
+?? godot/tests/test_a9_rates.gd
+?? godot/tests/test_a9_respawn.gd
+?? godot/tests/test_a9_strike.gd
+?? logs/godot_check_lifecycle_peak_60fps.log
+?? logs/godot_cost_effects_60fps.log
+?? logs/godot_probe_a7_entry_order_144fps.log
+?? logs/godot_probe_a7_entry_order_30fps.log
+?? logs/godot_probe_a7_entry_order_60fps.log
+?? logs/godot_test_a3_assets_60fps.log
+?? logs/godot_test_a7_edges_144fps.log
+?? logs/godot_test_a7_edges_30fps.log
+?? logs/godot_test_a7_edges_60fps.log
+?? logs/godot_test_a7_land_readback_60fps.log
+?? logs/godot_test_a7_pins_144fps.log
+?? logs/godot_test_a7_pins_30fps.log
+?? logs/godot_test_a7_pins_60fps.log
+?? logs/godot_test_a7_scoot_readback_60fps.log
+?? logs/godot_test_a7_visual_state_144fps.log
+?? logs/godot_test_a7_visual_state_30fps.log
+?? logs/godot_test_a7_visual_state_60fps.log
+?? logs/godot_test_a7_visual_structure_60fps.log
+?? logs/godot_test_a9_aim_60fps.log
+?? logs/godot_test_a9_commit_60fps.log
+?? logs/godot_test_a9_cooldown_60fps.log
+?? logs/godot_test_a9_debug_60fps.log
+?? logs/godot_test_a9_detection_60fps.log
+?? logs/godot_test_a9_events_60fps.log
+?? logs/godot_test_a9_freeze_60fps.log
+?? logs/godot_test_a9_harmless_60fps.log
+?? logs/godot_test_a9_level1_60fps.log
+?? logs/godot_test_a9_rates_144fps.log
+?? logs/godot_test_a9_rates_30fps.log
+?? logs/godot_test_a9_respawn_60fps.log
+?? logs/godot_test_a9_strike_60fps.log
+?? logs/godot_test_dome_glints_config_60fps.log
+?? logs/godot_test_dome_glints_state_60fps.log
+?? logs/godot_test_fork_warning_144fps.log
+?? logs/godot_test_fork_warning_30fps.log
+?? logs/godot_test_fork_warning_60fps.log
+?? logs/godot_test_game_60fps.log
+?? logs/godot_test_keyboard_60fps.log
+?? logs/godot_test_land_puff_config_60fps.log
+?? logs/godot_test_land_puff_state_60fps.log
+?? logs/godot_test_materials_144fps.log
+?? logs/godot_test_materials_30fps.log
+?? logs/godot_test_materials_60fps.log
+?? logs/godot_test_slice_60fps.log
+?? prompts/a9/
+
+=== DIFF STAT ===
+ CHANGE-BRIEF.md                       |    9 +-
+ CLAUDE.md                             |   27 +
+ godot/features/fork/fork.gd           |  195 ++++
+ godot/game/session.gd                 |   44 +-
+ godot/game/slice_tuning.gd            |   20 +
+ godot/project.godot                   |    4 +
+ logs/cost_effects_60fps.log           |   30 +-
+ logs/probe_a7_entry_order_144fps.log  | 1950 ++++++++++++++++-----------------
+ logs/probe_a7_entry_order_30fps.log   | 1950 ++++++++++++++++-----------------
+ logs/probe_a7_entry_order_60fps.log   | 1950 ++++++++++++++++-----------------
+ logs/test_a7_visual_state_144fps.log  |    2 +-
+ logs/test_a7_visual_state_60fps.log   |    2 +-
+ logs/test_dome_glints_state_60fps.log |    2 +-
+ logs/test_fork_warning_60fps.log      |    4 +-
+ logs/test_land_puff_state_60fps.log   |    2 +-
+ logs/test_slice_60fps.log             |    2 +-
+ 16 files changed, 3239 insertions(+), 2954 deletions(-)
+
+=== FINAL REPORT ===
+Checkpoints 1–3 are done in one batch. All 13 new A9 test runs pass, and all 31 earlier runs (26 counted, 5 supplemental) exit 0 with every count equal to the baseline. R7(c) was reached with real input, so nothing was left out. Nothing is committed.
+
+## 1. `git status --short` (tracked) and `git diff --stat`
+
+```
+ M CHANGE-BRIEF.md
+ M CLAUDE.md
+ M godot/features/fork/fork.gd
+ M godot/game/session.gd
+ M godot/game/slice_tuning.gd
+ M godot/project.godot
+ M logs/cost_effects_60fps.log            (+ 9 more logs/*.log: changed by the previous session's baseline runs, not this one)
+```
+```
+ CHANGE-BRIEF.md             |    9 +-
+ CLAUDE.md                   |   27 +
+ godot/features/fork/fork.gd |  195 ++++   (additions only; no CYCLE line removed or changed)
+ godot/game/session.gd       |   44 +-
+ godot/game/slice_tuning.gd  |   20 +     (additions only)
+ godot/project.godot         |    4 +
+ (+10 log files, 2947/2947 lines, from the previous session)
+```
+
+New files (untracked):
+- **Game:** `godot/features/fork/ai_debug_view.gd`, `godot/game/level2.tscn`.
+- **Tests:** `godot/tests/a9_base.gd` (shared harness, not a test) and the 12 `godot/tests/test_a9_*.gd`.
+
+## 2. A9 runs
+
+Every command is `./scripts/run-test.sh <test> <rate>`. Each log is `logs/godot_<test>_<rate>fps.log`, and the summary sits at the line shown.
+
+| Test @ rate | Exit | Summary (log line) | Rule |
+|---|---|---|---|
+| test_a9_detection @60 | 0 | A9 DETECTION: 9 checks / 0 failures (:266) | R1 |
+| test_a9_aim @60 | 0 | A9 AIM: 6 / 0 (:174) | R2 |
+| test_a9_commit @60 | 0 | A9 COMMIT: 19 / 0 (:666) | R3 |
+| test_a9_strike @60 | 0 | A9 STRIKE: 17 / 0 (:392) | R4 |
+| test_a9_cooldown @60 | 0 | A9 COOLDOWN: 8 / 0 (:257) | R5 (and Revision 1's aim-count rule) |
+| test_a9_events @60 | 0 | A9 EVENTS: 32 / 0 (:1304) | R6 |
+| test_a9_respawn @60 | 0 | A9 RESPAWN: 18 / 0 (:797) | R7 (a), (b), (c) |
+| test_a9_freeze @60 | 0 | A9 FREEZE: 7 / 0 (:308) | R8: intro, Esc pause, win |
+| test_a9_level1 @60 | 0 | A9 LEVEL1: 11 / 0 (:20) | R9 (plus table 3) |
+| test_a9_harmless @60 | 0 | A9 HARMLESS: 61 / 0 (:112) | R10 |
+| test_a9_debug @60 | 0 | A9 DEBUG: 7 / 0 (:874) | R11 |
+| test_a9_rates @30 | 0 | A9 RATES: 4 / 0 (:177); 72 ticks, 1.200000 s | RR |
+| test_a9_rates @144 | 0 | A9 RATES: 4 / 0 (:177); 72 ticks, 1.201389 s (one frame is 0.006944 s) | RR |
+
+The controls all behave as required:
+- **R1:** the checker run on the trace shifted one tick late fails, with 4 mismatches.
+- **R2:** a checker that adds up band ticks across visits predicts Telegraph at tick 84; the real Telegraph started at 120.
+- **R10:** a stub returning false everywhere fails coverage on 27 of 27 chosen ticks. A stub returning true everywhere fails soundness on 24 of 27. A stub one tick too long in Telegraph fails soundness on 3 of 3.
+- **R10 model:** the test's copy of the rules matches the real trace on 438 tick pairs.
+
+None of the new logs contains `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource`.
+
+## 3. Earlier suites against the baseline in `sessions/a9/01-report.md`
+
+| Run | Now | Baseline |
+|---|---|---|
+| test_game @60 | 25/0 | 25/0 |
+| test_slice @60 | 61/0 | 61/0 |
+| test_keyboard @60 | 12/0 | 12/0 |
+| test_a3_assets @60 | 36/0 | 36/0 |
+| test_fork_warning @30/60/144 | 29/0 ×3 | 29/0 |
+| test_materials @30/60/144 | 108/0 ×3 | 108/0 |
+| test_land_puff_config / _state @60 | 51/0, 24/0 | 51/0, 24/0 |
+| test_dome_glints_config / _state @60 | 45/0, 27/0 | 45/0, 27/0 |
+| test_a7_pins @30/60/144 | 31/0 ×3 | 31/0 |
+| test_a7_scoot_readback / land_readback @60 | 62/0, 135/0 | 62/0, 135/0 |
+| test_a7_visual_structure @60 | 29/0 | 29/0 |
+| test_a7_visual_state @30/60/144 | 132/0 ×3 | 132/0 |
+| test_a7_edges @30/60/144 | 397/0 ×3 | 397/0 |
+| cost_effects @60 (300 s timeout) | control separates: true; 120/120 puffs; effects not distinguishable within spread | same verdicts |
+| check_lifecycle_peak @60 | peak 2 in 300 frames; 24 created, 24 left; state 1 → 1 | same |
+| probe_a7_entry_order @30/60/144 | 96 runs, 3033 ticks ×3 | 96 runs |
+
+Every run exits 0 and every count matches.
+
+## 4. R7(c): reached
+
+The route:
+1. Hold D the whole way. Hop from P0 at its centre + 70 px and land on P1, so P1 becomes the checkpoint.
+2. Run across P1 and hop at P1's centre + 118 px.
+3. On the first tick the jelly is inside fork 2's 125 px band, release D and hold A.
+4. The jelly falls back into the gap-2 sauce at x ≈ 787–792.
+
+In the run: splat at tick 659 with fork 2 at Telegraph tick 20. Fork 2's Stab starts at 711, which is Telegraph tick 72, while the session is in REFORM. No other fork tracks or aims during SPLAT or REFORM.
+
+## 5. Departures and compatibility choices
+
+- **R1 "within 1 tick":**
+  - Position crossings are asserted on the crossing tick itself, which is stricter than "within 1 tick". A "within 1 tick" check would let the one-tick-late bug in §7.4 pass.
+  - Losing presence shows up one tick after the splat. The session sets SPLAT after the forks have run in that tick (`session.gd`, `_advance_forks()` runs first), so this is within 1 tick.
+- **Meaning of the cooldown count (my choice):** the Idle entry tick counts as cooldown tick 0. `cooldown_left()` is the number of future ticks that still ignore the jelly, so it reads 47 on entry. Track can start at the earliest on Idle tick 48. R10's "k ≤ c" row uses this c.
+- **`toggle_ai_debug`** is added to the InputMap only when `level == 2`. In Level 1 the action doesn't exist, and F3 still skips the intro as "any key"; R9 checks both.
+- **Construction order:** the player is still created after the level, as at a8. Reactive forks get their `target` assigned right after the player is created.
+- **Debug view, beyond the brief:** besides the brief's items, it also shows aim count, cooldown, the held flag and dx. All of it is read-only.
+- **Level 2 win screen:** any key, L included, replays Level 2. The L shortcut works only on Level 1's win screen. No HUD text was added anywhere.
+- **`test_mode`:** no A9 test sets it, because it is session state. Focus loss never happened in the headless runs.
+- **Pause indexing in the test:** an Esc event takes effect when it is flushed at the end of a tick, after that tick's sample. So the R8 test reads the pause span from the sampled rows. An earlier version indexed from the live state and failed by one tick; the game's behaviour was right.
+- **Scratch probe:** I wrote `tests/probe_a9_scratch.gd` to tune the routes, then deleted it along with its log.
+
+## 6. What only a human at a screen can check
+
+Open `godot/` in the Godot 4.7.2 editor.
+
+1. **Debug view:**
+   - Open `res://game/level2.tscn` and press F6 (Run Current Scene).
+   - Press F3 during the intro: the bands and labels appear and the intro keeps panning. Press Enter to skip.
+   - Walk right off plate 1 onto the table. Plate 2's fork should switch to TRACK, with a line to the jelly, as you cross its blue band.
+   - Hop onto plate 2: aim counts 1…6, then TELEGRAPH.
+   - Question: does the view show the decision the tests assert?
+2. **Telegraph readability:** in the same run, stand on plate 2 and watch the 1.2 s shadow and glow, then dodge. Repeat several times.
+3. **Bait and cross:**
+   - Let plate 2's fork telegraph, hop back to plate 1, and wait for the strike to retract.
+   - Then cross plate 2 during the cooldown.
+   - Question: does the cooldown feel fair, and is it readable without the debug view?
+4. **Scenarios 2 and 3:**
+   - Plates 3–4 have the 120 px gap. Standing on plate 3's right rim should make plate 4's fork track but never telegraph.
+   - Respawn: splat while plate 2 is the checkpoint and watch a neighbour's committed attack finish.
+5. **L key:**
+   - Open `res://game/main.tscn` and press F5.
+   - Finish Level 1 and wait for "press any key to play again".
+   - Press L: Level 2 should load. Separately, check that N only mutes the music and Enter replays Level 1.
+
+## 7. Files the test runs created
+
+- **44 new logs** in `logs/`, all named `godot_<test>_<rate>fps.log` (the A9 wrapper's naming): 13 A9 runs and 31 earlier runs. Because of the new naming, none of the old `logs/<test>_<rate>fps.log` files was overwritten this session.
+- **12 new evidence files**, written by the earlier suites:
+  - `a3-assets-1796870720.json`
+  - `cost-effects-1796870755.39085.json`
+  - `dome-glints-config-1796870730.json`
+  - `dome-glints-state-1796870731.55884.json`
+  - `fork-warning-{30fps-1796870721,60fps-1796870721,144fps-1796870722}.json`
+  - `keyboard-1796870720.1156.json`
+  - `land-puff-config-1796870730.json`
+  - `land-puff-state-1796870730.76172.json`
+  - `mechanics-1796870716.30683.json`
+  - `slice-1796870719.67445.json`
+- **Outside the repository:** my run helper and result tables are in `/tmp` only.
+
+Stopping here.

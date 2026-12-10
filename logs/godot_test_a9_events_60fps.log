@@ -1,0 +1,1308 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS precondition-physics-ticks-per-second-60: Engine.physics_ticks_per_second=60; project.godot physics/common/physics_ticks_per_second=60
+RUN two-attacks start_tick=1 level=2
+TICK two-attacks t=2 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+TICK two-attacks t=3 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+INPUT two-attacks tick=3 key=Enter pressed=true
+TICK two-attacks t=4 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/1/a0/c0 w=0.0000 dx=350.0 f2=IDLE/1/a0/c0 w=0.0000 dx=700.0 f3=IDLE/1/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/1/a0/c0 w=0.0000 dx=1370.0
+TICK two-attacks t=5 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/2/a0/c0 w=0.0000 dx=350.0 f2=IDLE/2/a0/c0 w=0.0000 dx=700.0 f3=IDLE/2/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/2/a0/c0 w=0.0000 dx=1370.0
+INPUT two-attacks tick=5 key=Enter pressed=false
+TICK two-attacks t=6 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/3/a0/c0 w=0.0000 dx=350.0 f2=IDLE/3/a0/c0 w=0.0000 dx=700.0 f3=IDLE/3/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/3/a0/c0 w=0.0000 dx=1370.0
+TICK two-attacks t=7 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/4/a0/c0 w=0.0000 dx=350.0 f2=IDLE/4/a0/c0 w=0.0000 dx=700.0 f3=IDLE/4/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/4/a0/c0 w=0.0000 dx=1370.0
+INPUT two-attacks tick=7 key=D pressed=true
+TICK two-attacks t=8 st=PLAYING x=260.71 y=497.88 floor=true cp=0 | f1=IDLE/5/a0/c0 w=0.0000 dx=349.3 f2=IDLE/5/a0/c0 w=0.0000 dx=699.3 f3=IDLE/5/a0/c0 w=0.0000 dx=1019.3 f4=IDLE/5/a0/c0 w=0.0000 dx=1369.2
+TICK two-attacks t=9 st=PLAYING x=262.13 y=497.88 floor=true cp=0 | f1=IDLE/6/a0/c0 w=0.0000 dx=347.9 f2=IDLE/6/a0/c0 w=0.0000 dx=697.8 f3=IDLE/6/a0/c0 w=0.0000 dx=1017.8 f4=IDLE/6/a0/c0 w=0.0000 dx=1367.8
+TICK two-attacks t=10 st=PLAYING x=264.26 y=497.88 floor=true cp=0 | f1=IDLE/7/a0/c0 w=0.0000 dx=345.7 f2=IDLE/7/a0/c0 w=0.0000 dx=695.7 f3=IDLE/7/a0/c0 w=0.0000 dx=1015.7 f4=IDLE/7/a0/c0 w=0.0000 dx=1365.7
+TICK two-attacks t=11 st=PLAYING x=267.11 y=497.88 floor=true cp=0 | f1=IDLE/8/a0/c0 w=0.0000 dx=342.9 f2=IDLE/8/a0/c0 w=0.0000 dx=692.9 f3=IDLE/8/a0/c0 w=0.0000 dx=1012.9 f4=IDLE/8/a0/c0 w=0.0000 dx=1362.8
+TICK two-attacks t=12 st=PLAYING x=270.66 y=497.88 floor=true cp=0 | f1=IDLE/9/a0/c0 w=0.0000 dx=339.3 f2=IDLE/9/a0/c0 w=0.0000 dx=689.3 f3=IDLE/9/a0/c0 w=0.0000 dx=1009.3 f4=IDLE/9/a0/c0 w=0.0000 dx=1359.3
+TICK two-attacks t=13 st=PLAYING x=274.93 y=497.88 floor=true cp=0 | f1=IDLE/10/a0/c0 w=0.0000 dx=335.1 f2=IDLE/10/a0/c0 w=0.0000 dx=685.0 f3=IDLE/10/a0/c0 w=0.0000 dx=1005.0 f4=IDLE/10/a0/c0 w=0.0000 dx=1355.0
+TICK two-attacks t=14 st=PLAYING x=279.91 y=497.88 floor=true cp=0 | f1=IDLE/11/a0/c0 w=0.0000 dx=330.1 f2=IDLE/11/a0/c0 w=0.0000 dx=680.1 f3=IDLE/11/a0/c0 w=0.0000 dx=1000.1 f4=IDLE/11/a0/c0 w=0.0000 dx=1350.0
+TICK two-attacks t=15 st=PLAYING x=285.24 y=497.88 floor=true cp=0 | f1=IDLE/12/a0/c0 w=0.0000 dx=324.7 f2=IDLE/12/a0/c0 w=0.0000 dx=674.7 f3=IDLE/12/a0/c0 w=0.0000 dx=994.7 f4=IDLE/12/a0/c0 w=0.0000 dx=1344.7
+TICK two-attacks t=16 st=PLAYING x=290.57 y=497.88 floor=true cp=0 | f1=IDLE/13/a0/c0 w=0.0000 dx=319.4 f2=IDLE/13/a0/c0 w=0.0000 dx=669.4 f3=IDLE/13/a0/c0 w=0.0000 dx=989.4 f4=IDLE/13/a0/c0 w=0.0000 dx=1339.4
+TICK two-attacks t=17 st=PLAYING x=295.91 y=497.88 floor=true cp=0 | f1=IDLE/14/a0/c0 w=0.0000 dx=314.1 f2=IDLE/14/a0/c0 w=0.0000 dx=664.1 f3=IDLE/14/a0/c0 w=0.0000 dx=984.1 f4=IDLE/14/a0/c0 w=0.0000 dx=1334.0
+TICK two-attacks t=18 st=PLAYING x=301.24 y=497.88 floor=true cp=0 | f1=IDLE/15/a0/c0 w=0.0000 dx=308.7 f2=IDLE/15/a0/c0 w=0.0000 dx=658.7 f3=IDLE/15/a0/c0 w=0.0000 dx=978.7 f4=IDLE/15/a0/c0 w=0.0000 dx=1328.7
+TICK two-attacks t=19 st=PLAYING x=306.57 y=497.88 floor=true cp=0 | f1=IDLE/16/a0/c0 w=0.0000 dx=303.4 f2=IDLE/16/a0/c0 w=0.0000 dx=653.4 f3=IDLE/16/a0/c0 w=0.0000 dx=973.4 f4=IDLE/16/a0/c0 w=0.0000 dx=1323.4
+TICK two-attacks t=20 st=PLAYING x=311.91 y=497.88 floor=true cp=0 | f1=IDLE/17/a0/c0 w=0.0000 dx=298.1 f2=IDLE/17/a0/c0 w=0.0000 dx=648.1 f3=IDLE/17/a0/c0 w=0.0000 dx=968.1 f4=IDLE/17/a0/c0 w=0.0000 dx=1318.0
+TICK two-attacks t=21 st=PLAYING x=317.24 y=497.88 floor=true cp=0 | f1=IDLE/18/a0/c0 w=0.0000 dx=292.7 f2=IDLE/18/a0/c0 w=0.0000 dx=642.7 f3=IDLE/18/a0/c0 w=0.0000 dx=962.7 f4=IDLE/18/a0/c0 w=0.0000 dx=1312.7
+TICK two-attacks t=22 st=PLAYING x=322.57 y=497.88 floor=true cp=0 | f1=IDLE/19/a0/c0 w=0.0000 dx=287.4 f2=IDLE/19/a0/c0 w=0.0000 dx=637.4 f3=IDLE/19/a0/c0 w=0.0000 dx=957.4 f4=IDLE/19/a0/c0 w=0.0000 dx=1307.4
+TICK two-attacks t=23 st=PLAYING x=327.91 y=497.88 floor=true cp=0 | f1=IDLE/20/a0/c0 w=0.0000 dx=282.1 f2=IDLE/20/a0/c0 w=0.0000 dx=632.1 f3=IDLE/20/a0/c0 w=0.0000 dx=952.1 f4=IDLE/20/a0/c0 w=0.0000 dx=1302.0
+TICK two-attacks t=24 st=PLAYING x=333.24 y=497.88 floor=true cp=0 | f1=IDLE/21/a0/c0 w=0.0000 dx=276.7 f2=IDLE/21/a0/c0 w=0.0000 dx=626.7 f3=IDLE/21/a0/c0 w=0.0000 dx=946.7 f4=IDLE/21/a0/c0 w=0.0000 dx=1296.7
+TICK two-attacks t=25 st=PLAYING x=338.57 y=497.88 floor=true cp=0 | f1=IDLE/22/a0/c0 w=0.0000 dx=271.4 f2=IDLE/22/a0/c0 w=0.0000 dx=621.4 f3=IDLE/22/a0/c0 w=0.0000 dx=941.4 f4=IDLE/22/a0/c0 w=0.0000 dx=1291.4
+INPUT two-attacks tick=25 key=Space pressed=true
+TICK two-attacks t=26 st=PLAYING x=343.91 y=487.21 floor=false cp=0 | f1=IDLE/23/a0/c0 w=0.0000 dx=266.1 f2=IDLE/23/a0/c0 w=0.0000 dx=616.1 f3=IDLE/23/a0/c0 w=0.0000 dx=936.1 f4=IDLE/23/a0/c0 w=0.0000 dx=1286.0
+TICK two-attacks t=27 st=PLAYING x=349.24 y=477.08 floor=false cp=0 | f1=IDLE/24/a0/c0 w=0.0000 dx=260.7 f2=IDLE/24/a0/c0 w=0.0000 dx=610.7 f3=IDLE/24/a0/c0 w=0.0000 dx=930.7 f4=IDLE/24/a0/c0 w=0.0000 dx=1280.7
+INPUT two-attacks tick=27 key=Space pressed=false
+TICK two-attacks t=28 st=PLAYING x=354.57 y=467.48 floor=false cp=0 | f1=IDLE/25/a0/c0 w=0.0000 dx=255.4 f2=IDLE/25/a0/c0 w=0.0000 dx=605.4 f3=IDLE/25/a0/c0 w=0.0000 dx=925.4 f4=IDLE/25/a0/c0 w=0.0000 dx=1275.4
+TICK two-attacks t=29 st=PLAYING x=359.91 y=458.41 floor=false cp=0 | f1=IDLE/26/a0/c0 w=0.0000 dx=250.1 f2=IDLE/26/a0/c0 w=0.0000 dx=600.1 f3=IDLE/26/a0/c0 w=0.0000 dx=920.1 f4=IDLE/26/a0/c0 w=0.0000 dx=1270.0
+TICK two-attacks t=30 st=PLAYING x=365.24 y=449.88 floor=false cp=0 | f1=IDLE/27/a0/c0 w=0.0000 dx=244.7 f2=IDLE/27/a0/c0 w=0.0000 dx=594.7 f3=IDLE/27/a0/c0 w=0.0000 dx=914.7 f4=IDLE/27/a0/c0 w=0.0000 dx=1264.7
+TICK two-attacks t=31 st=PLAYING x=370.57 y=441.88 floor=false cp=0 | f1=IDLE/28/a0/c0 w=0.0000 dx=239.4 f2=IDLE/28/a0/c0 w=0.0000 dx=589.4 f3=IDLE/28/a0/c0 w=0.0000 dx=909.4 f4=IDLE/28/a0/c0 w=0.0000 dx=1259.4
+TICK two-attacks t=32 st=PLAYING x=375.91 y=434.41 floor=false cp=0 | f1=IDLE/29/a0/c0 w=0.0000 dx=234.1 f2=IDLE/29/a0/c0 w=0.0000 dx=584.1 f3=IDLE/29/a0/c0 w=0.0000 dx=904.1 f4=IDLE/29/a0/c0 w=0.0000 dx=1254.0
+TICK two-attacks t=33 st=PLAYING x=381.24 y=427.48 floor=false cp=0 | f1=IDLE/30/a0/c0 w=0.0000 dx=228.7 f2=IDLE/30/a0/c0 w=0.0000 dx=578.7 f3=IDLE/30/a0/c0 w=0.0000 dx=898.7 f4=IDLE/30/a0/c0 w=0.0000 dx=1248.7
+TICK two-attacks t=34 st=PLAYING x=386.57 y=421.08 floor=false cp=0 | f1=IDLE/31/a0/c0 w=0.0000 dx=223.4 f2=IDLE/31/a0/c0 w=0.0000 dx=573.4 f3=IDLE/31/a0/c0 w=0.0000 dx=893.4 f4=IDLE/31/a0/c0 w=0.0000 dx=1243.4
+TICK two-attacks t=35 st=PLAYING x=391.91 y=415.21 floor=false cp=0 | f1=TRACK/0/a0/c0 w=0.0000 dx=218.1 f2=IDLE/32/a0/c0 w=0.0000 dx=568.1 f3=IDLE/32/a0/c0 w=0.0000 dx=888.1 f4=IDLE/32/a0/c0 w=0.0000 dx=1238.0
+TICK two-attacks t=36 st=PLAYING x=397.24 y=409.88 floor=false cp=0 | f1=TRACK/1/a0/c0 w=0.0000 dx=212.7 f2=IDLE/33/a0/c0 w=0.0000 dx=562.7 f3=IDLE/33/a0/c0 w=0.0000 dx=882.7 f4=IDLE/33/a0/c0 w=0.0000 dx=1232.7
+TICK two-attacks t=37 st=PLAYING x=402.57 y=405.08 floor=false cp=0 | f1=TRACK/2/a0/c0 w=0.0000 dx=207.4 f2=IDLE/34/a0/c0 w=0.0000 dx=557.4 f3=IDLE/34/a0/c0 w=0.0000 dx=877.4 f4=IDLE/34/a0/c0 w=0.0000 dx=1227.4
+TICK two-attacks t=38 st=PLAYING x=407.91 y=400.81 floor=false cp=0 | f1=TRACK/3/a0/c0 w=0.0000 dx=202.1 f2=IDLE/35/a0/c0 w=0.0000 dx=552.1 f3=IDLE/35/a0/c0 w=0.0000 dx=872.1 f4=IDLE/35/a0/c0 w=0.0000 dx=1222.0
+TICK two-attacks t=39 st=PLAYING x=413.24 y=397.08 floor=false cp=0 | f1=TRACK/4/a0/c0 w=0.0000 dx=196.7 f2=IDLE/36/a0/c0 w=0.0000 dx=546.7 f3=IDLE/36/a0/c0 w=0.0000 dx=866.7 f4=IDLE/36/a0/c0 w=0.0000 dx=1216.7
+TICK two-attacks t=40 st=PLAYING x=418.57 y=393.88 floor=false cp=0 | f1=TRACK/5/a0/c0 w=0.0000 dx=191.4 f2=IDLE/37/a0/c0 w=0.0000 dx=541.4 f3=IDLE/37/a0/c0 w=0.0000 dx=861.4 f4=IDLE/37/a0/c0 w=0.0000 dx=1211.4
+TICK two-attacks t=41 st=PLAYING x=423.91 y=391.21 floor=false cp=0 | f1=TRACK/6/a0/c0 w=0.0000 dx=186.1 f2=IDLE/38/a0/c0 w=0.0000 dx=536.1 f3=IDLE/38/a0/c0 w=0.0000 dx=856.1 f4=IDLE/38/a0/c0 w=0.0000 dx=1206.0
+TICK two-attacks t=42 st=PLAYING x=429.24 y=389.08 floor=false cp=0 | f1=TRACK/7/a0/c0 w=0.0000 dx=180.7 f2=IDLE/39/a0/c0 w=0.0000 dx=530.7 f3=IDLE/39/a0/c0 w=0.0000 dx=850.7 f4=IDLE/39/a0/c0 w=0.0000 dx=1200.7
+TICK two-attacks t=43 st=PLAYING x=434.57 y=387.48 floor=false cp=0 | f1=TRACK/8/a0/c0 w=0.0000 dx=175.4 f2=IDLE/40/a0/c0 w=0.0000 dx=525.4 f3=IDLE/40/a0/c0 w=0.0000 dx=845.4 f4=IDLE/40/a0/c0 w=0.0000 dx=1195.4
+TICK two-attacks t=44 st=PLAYING x=439.91 y=386.41 floor=false cp=0 | f1=TRACK/9/a0/c0 w=0.0000 dx=170.1 f2=IDLE/41/a0/c0 w=0.0000 dx=520.1 f3=IDLE/41/a0/c0 w=0.0000 dx=840.1 f4=IDLE/41/a0/c0 w=0.0000 dx=1190.0
+TICK two-attacks t=45 st=PLAYING x=445.24 y=385.88 floor=false cp=0 | f1=TRACK/10/a0/c0 w=0.0000 dx=164.7 f2=IDLE/42/a0/c0 w=0.0000 dx=514.7 f3=IDLE/42/a0/c0 w=0.0000 dx=834.7 f4=IDLE/42/a0/c0 w=0.0000 dx=1184.7
+TICK two-attacks t=46 st=PLAYING x=450.57 y=385.88 floor=false cp=0 | f1=TRACK/11/a0/c0 w=0.0000 dx=159.4 f2=IDLE/43/a0/c0 w=0.0000 dx=509.4 f3=IDLE/43/a0/c0 w=0.0000 dx=829.4 f4=IDLE/43/a0/c0 w=0.0000 dx=1179.4
+TICK two-attacks t=47 st=PLAYING x=455.91 y=386.41 floor=false cp=0 | f1=TRACK/12/a0/c0 w=0.0000 dx=154.1 f2=IDLE/44/a0/c0 w=0.0000 dx=504.1 f3=IDLE/44/a0/c0 w=0.0000 dx=824.1 f4=IDLE/44/a0/c0 w=0.0000 dx=1174.0
+TICK two-attacks t=48 st=PLAYING x=461.24 y=387.48 floor=false cp=0 | f1=TRACK/13/a0/c0 w=0.0000 dx=148.7 f2=IDLE/45/a0/c0 w=0.0000 dx=498.7 f3=IDLE/45/a0/c0 w=0.0000 dx=818.7 f4=IDLE/45/a0/c0 w=0.0000 dx=1168.7
+TICK two-attacks t=49 st=PLAYING x=466.57 y=389.08 floor=false cp=0 | f1=TRACK/14/a0/c0 w=0.0000 dx=143.4 f2=IDLE/46/a0/c0 w=0.0000 dx=493.4 f3=IDLE/46/a0/c0 w=0.0000 dx=813.4 f4=IDLE/46/a0/c0 w=0.0000 dx=1163.4
+TICK two-attacks t=50 st=PLAYING x=471.91 y=391.21 floor=false cp=0 | f1=TRACK/15/a0/c0 w=0.0000 dx=138.1 f2=IDLE/47/a0/c0 w=0.0000 dx=488.1 f3=IDLE/47/a0/c0 w=0.0000 dx=808.1 f4=IDLE/47/a0/c0 w=0.0000 dx=1158.0
+TICK two-attacks t=51 st=PLAYING x=477.24 y=393.88 floor=false cp=0 | f1=TRACK/16/a0/c0 w=0.0000 dx=132.7 f2=IDLE/48/a0/c0 w=0.0000 dx=482.7 f3=IDLE/48/a0/c0 w=0.0000 dx=802.7 f4=IDLE/48/a0/c0 w=0.0000 dx=1152.7
+TICK two-attacks t=52 st=PLAYING x=482.57 y=397.08 floor=false cp=0 | f1=TRACK/17/a0/c0 w=0.0000 dx=127.4 f2=IDLE/49/a0/c0 w=0.0000 dx=477.4 f3=IDLE/49/a0/c0 w=0.0000 dx=797.4 f4=IDLE/49/a0/c0 w=0.0000 dx=1147.4
+TICK two-attacks t=53 st=PLAYING x=487.91 y=400.81 floor=false cp=0 | f1=TRACK/18/a1/c0 w=0.0000 dx=122.1 f2=IDLE/50/a0/c0 w=0.0000 dx=472.1 f3=IDLE/50/a0/c0 w=0.0000 dx=792.1 f4=IDLE/50/a0/c0 w=0.0000 dx=1142.0
+TICK two-attacks t=54 st=PLAYING x=493.24 y=405.08 floor=false cp=0 | f1=TRACK/19/a2/c0 w=0.0000 dx=116.7 f2=IDLE/51/a0/c0 w=0.0000 dx=466.7 f3=IDLE/51/a0/c0 w=0.0000 dx=786.7 f4=IDLE/51/a0/c0 w=0.0000 dx=1136.7
+TICK two-attacks t=55 st=PLAYING x=498.57 y=409.88 floor=false cp=0 | f1=TRACK/20/a3/c0 w=0.0000 dx=111.4 f2=IDLE/52/a0/c0 w=0.0000 dx=461.4 f3=IDLE/52/a0/c0 w=0.0000 dx=781.4 f4=IDLE/52/a0/c0 w=0.0000 dx=1131.4
+TICK two-attacks t=56 st=PLAYING x=503.91 y=415.21 floor=false cp=0 | f1=TRACK/21/a4/c0 w=0.0000 dx=106.1 f2=IDLE/53/a0/c0 w=0.0000 dx=456.1 f3=IDLE/53/a0/c0 w=0.0000 dx=776.1 f4=IDLE/53/a0/c0 w=0.0000 dx=1126.0
+TICK two-attacks t=57 st=PLAYING x=509.24 y=421.08 floor=false cp=0 | f1=TRACK/22/a5/c0 w=0.0000 dx=100.7 f2=IDLE/54/a0/c0 w=0.0000 dx=450.7 f3=IDLE/54/a0/c0 w=0.0000 dx=770.7 f4=IDLE/54/a0/c0 w=0.0000 dx=1120.7
+EVENT two-attacks tick=58 fork=1 name=shadow
+TICK two-attacks t=58 st=PLAYING x=514.57 y=427.48 floor=false cp=0 | f1=TELEGRAPH/0/a0/c0 w=0.0139 dx=95.4 f2=IDLE/55/a0/c0 w=0.0000 dx=445.4 f3=IDLE/55/a0/c0 w=0.0000 dx=765.4 f4=IDLE/55/a0/c0 w=0.0000 dx=1115.4
+TICK two-attacks t=59 st=PLAYING x=519.91 y=434.41 floor=false cp=0 | f1=TELEGRAPH/1/a0/c0 w=0.0278 dx=90.1 f2=IDLE/56/a0/c0 w=0.0000 dx=440.1 f3=IDLE/56/a0/c0 w=0.0000 dx=760.1 f4=IDLE/56/a0/c0 w=0.0000 dx=1110.0
+TICK two-attacks t=60 st=PLAYING x=525.24 y=441.88 floor=false cp=0 | f1=TELEGRAPH/2/a0/c0 w=0.0417 dx=84.7 f2=IDLE/57/a0/c0 w=0.0000 dx=434.7 f3=IDLE/57/a0/c0 w=0.0000 dx=754.7 f4=IDLE/57/a0/c0 w=0.0000 dx=1104.7
+TICK two-attacks t=61 st=PLAYING x=530.57 y=449.88 floor=false cp=0 | f1=TELEGRAPH/3/a0/c0 w=0.0556 dx=79.4 f2=IDLE/58/a0/c0 w=0.0000 dx=429.4 f3=IDLE/58/a0/c0 w=0.0000 dx=749.4 f4=IDLE/58/a0/c0 w=0.0000 dx=1099.4
+TICK two-attacks t=62 st=PLAYING x=535.91 y=458.41 floor=false cp=0 | f1=TELEGRAPH/4/a0/c0 w=0.0694 dx=74.1 f2=IDLE/59/a0/c0 w=0.0000 dx=424.1 f3=IDLE/59/a0/c0 w=0.0000 dx=744.1 f4=IDLE/59/a0/c0 w=0.0000 dx=1094.0
+TICK two-attacks t=63 st=PLAYING x=541.24 y=467.48 floor=false cp=0 | f1=TELEGRAPH/5/a0/c0 w=0.0833 dx=68.7 f2=IDLE/60/a0/c0 w=0.0000 dx=418.7 f3=IDLE/60/a0/c0 w=0.0000 dx=738.7 f4=IDLE/60/a0/c0 w=0.0000 dx=1088.7
+TICK two-attacks t=64 st=PLAYING x=546.57 y=477.08 floor=false cp=0 | f1=TELEGRAPH/6/a0/c0 w=0.0972 dx=63.4 f2=IDLE/61/a0/c0 w=0.0000 dx=413.4 f3=IDLE/61/a0/c0 w=0.0000 dx=733.4 f4=IDLE/61/a0/c0 w=0.0000 dx=1083.4
+TICK two-attacks t=65 st=PLAYING x=551.91 y=487.21 floor=false cp=0 | f1=TELEGRAPH/7/a0/c0 w=0.1111 dx=58.1 f2=IDLE/62/a0/c0 w=0.0000 dx=408.1 f3=IDLE/62/a0/c0 w=0.0000 dx=728.1 f4=IDLE/62/a0/c0 w=0.0000 dx=1078.0
+TICK two-attacks t=66 st=PLAYING x=557.24 y=497.88 floor=false cp=0 | f1=TELEGRAPH/8/a0/c0 w=0.1250 dx=52.7 f2=IDLE/63/a0/c0 w=0.0000 dx=402.7 f3=IDLE/63/a0/c0 w=0.0000 dx=722.7 f4=IDLE/63/a0/c0 w=0.0000 dx=1072.7
+TICK two-attacks t=67 st=PLAYING x=562.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/9/a0/c0 w=0.1389 dx=47.4 f2=IDLE/64/a0/c0 w=0.0000 dx=397.4 f3=IDLE/64/a0/c0 w=0.0000 dx=717.4 f4=IDLE/64/a0/c0 w=0.0000 dx=1067.4
+TICK two-attacks t=68 st=PLAYING x=567.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/10/a0/c0 w=0.1528 dx=42.1 f2=IDLE/65/a0/c0 w=0.0000 dx=392.1 f3=IDLE/65/a0/c0 w=0.0000 dx=712.1 f4=IDLE/65/a0/c0 w=0.0000 dx=1062.0
+INPUT two-attacks tick=68 key=D pressed=false
+TICK two-attacks t=69 st=PLAYING x=572.17 y=497.88 floor=true cp=1 | f1=TELEGRAPH/11/a0/c0 w=0.1667 dx=37.8 f2=IDLE/66/a0/c0 w=0.0000 dx=387.8 f3=IDLE/66/a0/c0 w=0.0000 dx=707.8 f4=IDLE/66/a0/c0 w=0.0000 dx=1057.8
+INPUT two-attacks tick=69 key=A pressed=true
+TICK two-attacks t=70 st=PLAYING x=575.73 y=497.88 floor=true cp=1 | f1=TELEGRAPH/12/a0/c0 w=0.1806 dx=34.3 f2=IDLE/67/a0/c0 w=0.0000 dx=384.2 f3=IDLE/67/a0/c0 w=0.0000 dx=704.2 f4=IDLE/67/a0/c0 w=0.0000 dx=1054.2
+TICK two-attacks t=71 st=PLAYING x=578.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/13/a0/c0 w=0.1944 dx=31.4 f2=IDLE/68/a0/c0 w=0.0000 dx=381.4 f3=IDLE/68/a0/c0 w=0.0000 dx=701.4 f4=IDLE/68/a0/c0 w=0.0000 dx=1051.4
+TICK two-attacks t=72 st=PLAYING x=580.71 y=497.88 floor=true cp=1 | f1=TELEGRAPH/14/a0/c0 w=0.2083 dx=29.3 f2=IDLE/69/a0/c0 w=0.0000 dx=379.3 f3=IDLE/69/a0/c0 w=0.0000 dx=699.3 f4=IDLE/69/a0/c0 w=0.0000 dx=1049.2
+TICK two-attacks t=73 st=PLAYING x=582.13 y=497.88 floor=true cp=1 | f1=TELEGRAPH/15/a0/c0 w=0.2222 dx=27.9 f2=IDLE/70/a0/c0 w=0.0000 dx=377.8 f3=IDLE/70/a0/c0 w=0.0000 dx=697.8 f4=IDLE/70/a0/c0 w=0.0000 dx=1047.8
+TICK two-attacks t=74 st=PLAYING x=582.84 y=497.88 floor=true cp=1 | f1=TELEGRAPH/16/a0/c0 w=0.2361 dx=27.1 f2=IDLE/71/a0/c0 w=0.0000 dx=377.1 f3=IDLE/71/a0/c0 w=0.0000 dx=697.1 f4=IDLE/71/a0/c0 w=0.0000 dx=1047.1
+TICK two-attacks t=75 st=PLAYING x=582.84 y=497.88 floor=true cp=1 | f1=TELEGRAPH/17/a0/c0 w=0.2500 dx=27.1 f2=IDLE/72/a0/c0 w=0.0000 dx=377.1 f3=IDLE/72/a0/c0 w=0.0000 dx=697.1 f4=IDLE/72/a0/c0 w=0.0000 dx=1047.1
+TICK two-attacks t=76 st=PLAYING x=582.13 y=497.88 floor=true cp=1 | f1=TELEGRAPH/18/a0/c0 w=0.2639 dx=27.9 f2=IDLE/73/a0/c0 w=0.0000 dx=377.8 f3=IDLE/73/a0/c0 w=0.0000 dx=697.8 f4=IDLE/73/a0/c0 w=0.0000 dx=1047.8
+TICK two-attacks t=77 st=PLAYING x=580.71 y=497.88 floor=true cp=1 | f1=TELEGRAPH/19/a0/c0 w=0.2778 dx=29.3 f2=IDLE/74/a0/c0 w=0.0000 dx=379.3 f3=IDLE/74/a0/c0 w=0.0000 dx=699.3 f4=IDLE/74/a0/c0 w=0.0000 dx=1049.2
+TICK two-attacks t=78 st=PLAYING x=578.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/20/a0/c0 w=0.2917 dx=31.4 f2=IDLE/75/a0/c0 w=0.0000 dx=381.4 f3=IDLE/75/a0/c0 w=0.0000 dx=701.4 f4=IDLE/75/a0/c0 w=0.0000 dx=1051.4
+TICK two-attacks t=79 st=PLAYING x=575.73 y=497.88 floor=true cp=1 | f1=TELEGRAPH/21/a0/c0 w=0.3056 dx=34.3 f2=IDLE/76/a0/c0 w=0.0000 dx=384.2 f3=IDLE/76/a0/c0 w=0.0000 dx=704.2 f4=IDLE/76/a0/c0 w=0.0000 dx=1054.2
+TICK two-attacks t=80 st=PLAYING x=572.17 y=497.88 floor=true cp=1 | f1=TELEGRAPH/22/a0/c0 w=0.3194 dx=37.8 f2=IDLE/77/a0/c0 w=0.0000 dx=387.8 f3=IDLE/77/a0/c0 w=0.0000 dx=707.8 f4=IDLE/77/a0/c0 w=0.0000 dx=1057.8
+TICK two-attacks t=81 st=PLAYING x=567.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/23/a0/c0 w=0.3333 dx=42.1 f2=IDLE/78/a0/c0 w=0.0000 dx=392.1 f3=IDLE/78/a0/c0 w=0.0000 dx=712.1 f4=IDLE/78/a0/c0 w=0.0000 dx=1062.0
+TICK two-attacks t=82 st=PLAYING x=562.93 y=497.88 floor=true cp=1 | f1=TELEGRAPH/24/a0/c0 w=0.3472 dx=47.1 f2=IDLE/79/a0/c0 w=0.0000 dx=397.0 f3=IDLE/79/a0/c0 w=0.0000 dx=717.0 f4=IDLE/79/a0/c0 w=0.0000 dx=1067.0
+TICK two-attacks t=83 st=PLAYING x=557.60 y=497.88 floor=true cp=1 | f1=TELEGRAPH/25/a0/c0 w=0.3611 dx=52.4 f2=IDLE/80/a0/c0 w=0.0000 dx=402.4 f3=IDLE/80/a0/c0 w=0.0000 dx=722.4 f4=IDLE/80/a0/c0 w=0.0000 dx=1072.4
+TICK two-attacks t=84 st=PLAYING x=552.26 y=497.88 floor=true cp=1 | f1=TELEGRAPH/26/a0/c0 w=0.3750 dx=57.7 f2=IDLE/81/a0/c0 w=0.0000 dx=407.7 f3=IDLE/81/a0/c0 w=0.0000 dx=727.7 f4=IDLE/81/a0/c0 w=0.0000 dx=1077.7
+INPUT two-attacks tick=84 key=Space pressed=true
+TICK two-attacks t=85 st=PLAYING x=546.93 y=487.21 floor=false cp=1 | f1=TELEGRAPH/27/a0/c0 w=0.3889 dx=63.1 f2=IDLE/82/a0/c0 w=0.0000 dx=413.0 f3=IDLE/82/a0/c0 w=0.0000 dx=733.0 f4=IDLE/82/a0/c0 w=0.0000 dx=1083.0
+TICK two-attacks t=86 st=PLAYING x=541.60 y=477.08 floor=false cp=1 | f1=TELEGRAPH/28/a0/c0 w=0.4028 dx=68.4 f2=IDLE/83/a0/c0 w=0.0000 dx=418.4 f3=IDLE/83/a0/c0 w=0.0000 dx=738.4 f4=IDLE/83/a0/c0 w=0.0000 dx=1088.4
+INPUT two-attacks tick=86 key=Space pressed=false
+TICK two-attacks t=87 st=PLAYING x=536.26 y=467.48 floor=false cp=1 | f1=TELEGRAPH/29/a0/c0 w=0.4167 dx=73.7 f2=IDLE/84/a0/c0 w=0.0000 dx=423.7 f3=IDLE/84/a0/c0 w=0.0000 dx=743.7 f4=IDLE/84/a0/c0 w=0.0000 dx=1093.7
+TICK two-attacks t=88 st=PLAYING x=530.93 y=458.41 floor=false cp=1 | f1=TELEGRAPH/30/a0/c0 w=0.4306 dx=79.1 f2=IDLE/85/a0/c0 w=0.0000 dx=429.0 f3=IDLE/85/a0/c0 w=0.0000 dx=749.0 f4=IDLE/85/a0/c0 w=0.0000 dx=1099.0
+TICK two-attacks t=89 st=PLAYING x=525.60 y=449.88 floor=false cp=1 | f1=TELEGRAPH/31/a0/c0 w=0.4444 dx=84.4 f2=IDLE/86/a0/c0 w=0.0000 dx=434.4 f3=IDLE/86/a0/c0 w=0.0000 dx=754.4 f4=IDLE/86/a0/c0 w=0.0000 dx=1104.4
+TICK two-attacks t=90 st=PLAYING x=520.26 y=441.88 floor=false cp=1 | f1=TELEGRAPH/32/a0/c0 w=0.4583 dx=89.7 f2=IDLE/87/a0/c0 w=0.0000 dx=439.7 f3=IDLE/87/a0/c0 w=0.0000 dx=759.7 f4=IDLE/87/a0/c0 w=0.0000 dx=1109.7
+TICK two-attacks t=91 st=PLAYING x=514.93 y=434.41 floor=false cp=1 | f1=TELEGRAPH/33/a0/c0 w=0.4722 dx=95.1 f2=IDLE/88/a0/c0 w=0.0000 dx=445.0 f3=IDLE/88/a0/c0 w=0.0000 dx=765.0 f4=IDLE/88/a0/c0 w=0.0000 dx=1115.0
+TICK two-attacks t=92 st=PLAYING x=509.60 y=427.48 floor=false cp=1 | f1=TELEGRAPH/34/a0/c0 w=0.4861 dx=100.4 f2=IDLE/89/a0/c0 w=0.0000 dx=450.4 f3=IDLE/89/a0/c0 w=0.0000 dx=770.4 f4=IDLE/89/a0/c0 w=0.0000 dx=1120.4
+TICK two-attacks t=93 st=PLAYING x=504.26 y=421.08 floor=false cp=1 | f1=TELEGRAPH/35/a0/c0 w=0.5000 dx=105.7 f2=IDLE/90/a0/c0 w=0.0000 dx=455.7 f3=IDLE/90/a0/c0 w=0.0000 dx=775.7 f4=IDLE/90/a0/c0 w=0.0000 dx=1125.7
+TICK two-attacks t=94 st=PLAYING x=498.93 y=415.21 floor=false cp=1 | f1=TELEGRAPH/36/a0/c0 w=0.5139 dx=111.1 f2=IDLE/91/a0/c0 w=0.0000 dx=461.0 f3=IDLE/91/a0/c0 w=0.0000 dx=781.0 f4=IDLE/91/a0/c0 w=0.0000 dx=1131.0
+TICK two-attacks t=95 st=PLAYING x=493.60 y=409.88 floor=false cp=1 | f1=TELEGRAPH/37/a0/c0 w=0.5278 dx=116.4 f2=IDLE/92/a0/c0 w=0.0000 dx=466.4 f3=IDLE/92/a0/c0 w=0.0000 dx=786.4 f4=IDLE/92/a0/c0 w=0.0000 dx=1136.4
+TICK two-attacks t=96 st=PLAYING x=488.26 y=405.08 floor=false cp=1 | f1=TELEGRAPH/38/a0/c0 w=0.5417 dx=121.7 f2=IDLE/93/a0/c0 w=0.0000 dx=471.7 f3=IDLE/93/a0/c0 w=0.0000 dx=791.7 f4=IDLE/93/a0/c0 w=0.0000 dx=1141.7
+TICK two-attacks t=97 st=PLAYING x=482.93 y=400.81 floor=false cp=1 | f1=TELEGRAPH/39/a0/c0 w=0.5556 dx=127.1 f2=IDLE/94/a0/c0 w=0.0000 dx=477.0 f3=IDLE/94/a0/c0 w=0.0000 dx=797.0 f4=IDLE/94/a0/c0 w=0.0000 dx=1147.0
+TICK two-attacks t=98 st=PLAYING x=477.60 y=397.08 floor=false cp=1 | f1=TELEGRAPH/40/a0/c0 w=0.5694 dx=132.4 f2=IDLE/95/a0/c0 w=0.0000 dx=482.4 f3=IDLE/95/a0/c0 w=0.0000 dx=802.4 f4=IDLE/95/a0/c0 w=0.0000 dx=1152.4
+TICK two-attacks t=99 st=PLAYING x=472.26 y=393.88 floor=false cp=1 | f1=TELEGRAPH/41/a0/c0 w=0.5833 dx=137.7 f2=IDLE/96/a0/c0 w=0.0000 dx=487.7 f3=IDLE/96/a0/c0 w=0.0000 dx=807.7 f4=IDLE/96/a0/c0 w=0.0000 dx=1157.7
+TICK two-attacks t=100 st=PLAYING x=466.93 y=391.21 floor=false cp=1 | f1=TELEGRAPH/42/a0/c0 w=0.5972 dx=143.1 f2=IDLE/97/a0/c0 w=0.0000 dx=493.0 f3=IDLE/97/a0/c0 w=0.0000 dx=813.0 f4=IDLE/97/a0/c0 w=0.0000 dx=1163.0
+TICK two-attacks t=101 st=PLAYING x=461.60 y=389.08 floor=false cp=1 | f1=TELEGRAPH/43/a0/c0 w=0.6111 dx=148.4 f2=IDLE/98/a0/c0 w=0.0000 dx=498.4 f3=IDLE/98/a0/c0 w=0.0000 dx=818.4 f4=IDLE/98/a0/c0 w=0.0000 dx=1168.4
+TICK two-attacks t=102 st=PLAYING x=456.26 y=387.48 floor=false cp=1 | f1=TELEGRAPH/44/a0/c0 w=0.6250 dx=153.7 f2=IDLE/99/a0/c0 w=0.0000 dx=503.7 f3=IDLE/99/a0/c0 w=0.0000 dx=823.7 f4=IDLE/99/a0/c0 w=0.0000 dx=1173.7
+TICK two-attacks t=103 st=PLAYING x=450.93 y=386.41 floor=false cp=1 | f1=TELEGRAPH/45/a0/c0 w=0.6389 dx=159.1 f2=IDLE/100/a0/c0 w=0.0000 dx=509.0 f3=IDLE/100/a0/c0 w=0.0000 dx=829.0 f4=IDLE/100/a0/c0 w=0.0000 dx=1179.0
+TICK two-attacks t=104 st=PLAYING x=445.60 y=385.88 floor=false cp=1 | f1=TELEGRAPH/46/a0/c0 w=0.6528 dx=164.4 f2=IDLE/101/a0/c0 w=0.0000 dx=514.4 f3=IDLE/101/a0/c0 w=0.0000 dx=834.4 f4=IDLE/101/a0/c0 w=0.0000 dx=1184.4
+TICK two-attacks t=105 st=PLAYING x=440.26 y=385.88 floor=false cp=1 | f1=TELEGRAPH/47/a0/c0 w=0.6667 dx=169.7 f2=IDLE/102/a0/c0 w=0.0000 dx=519.7 f3=IDLE/102/a0/c0 w=0.0000 dx=839.7 f4=IDLE/102/a0/c0 w=0.0000 dx=1189.7
+TICK two-attacks t=106 st=PLAYING x=434.93 y=386.41 floor=false cp=1 | f1=TELEGRAPH/48/a0/c0 w=0.6806 dx=175.1 f2=IDLE/103/a0/c0 w=0.0000 dx=525.0 f3=IDLE/103/a0/c0 w=0.0000 dx=845.0 f4=IDLE/103/a0/c0 w=0.0000 dx=1195.0
+TICK two-attacks t=107 st=PLAYING x=429.60 y=387.48 floor=false cp=1 | f1=TELEGRAPH/49/a0/c0 w=0.6944 dx=180.4 f2=IDLE/104/a0/c0 w=0.0000 dx=530.4 f3=IDLE/104/a0/c0 w=0.0000 dx=850.4 f4=IDLE/104/a0/c0 w=0.0000 dx=1200.4
+TICK two-attacks t=108 st=PLAYING x=424.26 y=389.08 floor=false cp=1 | f1=TELEGRAPH/50/a0/c0 w=0.7083 dx=185.7 f2=IDLE/105/a0/c0 w=0.0000 dx=535.7 f3=IDLE/105/a0/c0 w=0.0000 dx=855.7 f4=IDLE/105/a0/c0 w=0.0000 dx=1205.7
+TICK two-attacks t=109 st=PLAYING x=418.93 y=391.21 floor=false cp=1 | f1=TELEGRAPH/51/a0/c0 w=0.7222 dx=191.1 f2=IDLE/106/a0/c0 w=0.0000 dx=541.0 f3=IDLE/106/a0/c0 w=0.0000 dx=861.0 f4=IDLE/106/a0/c0 w=0.0000 dx=1211.0
+TICK two-attacks t=110 st=PLAYING x=413.60 y=393.88 floor=false cp=1 | f1=TELEGRAPH/52/a0/c0 w=0.7361 dx=196.4 f2=IDLE/107/a0/c0 w=0.0000 dx=546.4 f3=IDLE/107/a0/c0 w=0.0000 dx=866.4 f4=IDLE/107/a0/c0 w=0.0000 dx=1216.4
+TICK two-attacks t=111 st=PLAYING x=408.26 y=397.08 floor=false cp=1 | f1=TELEGRAPH/53/a0/c0 w=0.7500 dx=201.7 f2=IDLE/108/a0/c0 w=0.0000 dx=551.7 f3=IDLE/108/a0/c0 w=0.0000 dx=871.7 f4=IDLE/108/a0/c0 w=0.0000 dx=1221.7
+TICK two-attacks t=112 st=PLAYING x=402.93 y=400.81 floor=false cp=1 | f1=TELEGRAPH/54/a0/c0 w=0.7639 dx=207.1 f2=IDLE/109/a0/c0 w=0.0000 dx=557.0 f3=IDLE/109/a0/c0 w=0.0000 dx=877.0 f4=IDLE/109/a0/c0 w=0.0000 dx=1227.0
+TICK two-attacks t=113 st=PLAYING x=397.60 y=405.08 floor=false cp=1 | f1=TELEGRAPH/55/a0/c0 w=0.7778 dx=212.4 f2=IDLE/110/a0/c0 w=0.0000 dx=562.4 f3=IDLE/110/a0/c0 w=0.0000 dx=882.4 f4=IDLE/110/a0/c0 w=0.0000 dx=1232.4
+TICK two-attacks t=114 st=PLAYING x=392.26 y=409.88 floor=false cp=1 | f1=TELEGRAPH/56/a0/c0 w=0.7917 dx=217.7 f2=IDLE/111/a0/c0 w=0.0000 dx=567.7 f3=IDLE/111/a0/c0 w=0.0000 dx=887.7 f4=IDLE/111/a0/c0 w=0.0000 dx=1237.7
+TICK two-attacks t=115 st=PLAYING x=386.93 y=415.21 floor=false cp=1 | f1=TELEGRAPH/57/a0/c0 w=0.8056 dx=223.1 f2=IDLE/112/a0/c0 w=0.0000 dx=573.0 f3=IDLE/112/a0/c0 w=0.0000 dx=893.0 f4=IDLE/112/a0/c0 w=0.0000 dx=1243.0
+TICK two-attacks t=116 st=PLAYING x=381.60 y=421.08 floor=false cp=1 | f1=TELEGRAPH/58/a0/c0 w=0.8194 dx=228.4 f2=IDLE/113/a0/c0 w=0.0000 dx=578.4 f3=IDLE/113/a0/c0 w=0.0000 dx=898.4 f4=IDLE/113/a0/c0 w=0.0000 dx=1248.4
+TICK two-attacks t=117 st=PLAYING x=376.26 y=427.48 floor=false cp=1 | f1=TELEGRAPH/59/a0/c0 w=0.8333 dx=233.7 f2=IDLE/114/a0/c0 w=0.0000 dx=583.7 f3=IDLE/114/a0/c0 w=0.0000 dx=903.7 f4=IDLE/114/a0/c0 w=0.0000 dx=1253.7
+TICK two-attacks t=118 st=PLAYING x=370.93 y=434.41 floor=false cp=1 | f1=TELEGRAPH/60/a0/c0 w=0.8472 dx=239.1 f2=IDLE/115/a0/c0 w=0.0000 dx=589.0 f3=IDLE/115/a0/c0 w=0.0000 dx=909.0 f4=IDLE/115/a0/c0 w=0.0000 dx=1259.0
+TICK two-attacks t=119 st=PLAYING x=365.60 y=441.88 floor=false cp=1 | f1=TELEGRAPH/61/a0/c0 w=0.8611 dx=244.4 f2=IDLE/116/a0/c0 w=0.0000 dx=594.4 f3=IDLE/116/a0/c0 w=0.0000 dx=914.4 f4=IDLE/116/a0/c0 w=0.0000 dx=1264.4
+TICK two-attacks t=120 st=PLAYING x=360.26 y=449.88 floor=false cp=1 | f1=TELEGRAPH/62/a0/c0 w=0.8750 dx=249.7 f2=IDLE/117/a0/c0 w=0.0000 dx=599.7 f3=IDLE/117/a0/c0 w=0.0000 dx=919.7 f4=IDLE/117/a0/c0 w=0.0000 dx=1269.7
+TICK two-attacks t=121 st=PLAYING x=354.93 y=458.41 floor=false cp=1 | f1=TELEGRAPH/63/a0/c0 w=0.8889 dx=255.1 f2=IDLE/118/a0/c0 w=0.0000 dx=605.0 f3=IDLE/118/a0/c0 w=0.0000 dx=925.0 f4=IDLE/118/a0/c0 w=0.0000 dx=1275.0
+TICK two-attacks t=122 st=PLAYING x=349.60 y=467.48 floor=false cp=1 | f1=TELEGRAPH/64/a0/c0 w=0.9028 dx=260.4 f2=IDLE/119/a0/c0 w=0.0000 dx=610.4 f3=IDLE/119/a0/c0 w=0.0000 dx=930.4 f4=IDLE/119/a0/c0 w=0.0000 dx=1280.4
+TICK two-attacks t=123 st=PLAYING x=344.26 y=477.08 floor=false cp=1 | f1=TELEGRAPH/65/a0/c0 w=0.9167 dx=265.7 f2=IDLE/120/a0/c0 w=0.0000 dx=615.7 f3=IDLE/120/a0/c0 w=0.0000 dx=935.7 f4=IDLE/120/a0/c0 w=0.0000 dx=1285.7
+TICK two-attacks t=124 st=PLAYING x=338.93 y=487.21 floor=false cp=1 | f1=TELEGRAPH/66/a0/c0 w=0.9306 dx=271.1 f2=IDLE/121/a0/c0 w=0.0000 dx=621.0 f3=IDLE/121/a0/c0 w=0.0000 dx=941.0 f4=IDLE/121/a0/c0 w=0.0000 dx=1291.0
+TICK two-attacks t=125 st=PLAYING x=333.60 y=497.88 floor=false cp=1 | f1=TELEGRAPH/67/a0/c0 w=0.9444 dx=276.4 f2=IDLE/122/a0/c0 w=0.0000 dx=626.4 f3=IDLE/122/a0/c0 w=0.0000 dx=946.4 f4=IDLE/122/a0/c0 w=0.0000 dx=1296.4
+TICK two-attacks t=126 st=PLAYING x=328.26 y=497.88 floor=true cp=0 | f1=TELEGRAPH/68/a0/c0 w=0.9583 dx=281.7 f2=IDLE/123/a0/c0 w=0.0000 dx=631.7 f3=IDLE/123/a0/c0 w=0.0000 dx=951.7 f4=IDLE/123/a0/c0 w=0.0000 dx=1301.7
+TICK two-attacks t=127 st=PLAYING x=322.93 y=497.88 floor=true cp=0 | f1=TELEGRAPH/69/a0/c0 w=0.9722 dx=287.1 f2=IDLE/124/a0/c0 w=0.0000 dx=637.0 f3=IDLE/124/a0/c0 w=0.0000 dx=957.0 f4=IDLE/124/a0/c0 w=0.0000 dx=1307.0
+INPUT two-attacks tick=127 key=A pressed=false
+TICK two-attacks t=128 st=PLAYING x=318.66 y=497.88 floor=true cp=0 | f1=TELEGRAPH/70/a0/c0 w=0.9861 dx=291.3 f2=IDLE/125/a0/c0 w=0.0000 dx=641.3 f3=IDLE/125/a0/c0 w=0.0000 dx=961.3 f4=IDLE/125/a0/c0 w=0.0000 dx=1311.3
+TICK two-attacks t=129 st=PLAYING x=315.46 y=497.88 floor=true cp=0 | f1=TELEGRAPH/71/a0/c0 w=1.0000 dx=294.5 f2=IDLE/126/a0/c0 w=0.0000 dx=644.5 f3=IDLE/126/a0/c0 w=0.0000 dx=964.5 f4=IDLE/126/a0/c0 w=0.0000 dx=1314.5
+EVENT two-attacks tick=130 fork=1 name=down
+TICK two-attacks t=130 st=PLAYING x=313.33 y=497.88 floor=true cp=0 | f1=STAB/0/a0/c0 w=0.0000 dx=296.7 f2=IDLE/127/a0/c0 w=0.0000 dx=646.6 f3=IDLE/127/a0/c0 w=0.0000 dx=966.6 f4=IDLE/127/a0/c0 w=0.0000 dx=1316.6
+TICK two-attacks t=131 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/1/a0/c0 w=0.0000 dx=297.7 f2=IDLE/128/a0/c0 w=0.0000 dx=647.7 f3=IDLE/128/a0/c0 w=0.0000 dx=967.7 f4=IDLE/128/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=132 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/2/a0/c0 w=0.0000 dx=297.7 f2=IDLE/129/a0/c0 w=0.0000 dx=647.7 f3=IDLE/129/a0/c0 w=0.0000 dx=967.7 f4=IDLE/129/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=133 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/3/a0/c0 w=0.0000 dx=297.7 f2=IDLE/130/a0/c0 w=0.0000 dx=647.7 f3=IDLE/130/a0/c0 w=0.0000 dx=967.7 f4=IDLE/130/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=134 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/4/a0/c0 w=0.0000 dx=297.7 f2=IDLE/131/a0/c0 w=0.0000 dx=647.7 f3=IDLE/131/a0/c0 w=0.0000 dx=967.7 f4=IDLE/131/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=135 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/5/a0/c0 w=0.0000 dx=297.7 f2=IDLE/132/a0/c0 w=0.0000 dx=647.7 f3=IDLE/132/a0/c0 w=0.0000 dx=967.7 f4=IDLE/132/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=136 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/6/a0/c0 w=0.0000 dx=297.7 f2=IDLE/133/a0/c0 w=0.0000 dx=647.7 f3=IDLE/133/a0/c0 w=0.0000 dx=967.7 f4=IDLE/133/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=137 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/7/a0/c0 w=0.0000 dx=297.7 f2=IDLE/134/a0/c0 w=0.0000 dx=647.7 f3=IDLE/134/a0/c0 w=0.0000 dx=967.7 f4=IDLE/134/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=138 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/8/a0/c0 w=0.0000 dx=297.7 f2=IDLE/135/a0/c0 w=0.0000 dx=647.7 f3=IDLE/135/a0/c0 w=0.0000 dx=967.7 f4=IDLE/135/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=139 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/9/a0/c0 w=0.0000 dx=297.7 f2=IDLE/136/a0/c0 w=0.0000 dx=647.7 f3=IDLE/136/a0/c0 w=0.0000 dx=967.7 f4=IDLE/136/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=140 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/10/a0/c0 w=0.0000 dx=297.7 f2=IDLE/137/a0/c0 w=0.0000 dx=647.7 f3=IDLE/137/a0/c0 w=0.0000 dx=967.7 f4=IDLE/137/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=141 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/11/a0/c0 w=0.0000 dx=297.7 f2=IDLE/138/a0/c0 w=0.0000 dx=647.7 f3=IDLE/138/a0/c0 w=0.0000 dx=967.7 f4=IDLE/138/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=142 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/12/a0/c0 w=0.0000 dx=297.7 f2=IDLE/139/a0/c0 w=0.0000 dx=647.7 f3=IDLE/139/a0/c0 w=0.0000 dx=967.7 f4=IDLE/139/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=143 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/13/a0/c0 w=0.0000 dx=297.7 f2=IDLE/140/a0/c0 w=0.0000 dx=647.7 f3=IDLE/140/a0/c0 w=0.0000 dx=967.7 f4=IDLE/140/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=144 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/14/a0/c0 w=0.0000 dx=297.7 f2=IDLE/141/a0/c0 w=0.0000 dx=647.7 f3=IDLE/141/a0/c0 w=0.0000 dx=967.7 f4=IDLE/141/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=145 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/15/a0/c0 w=0.0000 dx=297.7 f2=IDLE/142/a0/c0 w=0.0000 dx=647.7 f3=IDLE/142/a0/c0 w=0.0000 dx=967.7 f4=IDLE/142/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=146 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/16/a0/c0 w=0.0000 dx=297.7 f2=IDLE/143/a0/c0 w=0.0000 dx=647.7 f3=IDLE/143/a0/c0 w=0.0000 dx=967.7 f4=IDLE/143/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=147 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/17/a0/c0 w=0.0000 dx=297.7 f2=IDLE/144/a0/c0 w=0.0000 dx=647.7 f3=IDLE/144/a0/c0 w=0.0000 dx=967.7 f4=IDLE/144/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=148 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/18/a0/c0 w=0.0000 dx=297.7 f2=IDLE/145/a0/c0 w=0.0000 dx=647.7 f3=IDLE/145/a0/c0 w=0.0000 dx=967.7 f4=IDLE/145/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=149 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/19/a0/c0 w=0.0000 dx=297.7 f2=IDLE/146/a0/c0 w=0.0000 dx=647.7 f3=IDLE/146/a0/c0 w=0.0000 dx=967.7 f4=IDLE/146/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=150 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/20/a0/c0 w=0.0000 dx=297.7 f2=IDLE/147/a0/c0 w=0.0000 dx=647.7 f3=IDLE/147/a0/c0 w=0.0000 dx=967.7 f4=IDLE/147/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=151 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/21/a0/c0 w=0.0000 dx=297.7 f2=IDLE/148/a0/c0 w=0.0000 dx=647.7 f3=IDLE/148/a0/c0 w=0.0000 dx=967.7 f4=IDLE/148/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=152 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/22/a0/c0 w=0.0000 dx=297.7 f2=IDLE/149/a0/c0 w=0.0000 dx=647.7 f3=IDLE/149/a0/c0 w=0.0000 dx=967.7 f4=IDLE/149/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=153 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/23/a0/c0 w=0.0000 dx=297.7 f2=IDLE/150/a0/c0 w=0.0000 dx=647.7 f3=IDLE/150/a0/c0 w=0.0000 dx=967.7 f4=IDLE/150/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=154 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=STAB/24/a0/c0 w=0.0000 dx=297.7 f2=IDLE/151/a0/c0 w=0.0000 dx=647.7 f3=IDLE/151/a0/c0 w=0.0000 dx=967.7 f4=IDLE/151/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=155 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/0/a0/c0 w=0.0000 dx=297.7 f2=IDLE/152/a0/c0 w=0.0000 dx=647.7 f3=IDLE/152/a0/c0 w=0.0000 dx=967.7 f4=IDLE/152/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=156 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/1/a0/c0 w=0.0000 dx=297.7 f2=IDLE/153/a0/c0 w=0.0000 dx=647.7 f3=IDLE/153/a0/c0 w=0.0000 dx=967.7 f4=IDLE/153/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=157 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/2/a0/c0 w=0.0000 dx=297.7 f2=IDLE/154/a0/c0 w=0.0000 dx=647.7 f3=IDLE/154/a0/c0 w=0.0000 dx=967.7 f4=IDLE/154/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=158 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/3/a0/c0 w=0.0000 dx=297.7 f2=IDLE/155/a0/c0 w=0.0000 dx=647.7 f3=IDLE/155/a0/c0 w=0.0000 dx=967.7 f4=IDLE/155/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=159 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/4/a0/c0 w=0.0000 dx=297.7 f2=IDLE/156/a0/c0 w=0.0000 dx=647.7 f3=IDLE/156/a0/c0 w=0.0000 dx=967.7 f4=IDLE/156/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=160 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/5/a0/c0 w=0.0000 dx=297.7 f2=IDLE/157/a0/c0 w=0.0000 dx=647.7 f3=IDLE/157/a0/c0 w=0.0000 dx=967.7 f4=IDLE/157/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=161 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/6/a0/c0 w=0.0000 dx=297.7 f2=IDLE/158/a0/c0 w=0.0000 dx=647.7 f3=IDLE/158/a0/c0 w=0.0000 dx=967.7 f4=IDLE/158/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=162 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/7/a0/c0 w=0.0000 dx=297.7 f2=IDLE/159/a0/c0 w=0.0000 dx=647.7 f3=IDLE/159/a0/c0 w=0.0000 dx=967.7 f4=IDLE/159/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=163 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/8/a0/c0 w=0.0000 dx=297.7 f2=IDLE/160/a0/c0 w=0.0000 dx=647.7 f3=IDLE/160/a0/c0 w=0.0000 dx=967.7 f4=IDLE/160/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=164 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/9/a0/c0 w=0.0000 dx=297.7 f2=IDLE/161/a0/c0 w=0.0000 dx=647.7 f3=IDLE/161/a0/c0 w=0.0000 dx=967.7 f4=IDLE/161/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=165 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/10/a0/c0 w=0.0000 dx=297.7 f2=IDLE/162/a0/c0 w=0.0000 dx=647.7 f3=IDLE/162/a0/c0 w=0.0000 dx=967.7 f4=IDLE/162/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=166 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/11/a0/c0 w=0.0000 dx=297.7 f2=IDLE/163/a0/c0 w=0.0000 dx=647.7 f3=IDLE/163/a0/c0 w=0.0000 dx=967.7 f4=IDLE/163/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=167 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/12/a0/c0 w=0.0000 dx=297.7 f2=IDLE/164/a0/c0 w=0.0000 dx=647.7 f3=IDLE/164/a0/c0 w=0.0000 dx=967.7 f4=IDLE/164/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=168 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/13/a0/c0 w=0.0000 dx=297.7 f2=IDLE/165/a0/c0 w=0.0000 dx=647.7 f3=IDLE/165/a0/c0 w=0.0000 dx=967.7 f4=IDLE/165/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=169 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/14/a0/c0 w=0.0000 dx=297.7 f2=IDLE/166/a0/c0 w=0.0000 dx=647.7 f3=IDLE/166/a0/c0 w=0.0000 dx=967.7 f4=IDLE/166/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=170 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/15/a0/c0 w=0.0000 dx=297.7 f2=IDLE/167/a0/c0 w=0.0000 dx=647.7 f3=IDLE/167/a0/c0 w=0.0000 dx=967.7 f4=IDLE/167/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=171 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=RETRACT/16/a0/c0 w=0.0000 dx=297.7 f2=IDLE/168/a0/c0 w=0.0000 dx=647.7 f3=IDLE/168/a0/c0 w=0.0000 dx=967.7 f4=IDLE/168/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=172 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=IDLE/0/a0/c47 w=0.0000 dx=297.7 f2=IDLE/169/a0/c0 w=0.0000 dx=647.7 f3=IDLE/169/a0/c0 w=0.0000 dx=967.7 f4=IDLE/169/a0/c0 w=0.0000 dx=1317.7
+TICK two-attacks t=173 st=PLAYING x=312.26 y=497.88 floor=true cp=0 | f1=IDLE/1/a0/c46 w=0.0000 dx=297.7 f2=IDLE/170/a0/c0 w=0.0000 dx=647.7 f3=IDLE/170/a0/c0 w=0.0000 dx=967.7 f4=IDLE/170/a0/c0 w=0.0000 dx=1317.7
+INPUT two-attacks tick=173 key=D pressed=true
+TICK two-attacks t=174 st=PLAYING x=312.97 y=497.88 floor=true cp=0 | f1=IDLE/2/a0/c45 w=0.0000 dx=297.0 f2=IDLE/171/a0/c0 w=0.0000 dx=647.0 f3=IDLE/171/a0/c0 w=0.0000 dx=967.0 f4=IDLE/171/a0/c0 w=0.0000 dx=1317.0
+TICK two-attacks t=175 st=PLAYING x=314.40 y=497.88 floor=true cp=0 | f1=IDLE/3/a0/c44 w=0.0000 dx=295.6 f2=IDLE/172/a0/c0 w=0.0000 dx=645.6 f3=IDLE/172/a0/c0 w=0.0000 dx=965.6 f4=IDLE/172/a0/c0 w=0.0000 dx=1315.6
+TICK two-attacks t=176 st=PLAYING x=316.53 y=497.88 floor=true cp=0 | f1=IDLE/4/a0/c43 w=0.0000 dx=293.5 f2=IDLE/173/a0/c0 w=0.0000 dx=643.4 f3=IDLE/173/a0/c0 w=0.0000 dx=963.4 f4=IDLE/173/a0/c0 w=0.0000 dx=1313.4
+TICK two-attacks t=177 st=PLAYING x=319.37 y=497.88 floor=true cp=0 | f1=IDLE/5/a0/c42 w=0.0000 dx=290.6 f2=IDLE/174/a0/c0 w=0.0000 dx=640.6 f3=IDLE/174/a0/c0 w=0.0000 dx=960.6 f4=IDLE/174/a0/c0 w=0.0000 dx=1310.6
+TICK two-attacks t=178 st=PLAYING x=322.93 y=497.88 floor=true cp=0 | f1=IDLE/6/a0/c41 w=0.0000 dx=287.1 f2=IDLE/175/a0/c0 w=0.0000 dx=637.0 f3=IDLE/175/a0/c0 w=0.0000 dx=957.0 f4=IDLE/175/a0/c0 w=0.0000 dx=1307.0
+TICK two-attacks t=179 st=PLAYING x=327.20 y=497.88 floor=true cp=0 | f1=IDLE/7/a0/c40 w=0.0000 dx=282.8 f2=IDLE/176/a0/c0 w=0.0000 dx=632.8 f3=IDLE/176/a0/c0 w=0.0000 dx=952.8 f4=IDLE/176/a0/c0 w=0.0000 dx=1302.8
+TICK two-attacks t=180 st=PLAYING x=332.17 y=497.88 floor=true cp=0 | f1=IDLE/8/a0/c39 w=0.0000 dx=277.8 f2=IDLE/177/a0/c0 w=0.0000 dx=627.8 f3=IDLE/177/a0/c0 w=0.0000 dx=947.8 f4=IDLE/177/a0/c0 w=0.0000 dx=1297.8
+TICK two-attacks t=181 st=PLAYING x=337.51 y=497.88 floor=true cp=0 | f1=IDLE/9/a0/c38 w=0.0000 dx=272.5 f2=IDLE/178/a0/c0 w=0.0000 dx=622.5 f3=IDLE/178/a0/c0 w=0.0000 dx=942.5 f4=IDLE/178/a0/c0 w=0.0000 dx=1292.4
+INPUT two-attacks tick=181 key=Space pressed=true
+TICK two-attacks t=182 st=PLAYING x=342.84 y=487.21 floor=false cp=0 | f1=IDLE/10/a0/c37 w=0.0000 dx=267.1 f2=IDLE/179/a0/c0 w=0.0000 dx=617.1 f3=IDLE/179/a0/c0 w=0.0000 dx=937.1 f4=IDLE/179/a0/c0 w=0.0000 dx=1287.1
+TICK two-attacks t=183 st=PLAYING x=348.17 y=477.08 floor=false cp=0 | f1=IDLE/11/a0/c36 w=0.0000 dx=261.8 f2=IDLE/180/a0/c0 w=0.0000 dx=611.8 f3=IDLE/180/a0/c0 w=0.0000 dx=931.8 f4=IDLE/180/a0/c0 w=0.0000 dx=1281.8
+INPUT two-attacks tick=183 key=Space pressed=false
+TICK two-attacks t=184 st=PLAYING x=353.51 y=467.48 floor=false cp=0 | f1=IDLE/12/a0/c35 w=0.0000 dx=256.5 f2=IDLE/181/a0/c0 w=0.0000 dx=606.5 f3=IDLE/181/a0/c0 w=0.0000 dx=926.5 f4=IDLE/181/a0/c0 w=0.0000 dx=1276.4
+TICK two-attacks t=185 st=PLAYING x=358.84 y=458.41 floor=false cp=0 | f1=IDLE/13/a0/c34 w=0.0000 dx=251.1 f2=IDLE/182/a0/c0 w=0.0000 dx=601.1 f3=IDLE/182/a0/c0 w=0.0000 dx=921.1 f4=IDLE/182/a0/c0 w=0.0000 dx=1271.1
+TICK two-attacks t=186 st=PLAYING x=364.17 y=449.88 floor=false cp=0 | f1=IDLE/14/a0/c33 w=0.0000 dx=245.8 f2=IDLE/183/a0/c0 w=0.0000 dx=595.8 f3=IDLE/183/a0/c0 w=0.0000 dx=915.8 f4=IDLE/183/a0/c0 w=0.0000 dx=1265.8
+TICK two-attacks t=187 st=PLAYING x=369.51 y=441.88 floor=false cp=0 | f1=IDLE/15/a0/c32 w=0.0000 dx=240.5 f2=IDLE/184/a0/c0 w=0.0000 dx=590.5 f3=IDLE/184/a0/c0 w=0.0000 dx=910.5 f4=IDLE/184/a0/c0 w=0.0000 dx=1260.4
+TICK two-attacks t=188 st=PLAYING x=374.84 y=434.41 floor=false cp=0 | f1=IDLE/16/a0/c31 w=0.0000 dx=235.1 f2=IDLE/185/a0/c0 w=0.0000 dx=585.1 f3=IDLE/185/a0/c0 w=0.0000 dx=905.1 f4=IDLE/185/a0/c0 w=0.0000 dx=1255.1
+TICK two-attacks t=189 st=PLAYING x=380.17 y=427.48 floor=false cp=0 | f1=IDLE/17/a0/c30 w=0.0000 dx=229.8 f2=IDLE/186/a0/c0 w=0.0000 dx=579.8 f3=IDLE/186/a0/c0 w=0.0000 dx=899.8 f4=IDLE/186/a0/c0 w=0.0000 dx=1249.8
+TICK two-attacks t=190 st=PLAYING x=385.51 y=421.08 floor=false cp=0 | f1=IDLE/18/a0/c29 w=0.0000 dx=224.5 f2=IDLE/187/a0/c0 w=0.0000 dx=574.5 f3=IDLE/187/a0/c0 w=0.0000 dx=894.5 f4=IDLE/187/a0/c0 w=0.0000 dx=1244.4
+TICK two-attacks t=191 st=PLAYING x=390.84 y=415.21 floor=false cp=0 | f1=IDLE/19/a0/c28 w=0.0000 dx=219.1 f2=IDLE/188/a0/c0 w=0.0000 dx=569.1 f3=IDLE/188/a0/c0 w=0.0000 dx=889.1 f4=IDLE/188/a0/c0 w=0.0000 dx=1239.1
+TICK two-attacks t=192 st=PLAYING x=396.17 y=409.88 floor=false cp=0 | f1=IDLE/20/a0/c27 w=0.0000 dx=213.8 f2=IDLE/189/a0/c0 w=0.0000 dx=563.8 f3=IDLE/189/a0/c0 w=0.0000 dx=883.8 f4=IDLE/189/a0/c0 w=0.0000 dx=1233.8
+TICK two-attacks t=193 st=PLAYING x=401.51 y=405.08 floor=false cp=0 | f1=IDLE/21/a0/c26 w=0.0000 dx=208.5 f2=IDLE/190/a0/c0 w=0.0000 dx=558.5 f3=IDLE/190/a0/c0 w=0.0000 dx=878.5 f4=IDLE/190/a0/c0 w=0.0000 dx=1228.4
+TICK two-attacks t=194 st=PLAYING x=406.84 y=400.81 floor=false cp=0 | f1=IDLE/22/a0/c25 w=0.0000 dx=203.1 f2=IDLE/191/a0/c0 w=0.0000 dx=553.1 f3=IDLE/191/a0/c0 w=0.0000 dx=873.1 f4=IDLE/191/a0/c0 w=0.0000 dx=1223.1
+TICK two-attacks t=195 st=PLAYING x=412.17 y=397.08 floor=false cp=0 | f1=IDLE/23/a0/c24 w=0.0000 dx=197.8 f2=IDLE/192/a0/c0 w=0.0000 dx=547.8 f3=IDLE/192/a0/c0 w=0.0000 dx=867.8 f4=IDLE/192/a0/c0 w=0.0000 dx=1217.8
+TICK two-attacks t=196 st=PLAYING x=417.51 y=393.88 floor=false cp=0 | f1=IDLE/24/a0/c23 w=0.0000 dx=192.5 f2=IDLE/193/a0/c0 w=0.0000 dx=542.5 f3=IDLE/193/a0/c0 w=0.0000 dx=862.5 f4=IDLE/193/a0/c0 w=0.0000 dx=1212.4
+TICK two-attacks t=197 st=PLAYING x=422.84 y=391.21 floor=false cp=0 | f1=IDLE/25/a0/c22 w=0.0000 dx=187.1 f2=IDLE/194/a0/c0 w=0.0000 dx=537.1 f3=IDLE/194/a0/c0 w=0.0000 dx=857.1 f4=IDLE/194/a0/c0 w=0.0000 dx=1207.1
+TICK two-attacks t=198 st=PLAYING x=428.17 y=389.08 floor=false cp=0 | f1=IDLE/26/a0/c21 w=0.0000 dx=181.8 f2=IDLE/195/a0/c0 w=0.0000 dx=531.8 f3=IDLE/195/a0/c0 w=0.0000 dx=851.8 f4=IDLE/195/a0/c0 w=0.0000 dx=1201.8
+TICK two-attacks t=199 st=PLAYING x=433.51 y=387.48 floor=false cp=0 | f1=IDLE/27/a0/c20 w=0.0000 dx=176.5 f2=IDLE/196/a0/c0 w=0.0000 dx=526.5 f3=IDLE/196/a0/c0 w=0.0000 dx=846.5 f4=IDLE/196/a0/c0 w=0.0000 dx=1196.4
+TICK two-attacks t=200 st=PLAYING x=438.84 y=386.41 floor=false cp=0 | f1=IDLE/28/a0/c19 w=0.0000 dx=171.1 f2=IDLE/197/a0/c0 w=0.0000 dx=521.1 f3=IDLE/197/a0/c0 w=0.0000 dx=841.1 f4=IDLE/197/a0/c0 w=0.0000 dx=1191.1
+TICK two-attacks t=201 st=PLAYING x=444.17 y=385.88 floor=false cp=0 | f1=IDLE/29/a0/c18 w=0.0000 dx=165.8 f2=IDLE/198/a0/c0 w=0.0000 dx=515.8 f3=IDLE/198/a0/c0 w=0.0000 dx=835.8 f4=IDLE/198/a0/c0 w=0.0000 dx=1185.8
+TICK two-attacks t=202 st=PLAYING x=449.51 y=385.88 floor=false cp=0 | f1=IDLE/30/a0/c17 w=0.0000 dx=160.5 f2=IDLE/199/a0/c0 w=0.0000 dx=510.5 f3=IDLE/199/a0/c0 w=0.0000 dx=830.5 f4=IDLE/199/a0/c0 w=0.0000 dx=1180.4
+TICK two-attacks t=203 st=PLAYING x=454.84 y=386.41 floor=false cp=0 | f1=IDLE/31/a0/c16 w=0.0000 dx=155.1 f2=IDLE/200/a0/c0 w=0.0000 dx=505.1 f3=IDLE/200/a0/c0 w=0.0000 dx=825.1 f4=IDLE/200/a0/c0 w=0.0000 dx=1175.1
+TICK two-attacks t=204 st=PLAYING x=460.17 y=387.48 floor=false cp=0 | f1=IDLE/32/a0/c15 w=0.0000 dx=149.8 f2=IDLE/201/a0/c0 w=0.0000 dx=499.8 f3=IDLE/201/a0/c0 w=0.0000 dx=819.8 f4=IDLE/201/a0/c0 w=0.0000 dx=1169.8
+TICK two-attacks t=205 st=PLAYING x=465.51 y=389.08 floor=false cp=0 | f1=IDLE/33/a0/c14 w=0.0000 dx=144.5 f2=IDLE/202/a0/c0 w=0.0000 dx=494.5 f3=IDLE/202/a0/c0 w=0.0000 dx=814.5 f4=IDLE/202/a0/c0 w=0.0000 dx=1164.4
+TICK two-attacks t=206 st=PLAYING x=470.84 y=391.21 floor=false cp=0 | f1=IDLE/34/a0/c13 w=0.0000 dx=139.1 f2=IDLE/203/a0/c0 w=0.0000 dx=489.1 f3=IDLE/203/a0/c0 w=0.0000 dx=809.1 f4=IDLE/203/a0/c0 w=0.0000 dx=1159.1
+TICK two-attacks t=207 st=PLAYING x=476.17 y=393.88 floor=false cp=0 | f1=IDLE/35/a0/c12 w=0.0000 dx=133.8 f2=IDLE/204/a0/c0 w=0.0000 dx=483.8 f3=IDLE/204/a0/c0 w=0.0000 dx=803.8 f4=IDLE/204/a0/c0 w=0.0000 dx=1153.8
+TICK two-attacks t=208 st=PLAYING x=481.51 y=397.08 floor=false cp=0 | f1=IDLE/36/a0/c11 w=0.0000 dx=128.5 f2=IDLE/205/a0/c0 w=0.0000 dx=478.5 f3=IDLE/205/a0/c0 w=0.0000 dx=798.5 f4=IDLE/205/a0/c0 w=0.0000 dx=1148.4
+TICK two-attacks t=209 st=PLAYING x=486.84 y=400.81 floor=false cp=0 | f1=IDLE/37/a0/c10 w=0.0000 dx=123.1 f2=IDLE/206/a0/c0 w=0.0000 dx=473.1 f3=IDLE/206/a0/c0 w=0.0000 dx=793.1 f4=IDLE/206/a0/c0 w=0.0000 dx=1143.1
+TICK two-attacks t=210 st=PLAYING x=492.17 y=405.08 floor=false cp=0 | f1=IDLE/38/a0/c9 w=0.0000 dx=117.8 f2=IDLE/207/a0/c0 w=0.0000 dx=467.8 f3=IDLE/207/a0/c0 w=0.0000 dx=787.8 f4=IDLE/207/a0/c0 w=0.0000 dx=1137.8
+TICK two-attacks t=211 st=PLAYING x=497.51 y=409.88 floor=false cp=0 | f1=IDLE/39/a0/c8 w=0.0000 dx=112.5 f2=IDLE/208/a0/c0 w=0.0000 dx=462.5 f3=IDLE/208/a0/c0 w=0.0000 dx=782.5 f4=IDLE/208/a0/c0 w=0.0000 dx=1132.4
+TICK two-attacks t=212 st=PLAYING x=502.84 y=415.21 floor=false cp=0 | f1=IDLE/40/a0/c7 w=0.0000 dx=107.1 f2=IDLE/209/a0/c0 w=0.0000 dx=457.1 f3=IDLE/209/a0/c0 w=0.0000 dx=777.1 f4=IDLE/209/a0/c0 w=0.0000 dx=1127.1
+TICK two-attacks t=213 st=PLAYING x=508.17 y=421.08 floor=false cp=0 | f1=IDLE/41/a0/c6 w=0.0000 dx=101.8 f2=IDLE/210/a0/c0 w=0.0000 dx=451.8 f3=IDLE/210/a0/c0 w=0.0000 dx=771.8 f4=IDLE/210/a0/c0 w=0.0000 dx=1121.8
+TICK two-attacks t=214 st=PLAYING x=513.51 y=427.48 floor=false cp=0 | f1=IDLE/42/a0/c5 w=0.0000 dx=96.5 f2=IDLE/211/a0/c0 w=0.0000 dx=446.5 f3=IDLE/211/a0/c0 w=0.0000 dx=766.5 f4=IDLE/211/a0/c0 w=0.0000 dx=1116.4
+TICK two-attacks t=215 st=PLAYING x=518.84 y=434.41 floor=false cp=0 | f1=IDLE/43/a0/c4 w=0.0000 dx=91.1 f2=IDLE/212/a0/c0 w=0.0000 dx=441.1 f3=IDLE/212/a0/c0 w=0.0000 dx=761.1 f4=IDLE/212/a0/c0 w=0.0000 dx=1111.1
+TICK two-attacks t=216 st=PLAYING x=524.17 y=441.88 floor=false cp=0 | f1=IDLE/44/a0/c3 w=0.0000 dx=85.8 f2=IDLE/213/a0/c0 w=0.0000 dx=435.8 f3=IDLE/213/a0/c0 w=0.0000 dx=755.8 f4=IDLE/213/a0/c0 w=0.0000 dx=1105.8
+TICK two-attacks t=217 st=PLAYING x=529.51 y=449.88 floor=false cp=0 | f1=IDLE/45/a0/c2 w=0.0000 dx=80.5 f2=IDLE/214/a0/c0 w=0.0000 dx=430.5 f3=IDLE/214/a0/c0 w=0.0000 dx=750.5 f4=IDLE/214/a0/c0 w=0.0000 dx=1100.4
+TICK two-attacks t=218 st=PLAYING x=534.84 y=458.41 floor=false cp=0 | f1=IDLE/46/a0/c1 w=0.0000 dx=75.1 f2=IDLE/215/a0/c0 w=0.0000 dx=425.1 f3=IDLE/215/a0/c0 w=0.0000 dx=745.1 f4=IDLE/215/a0/c0 w=0.0000 dx=1095.1
+TICK two-attacks t=219 st=PLAYING x=540.17 y=467.48 floor=false cp=0 | f1=IDLE/47/a0/c0 w=0.0000 dx=69.8 f2=IDLE/216/a0/c0 w=0.0000 dx=419.8 f3=IDLE/216/a0/c0 w=0.0000 dx=739.8 f4=IDLE/216/a0/c0 w=0.0000 dx=1089.8
+TICK two-attacks t=220 st=PLAYING x=545.51 y=477.08 floor=false cp=0 | f1=TRACK/0/a1/c0 w=0.0000 dx=64.5 f2=IDLE/217/a0/c0 w=0.0000 dx=414.5 f3=IDLE/217/a0/c0 w=0.0000 dx=734.5 f4=IDLE/217/a0/c0 w=0.0000 dx=1084.4
+TICK two-attacks t=221 st=PLAYING x=550.84 y=487.21 floor=false cp=0 | f1=TRACK/1/a2/c0 w=0.0000 dx=59.1 f2=IDLE/218/a0/c0 w=0.0000 dx=409.1 f3=IDLE/218/a0/c0 w=0.0000 dx=729.1 f4=IDLE/218/a0/c0 w=0.0000 dx=1079.1
+TICK two-attacks t=222 st=PLAYING x=556.17 y=497.88 floor=false cp=0 | f1=TRACK/2/a3/c0 w=0.0000 dx=53.8 f2=IDLE/219/a0/c0 w=0.0000 dx=403.8 f3=IDLE/219/a0/c0 w=0.0000 dx=723.8 f4=IDLE/219/a0/c0 w=0.0000 dx=1073.8
+TICK two-attacks t=223 st=PLAYING x=561.51 y=497.88 floor=true cp=1 | f1=TRACK/3/a4/c0 w=0.0000 dx=48.5 f2=IDLE/220/a0/c0 w=0.0000 dx=398.5 f3=IDLE/220/a0/c0 w=0.0000 dx=718.5 f4=IDLE/220/a0/c0 w=0.0000 dx=1068.4
+TICK two-attacks t=224 st=PLAYING x=566.84 y=497.88 floor=true cp=1 | f1=TRACK/4/a5/c0 w=0.0000 dx=43.1 f2=IDLE/221/a0/c0 w=0.0000 dx=393.1 f3=IDLE/221/a0/c0 w=0.0000 dx=713.1 f4=IDLE/221/a0/c0 w=0.0000 dx=1063.1
+INPUT two-attacks tick=224 key=D pressed=false
+EVENT two-attacks tick=225 fork=1 name=shadow
+TICK two-attacks t=225 st=PLAYING x=571.11 y=497.88 floor=true cp=1 | f1=TELEGRAPH/0/a0/c0 w=0.0139 dx=38.9 f2=IDLE/222/a0/c0 w=0.0000 dx=388.9 f3=IDLE/222/a0/c0 w=0.0000 dx=708.9 f4=IDLE/222/a0/c0 w=0.0000 dx=1058.8
+TICK two-attacks t=226 st=PLAYING x=574.31 y=497.88 floor=true cp=1 | f1=TELEGRAPH/1/a0/c0 w=0.0278 dx=35.7 f2=IDLE/223/a0/c0 w=0.0000 dx=385.7 f3=IDLE/223/a0/c0 w=0.0000 dx=705.7 f4=IDLE/223/a0/c0 w=0.0000 dx=1055.6
+TICK two-attacks t=227 st=PLAYING x=576.44 y=497.88 floor=true cp=1 | f1=TELEGRAPH/2/a0/c0 w=0.0417 dx=33.5 f2=IDLE/224/a0/c0 w=0.0000 dx=383.5 f3=IDLE/224/a0/c0 w=0.0000 dx=703.5 f4=IDLE/224/a0/c0 w=0.0000 dx=1053.5
+TICK two-attacks t=228 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/3/a0/c0 w=0.0556 dx=32.5 f2=IDLE/225/a0/c0 w=0.0000 dx=382.5 f3=IDLE/225/a0/c0 w=0.0000 dx=702.5 f4=IDLE/225/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=229 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/4/a0/c0 w=0.0694 dx=32.5 f2=IDLE/226/a0/c0 w=0.0000 dx=382.5 f3=IDLE/226/a0/c0 w=0.0000 dx=702.5 f4=IDLE/226/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=230 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/5/a0/c0 w=0.0833 dx=32.5 f2=IDLE/227/a0/c0 w=0.0000 dx=382.5 f3=IDLE/227/a0/c0 w=0.0000 dx=702.5 f4=IDLE/227/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=231 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/6/a0/c0 w=0.0972 dx=32.5 f2=IDLE/228/a0/c0 w=0.0000 dx=382.5 f3=IDLE/228/a0/c0 w=0.0000 dx=702.5 f4=IDLE/228/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=232 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/7/a0/c0 w=0.1111 dx=32.5 f2=IDLE/229/a0/c0 w=0.0000 dx=382.5 f3=IDLE/229/a0/c0 w=0.0000 dx=702.5 f4=IDLE/229/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=233 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/8/a0/c0 w=0.1250 dx=32.5 f2=IDLE/230/a0/c0 w=0.0000 dx=382.5 f3=IDLE/230/a0/c0 w=0.0000 dx=702.5 f4=IDLE/230/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=234 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/9/a0/c0 w=0.1389 dx=32.5 f2=IDLE/231/a0/c0 w=0.0000 dx=382.5 f3=IDLE/231/a0/c0 w=0.0000 dx=702.5 f4=IDLE/231/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=235 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/10/a0/c0 w=0.1528 dx=32.5 f2=IDLE/232/a0/c0 w=0.0000 dx=382.5 f3=IDLE/232/a0/c0 w=0.0000 dx=702.5 f4=IDLE/232/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=236 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/11/a0/c0 w=0.1667 dx=32.5 f2=IDLE/233/a0/c0 w=0.0000 dx=382.5 f3=IDLE/233/a0/c0 w=0.0000 dx=702.5 f4=IDLE/233/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=237 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/12/a0/c0 w=0.1806 dx=32.5 f2=IDLE/234/a0/c0 w=0.0000 dx=382.5 f3=IDLE/234/a0/c0 w=0.0000 dx=702.5 f4=IDLE/234/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=238 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/13/a0/c0 w=0.1944 dx=32.5 f2=IDLE/235/a0/c0 w=0.0000 dx=382.5 f3=IDLE/235/a0/c0 w=0.0000 dx=702.5 f4=IDLE/235/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=239 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/14/a0/c0 w=0.2083 dx=32.5 f2=IDLE/236/a0/c0 w=0.0000 dx=382.5 f3=IDLE/236/a0/c0 w=0.0000 dx=702.5 f4=IDLE/236/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=240 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/15/a0/c0 w=0.2222 dx=32.5 f2=IDLE/237/a0/c0 w=0.0000 dx=382.5 f3=IDLE/237/a0/c0 w=0.0000 dx=702.5 f4=IDLE/237/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=241 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/16/a0/c0 w=0.2361 dx=32.5 f2=IDLE/238/a0/c0 w=0.0000 dx=382.5 f3=IDLE/238/a0/c0 w=0.0000 dx=702.5 f4=IDLE/238/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=242 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/17/a0/c0 w=0.2500 dx=32.5 f2=IDLE/239/a0/c0 w=0.0000 dx=382.5 f3=IDLE/239/a0/c0 w=0.0000 dx=702.5 f4=IDLE/239/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=243 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/18/a0/c0 w=0.2639 dx=32.5 f2=IDLE/240/a0/c0 w=0.0000 dx=382.5 f3=IDLE/240/a0/c0 w=0.0000 dx=702.5 f4=IDLE/240/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=244 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/19/a0/c0 w=0.2778 dx=32.5 f2=IDLE/241/a0/c0 w=0.0000 dx=382.5 f3=IDLE/241/a0/c0 w=0.0000 dx=702.5 f4=IDLE/241/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=245 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/20/a0/c0 w=0.2917 dx=32.5 f2=IDLE/242/a0/c0 w=0.0000 dx=382.5 f3=IDLE/242/a0/c0 w=0.0000 dx=702.5 f4=IDLE/242/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=246 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/21/a0/c0 w=0.3056 dx=32.5 f2=IDLE/243/a0/c0 w=0.0000 dx=382.5 f3=IDLE/243/a0/c0 w=0.0000 dx=702.5 f4=IDLE/243/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=247 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/22/a0/c0 w=0.3194 dx=32.5 f2=IDLE/244/a0/c0 w=0.0000 dx=382.5 f3=IDLE/244/a0/c0 w=0.0000 dx=702.5 f4=IDLE/244/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=248 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/23/a0/c0 w=0.3333 dx=32.5 f2=IDLE/245/a0/c0 w=0.0000 dx=382.5 f3=IDLE/245/a0/c0 w=0.0000 dx=702.5 f4=IDLE/245/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=249 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/24/a0/c0 w=0.3472 dx=32.5 f2=IDLE/246/a0/c0 w=0.0000 dx=382.5 f3=IDLE/246/a0/c0 w=0.0000 dx=702.5 f4=IDLE/246/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=250 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/25/a0/c0 w=0.3611 dx=32.5 f2=IDLE/247/a0/c0 w=0.0000 dx=382.5 f3=IDLE/247/a0/c0 w=0.0000 dx=702.5 f4=IDLE/247/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=251 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/26/a0/c0 w=0.3750 dx=32.5 f2=IDLE/248/a0/c0 w=0.0000 dx=382.5 f3=IDLE/248/a0/c0 w=0.0000 dx=702.5 f4=IDLE/248/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=252 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/27/a0/c0 w=0.3889 dx=32.5 f2=IDLE/249/a0/c0 w=0.0000 dx=382.5 f3=IDLE/249/a0/c0 w=0.0000 dx=702.5 f4=IDLE/249/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=253 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/28/a0/c0 w=0.4028 dx=32.5 f2=IDLE/250/a0/c0 w=0.0000 dx=382.5 f3=IDLE/250/a0/c0 w=0.0000 dx=702.5 f4=IDLE/250/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=254 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/29/a0/c0 w=0.4167 dx=32.5 f2=IDLE/251/a0/c0 w=0.0000 dx=382.5 f3=IDLE/251/a0/c0 w=0.0000 dx=702.5 f4=IDLE/251/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=255 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/30/a0/c0 w=0.4306 dx=32.5 f2=IDLE/252/a0/c0 w=0.0000 dx=382.5 f3=IDLE/252/a0/c0 w=0.0000 dx=702.5 f4=IDLE/252/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=256 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/31/a0/c0 w=0.4444 dx=32.5 f2=IDLE/253/a0/c0 w=0.0000 dx=382.5 f3=IDLE/253/a0/c0 w=0.0000 dx=702.5 f4=IDLE/253/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=257 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/32/a0/c0 w=0.4583 dx=32.5 f2=IDLE/254/a0/c0 w=0.0000 dx=382.5 f3=IDLE/254/a0/c0 w=0.0000 dx=702.5 f4=IDLE/254/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=258 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/33/a0/c0 w=0.4722 dx=32.5 f2=IDLE/255/a0/c0 w=0.0000 dx=382.5 f3=IDLE/255/a0/c0 w=0.0000 dx=702.5 f4=IDLE/255/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=259 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/34/a0/c0 w=0.4861 dx=32.5 f2=IDLE/256/a0/c0 w=0.0000 dx=382.5 f3=IDLE/256/a0/c0 w=0.0000 dx=702.5 f4=IDLE/256/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=260 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/35/a0/c0 w=0.5000 dx=32.5 f2=IDLE/257/a0/c0 w=0.0000 dx=382.5 f3=IDLE/257/a0/c0 w=0.0000 dx=702.5 f4=IDLE/257/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=261 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/36/a0/c0 w=0.5139 dx=32.5 f2=IDLE/258/a0/c0 w=0.0000 dx=382.5 f3=IDLE/258/a0/c0 w=0.0000 dx=702.5 f4=IDLE/258/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=262 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/37/a0/c0 w=0.5278 dx=32.5 f2=IDLE/259/a0/c0 w=0.0000 dx=382.5 f3=IDLE/259/a0/c0 w=0.0000 dx=702.5 f4=IDLE/259/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=263 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/38/a0/c0 w=0.5417 dx=32.5 f2=IDLE/260/a0/c0 w=0.0000 dx=382.5 f3=IDLE/260/a0/c0 w=0.0000 dx=702.5 f4=IDLE/260/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=264 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/39/a0/c0 w=0.5556 dx=32.5 f2=IDLE/261/a0/c0 w=0.0000 dx=382.5 f3=IDLE/261/a0/c0 w=0.0000 dx=702.5 f4=IDLE/261/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=265 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/40/a0/c0 w=0.5694 dx=32.5 f2=IDLE/262/a0/c0 w=0.0000 dx=382.5 f3=IDLE/262/a0/c0 w=0.0000 dx=702.5 f4=IDLE/262/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=266 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/41/a0/c0 w=0.5833 dx=32.5 f2=IDLE/263/a0/c0 w=0.0000 dx=382.5 f3=IDLE/263/a0/c0 w=0.0000 dx=702.5 f4=IDLE/263/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=267 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/42/a0/c0 w=0.5972 dx=32.5 f2=IDLE/264/a0/c0 w=0.0000 dx=382.5 f3=IDLE/264/a0/c0 w=0.0000 dx=702.5 f4=IDLE/264/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=268 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/43/a0/c0 w=0.6111 dx=32.5 f2=IDLE/265/a0/c0 w=0.0000 dx=382.5 f3=IDLE/265/a0/c0 w=0.0000 dx=702.5 f4=IDLE/265/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=269 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/44/a0/c0 w=0.6250 dx=32.5 f2=IDLE/266/a0/c0 w=0.0000 dx=382.5 f3=IDLE/266/a0/c0 w=0.0000 dx=702.5 f4=IDLE/266/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=270 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/45/a0/c0 w=0.6389 dx=32.5 f2=IDLE/267/a0/c0 w=0.0000 dx=382.5 f3=IDLE/267/a0/c0 w=0.0000 dx=702.5 f4=IDLE/267/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=271 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/46/a0/c0 w=0.6528 dx=32.5 f2=IDLE/268/a0/c0 w=0.0000 dx=382.5 f3=IDLE/268/a0/c0 w=0.0000 dx=702.5 f4=IDLE/268/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=272 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/47/a0/c0 w=0.6667 dx=32.5 f2=IDLE/269/a0/c0 w=0.0000 dx=382.5 f3=IDLE/269/a0/c0 w=0.0000 dx=702.5 f4=IDLE/269/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=273 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/48/a0/c0 w=0.6806 dx=32.5 f2=IDLE/270/a0/c0 w=0.0000 dx=382.5 f3=IDLE/270/a0/c0 w=0.0000 dx=702.5 f4=IDLE/270/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=274 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/49/a0/c0 w=0.6944 dx=32.5 f2=IDLE/271/a0/c0 w=0.0000 dx=382.5 f3=IDLE/271/a0/c0 w=0.0000 dx=702.5 f4=IDLE/271/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=275 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/50/a0/c0 w=0.7083 dx=32.5 f2=IDLE/272/a0/c0 w=0.0000 dx=382.5 f3=IDLE/272/a0/c0 w=0.0000 dx=702.5 f4=IDLE/272/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=276 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/51/a0/c0 w=0.7222 dx=32.5 f2=IDLE/273/a0/c0 w=0.0000 dx=382.5 f3=IDLE/273/a0/c0 w=0.0000 dx=702.5 f4=IDLE/273/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=277 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/52/a0/c0 w=0.7361 dx=32.5 f2=IDLE/274/a0/c0 w=0.0000 dx=382.5 f3=IDLE/274/a0/c0 w=0.0000 dx=702.5 f4=IDLE/274/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=278 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/53/a0/c0 w=0.7500 dx=32.5 f2=IDLE/275/a0/c0 w=0.0000 dx=382.5 f3=IDLE/275/a0/c0 w=0.0000 dx=702.5 f4=IDLE/275/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=279 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/54/a0/c0 w=0.7639 dx=32.5 f2=IDLE/276/a0/c0 w=0.0000 dx=382.5 f3=IDLE/276/a0/c0 w=0.0000 dx=702.5 f4=IDLE/276/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=280 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/55/a0/c0 w=0.7778 dx=32.5 f2=IDLE/277/a0/c0 w=0.0000 dx=382.5 f3=IDLE/277/a0/c0 w=0.0000 dx=702.5 f4=IDLE/277/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=281 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/56/a0/c0 w=0.7917 dx=32.5 f2=IDLE/278/a0/c0 w=0.0000 dx=382.5 f3=IDLE/278/a0/c0 w=0.0000 dx=702.5 f4=IDLE/278/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=282 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/57/a0/c0 w=0.8056 dx=32.5 f2=IDLE/279/a0/c0 w=0.0000 dx=382.5 f3=IDLE/279/a0/c0 w=0.0000 dx=702.5 f4=IDLE/279/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=283 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/58/a0/c0 w=0.8194 dx=32.5 f2=IDLE/280/a0/c0 w=0.0000 dx=382.5 f3=IDLE/280/a0/c0 w=0.0000 dx=702.5 f4=IDLE/280/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=284 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/59/a0/c0 w=0.8333 dx=32.5 f2=IDLE/281/a0/c0 w=0.0000 dx=382.5 f3=IDLE/281/a0/c0 w=0.0000 dx=702.5 f4=IDLE/281/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=285 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/60/a0/c0 w=0.8472 dx=32.5 f2=IDLE/282/a0/c0 w=0.0000 dx=382.5 f3=IDLE/282/a0/c0 w=0.0000 dx=702.5 f4=IDLE/282/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=286 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/61/a0/c0 w=0.8611 dx=32.5 f2=IDLE/283/a0/c0 w=0.0000 dx=382.5 f3=IDLE/283/a0/c0 w=0.0000 dx=702.5 f4=IDLE/283/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=287 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/62/a0/c0 w=0.8750 dx=32.5 f2=IDLE/284/a0/c0 w=0.0000 dx=382.5 f3=IDLE/284/a0/c0 w=0.0000 dx=702.5 f4=IDLE/284/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=288 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/63/a0/c0 w=0.8889 dx=32.5 f2=IDLE/285/a0/c0 w=0.0000 dx=382.5 f3=IDLE/285/a0/c0 w=0.0000 dx=702.5 f4=IDLE/285/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=289 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/64/a0/c0 w=0.9028 dx=32.5 f2=IDLE/286/a0/c0 w=0.0000 dx=382.5 f3=IDLE/286/a0/c0 w=0.0000 dx=702.5 f4=IDLE/286/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=290 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/65/a0/c0 w=0.9167 dx=32.5 f2=IDLE/287/a0/c0 w=0.0000 dx=382.5 f3=IDLE/287/a0/c0 w=0.0000 dx=702.5 f4=IDLE/287/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=291 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/66/a0/c0 w=0.9306 dx=32.5 f2=IDLE/288/a0/c0 w=0.0000 dx=382.5 f3=IDLE/288/a0/c0 w=0.0000 dx=702.5 f4=IDLE/288/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=292 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/67/a0/c0 w=0.9444 dx=32.5 f2=IDLE/289/a0/c0 w=0.0000 dx=382.5 f3=IDLE/289/a0/c0 w=0.0000 dx=702.5 f4=IDLE/289/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=293 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/68/a0/c0 w=0.9583 dx=32.5 f2=IDLE/290/a0/c0 w=0.0000 dx=382.5 f3=IDLE/290/a0/c0 w=0.0000 dx=702.5 f4=IDLE/290/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=294 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/69/a0/c0 w=0.9722 dx=32.5 f2=IDLE/291/a0/c0 w=0.0000 dx=382.5 f3=IDLE/291/a0/c0 w=0.0000 dx=702.5 f4=IDLE/291/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=295 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/70/a0/c0 w=0.9861 dx=32.5 f2=IDLE/292/a0/c0 w=0.0000 dx=382.5 f3=IDLE/292/a0/c0 w=0.0000 dx=702.5 f4=IDLE/292/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=296 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=TELEGRAPH/71/a0/c0 w=1.0000 dx=32.5 f2=IDLE/293/a0/c0 w=0.0000 dx=382.5 f3=IDLE/293/a0/c0 w=0.0000 dx=702.5 f4=IDLE/293/a0/c0 w=0.0000 dx=1052.4
+EVENT two-attacks tick=297 fork=1 name=down
+TICK two-attacks t=297 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/0/a0/c0 w=0.0000 dx=32.5 f2=IDLE/294/a0/c0 w=0.0000 dx=382.5 f3=IDLE/294/a0/c0 w=0.0000 dx=702.5 f4=IDLE/294/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=298 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/1/a0/c0 w=0.0000 dx=32.5 f2=IDLE/295/a0/c0 w=0.0000 dx=382.5 f3=IDLE/295/a0/c0 w=0.0000 dx=702.5 f4=IDLE/295/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=299 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/2/a0/c0 w=0.0000 dx=32.5 f2=IDLE/296/a0/c0 w=0.0000 dx=382.5 f3=IDLE/296/a0/c0 w=0.0000 dx=702.5 f4=IDLE/296/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=300 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/3/a0/c0 w=0.0000 dx=32.5 f2=IDLE/297/a0/c0 w=0.0000 dx=382.5 f3=IDLE/297/a0/c0 w=0.0000 dx=702.5 f4=IDLE/297/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=301 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/4/a0/c0 w=0.0000 dx=32.5 f2=IDLE/298/a0/c0 w=0.0000 dx=382.5 f3=IDLE/298/a0/c0 w=0.0000 dx=702.5 f4=IDLE/298/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=302 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/5/a0/c0 w=0.0000 dx=32.5 f2=IDLE/299/a0/c0 w=0.0000 dx=382.5 f3=IDLE/299/a0/c0 w=0.0000 dx=702.5 f4=IDLE/299/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=303 st=PLAYING x=577.51 y=497.88 floor=true cp=1 | f1=STAB/6/a0/c0 w=0.0000 dx=32.5 f2=IDLE/300/a0/c0 w=0.0000 dx=382.5 f3=IDLE/300/a0/c0 w=0.0000 dx=702.5 f4=IDLE/300/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=304 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/7/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/301/a0/c0 w=0.0000 dx=382.5 f3=IDLE/301/a0/c0 w=0.0000 dx=702.5 f4=IDLE/301/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=305 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/8/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/302/a0/c0 w=0.0000 dx=382.5 f3=IDLE/302/a0/c0 w=0.0000 dx=702.5 f4=IDLE/302/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=306 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/9/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/303/a0/c0 w=0.0000 dx=382.5 f3=IDLE/303/a0/c0 w=0.0000 dx=702.5 f4=IDLE/303/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=307 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/10/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/304/a0/c0 w=0.0000 dx=382.5 f3=IDLE/304/a0/c0 w=0.0000 dx=702.5 f4=IDLE/304/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=308 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/11/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/305/a0/c0 w=0.0000 dx=382.5 f3=IDLE/305/a0/c0 w=0.0000 dx=702.5 f4=IDLE/305/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=309 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/12/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/306/a0/c0 w=0.0000 dx=382.5 f3=IDLE/306/a0/c0 w=0.0000 dx=702.5 f4=IDLE/306/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=310 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/13/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/307/a0/c0 w=0.0000 dx=382.5 f3=IDLE/307/a0/c0 w=0.0000 dx=702.5 f4=IDLE/307/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=311 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/14/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/308/a0/c0 w=0.0000 dx=382.5 f3=IDLE/308/a0/c0 w=0.0000 dx=702.5 f4=IDLE/308/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=312 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/15/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/309/a0/c0 w=0.0000 dx=382.5 f3=IDLE/309/a0/c0 w=0.0000 dx=702.5 f4=IDLE/309/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=313 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/16/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/310/a0/c0 w=0.0000 dx=382.5 f3=IDLE/310/a0/c0 w=0.0000 dx=702.5 f4=IDLE/310/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=314 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/17/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/311/a0/c0 w=0.0000 dx=382.5 f3=IDLE/311/a0/c0 w=0.0000 dx=702.5 f4=IDLE/311/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=315 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/18/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/312/a0/c0 w=0.0000 dx=382.5 f3=IDLE/312/a0/c0 w=0.0000 dx=702.5 f4=IDLE/312/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=316 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/19/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/313/a0/c0 w=0.0000 dx=382.5 f3=IDLE/313/a0/c0 w=0.0000 dx=702.5 f4=IDLE/313/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=317 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/20/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/314/a0/c0 w=0.0000 dx=382.5 f3=IDLE/314/a0/c0 w=0.0000 dx=702.5 f4=IDLE/314/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=318 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/21/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/315/a0/c0 w=0.0000 dx=382.5 f3=IDLE/315/a0/c0 w=0.0000 dx=702.5 f4=IDLE/315/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=319 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/22/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/316/a0/c0 w=0.0000 dx=382.5 f3=IDLE/316/a0/c0 w=0.0000 dx=702.5 f4=IDLE/316/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=320 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/23/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/317/a0/c0 w=0.0000 dx=382.5 f3=IDLE/317/a0/c0 w=0.0000 dx=702.5 f4=IDLE/317/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=321 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=STAB/24/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/318/a0/c0 w=0.0000 dx=382.5 f3=IDLE/318/a0/c0 w=0.0000 dx=702.5 f4=IDLE/318/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=322 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/0/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/319/a0/c0 w=0.0000 dx=382.5 f3=IDLE/319/a0/c0 w=0.0000 dx=702.5 f4=IDLE/319/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=323 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/1/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/320/a0/c0 w=0.0000 dx=382.5 f3=IDLE/320/a0/c0 w=0.0000 dx=702.5 f4=IDLE/320/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=324 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/2/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/321/a0/c0 w=0.0000 dx=382.5 f3=IDLE/321/a0/c0 w=0.0000 dx=702.5 f4=IDLE/321/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=325 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/3/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/322/a0/c0 w=0.0000 dx=382.5 f3=IDLE/322/a0/c0 w=0.0000 dx=702.5 f4=IDLE/322/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=326 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/4/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/323/a0/c0 w=0.0000 dx=382.5 f3=IDLE/323/a0/c0 w=0.0000 dx=702.5 f4=IDLE/323/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=327 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/5/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/324/a0/c0 w=0.0000 dx=382.5 f3=IDLE/324/a0/c0 w=0.0000 dx=702.5 f4=IDLE/324/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=328 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/6/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/325/a0/c0 w=0.0000 dx=382.5 f3=IDLE/325/a0/c0 w=0.0000 dx=702.5 f4=IDLE/325/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=329 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/7/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/326/a0/c0 w=0.0000 dx=382.5 f3=IDLE/326/a0/c0 w=0.0000 dx=702.5 f4=IDLE/326/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=330 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/8/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/327/a0/c0 w=0.0000 dx=382.5 f3=IDLE/327/a0/c0 w=0.0000 dx=702.5 f4=IDLE/327/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=331 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/9/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/328/a0/c0 w=0.0000 dx=382.5 f3=IDLE/328/a0/c0 w=0.0000 dx=702.5 f4=IDLE/328/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=332 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/10/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/329/a0/c0 w=0.0000 dx=382.5 f3=IDLE/329/a0/c0 w=0.0000 dx=702.5 f4=IDLE/329/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=333 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/11/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/330/a0/c0 w=0.0000 dx=382.5 f3=IDLE/330/a0/c0 w=0.0000 dx=702.5 f4=IDLE/330/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=334 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/12/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/331/a0/c0 w=0.0000 dx=382.5 f3=IDLE/331/a0/c0 w=0.0000 dx=702.5 f4=IDLE/331/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=335 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/13/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/332/a0/c0 w=0.0000 dx=382.5 f3=IDLE/332/a0/c0 w=0.0000 dx=702.5 f4=IDLE/332/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=336 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/14/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/333/a0/c0 w=0.0000 dx=382.5 f3=IDLE/333/a0/c0 w=0.0000 dx=702.5 f4=IDLE/333/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=337 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/15/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/334/a0/c0 w=0.0000 dx=382.5 f3=IDLE/334/a0/c0 w=0.0000 dx=702.5 f4=IDLE/334/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=338 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=RETRACT/16/a0/c0/P w=0.0000 dx=32.5 f2=IDLE/335/a0/c0 w=0.0000 dx=382.5 f3=IDLE/335/a0/c0 w=0.0000 dx=702.5 f4=IDLE/335/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=339 st=SPLAT x=577.51 y=497.88 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=32.5 f2=IDLE/336/a0/c0 w=0.0000 dx=382.5 f3=IDLE/336/a0/c0 w=0.0000 dx=702.5 f4=IDLE/336/a0/c0 w=0.0000 dx=1052.4
+TICK two-attacks t=340 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/337/a0/c0 w=0.0000 dx=350.0 f3=IDLE/337/a0/c0 w=0.0000 dx=670.0 f4=IDLE/337/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=341 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/338/a0/c0 w=0.0000 dx=350.0 f3=IDLE/338/a0/c0 w=0.0000 dx=670.0 f4=IDLE/338/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=342 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/339/a0/c0 w=0.0000 dx=350.0 f3=IDLE/339/a0/c0 w=0.0000 dx=670.0 f4=IDLE/339/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=343 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/340/a0/c0 w=0.0000 dx=350.0 f3=IDLE/340/a0/c0 w=0.0000 dx=670.0 f4=IDLE/340/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=344 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/341/a0/c0 w=0.0000 dx=350.0 f3=IDLE/341/a0/c0 w=0.0000 dx=670.0 f4=IDLE/341/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=345 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/342/a0/c0 w=0.0000 dx=350.0 f3=IDLE/342/a0/c0 w=0.0000 dx=670.0 f4=IDLE/342/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=346 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/343/a0/c0 w=0.0000 dx=350.0 f3=IDLE/343/a0/c0 w=0.0000 dx=670.0 f4=IDLE/343/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=347 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/344/a0/c0 w=0.0000 dx=350.0 f3=IDLE/344/a0/c0 w=0.0000 dx=670.0 f4=IDLE/344/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=348 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/345/a0/c0 w=0.0000 dx=350.0 f3=IDLE/345/a0/c0 w=0.0000 dx=670.0 f4=IDLE/345/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=349 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/346/a0/c0 w=0.0000 dx=350.0 f3=IDLE/346/a0/c0 w=0.0000 dx=670.0 f4=IDLE/346/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=350 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/347/a0/c0 w=0.0000 dx=350.0 f3=IDLE/347/a0/c0 w=0.0000 dx=670.0 f4=IDLE/347/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=351 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/348/a0/c0 w=0.0000 dx=350.0 f3=IDLE/348/a0/c0 w=0.0000 dx=670.0 f4=IDLE/348/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=352 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/349/a0/c0 w=0.0000 dx=350.0 f3=IDLE/349/a0/c0 w=0.0000 dx=670.0 f4=IDLE/349/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=353 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/350/a0/c0 w=0.0000 dx=350.0 f3=IDLE/350/a0/c0 w=0.0000 dx=670.0 f4=IDLE/350/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=354 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/351/a0/c0 w=0.0000 dx=350.0 f3=IDLE/351/a0/c0 w=0.0000 dx=670.0 f4=IDLE/351/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=355 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/352/a0/c0 w=0.0000 dx=350.0 f3=IDLE/352/a0/c0 w=0.0000 dx=670.0 f4=IDLE/352/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=356 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/353/a0/c0 w=0.0000 dx=350.0 f3=IDLE/353/a0/c0 w=0.0000 dx=670.0 f4=IDLE/353/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=357 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/354/a0/c0 w=0.0000 dx=350.0 f3=IDLE/354/a0/c0 w=0.0000 dx=670.0 f4=IDLE/354/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=358 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/355/a0/c0 w=0.0000 dx=350.0 f3=IDLE/355/a0/c0 w=0.0000 dx=670.0 f4=IDLE/355/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=359 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/356/a0/c0 w=0.0000 dx=350.0 f3=IDLE/356/a0/c0 w=0.0000 dx=670.0 f4=IDLE/356/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=360 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/357/a0/c0 w=0.0000 dx=350.0 f3=IDLE/357/a0/c0 w=0.0000 dx=670.0 f4=IDLE/357/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=361 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/358/a0/c0 w=0.0000 dx=350.0 f3=IDLE/358/a0/c0 w=0.0000 dx=670.0 f4=IDLE/358/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=362 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/359/a0/c0 w=0.0000 dx=350.0 f3=IDLE/359/a0/c0 w=0.0000 dx=670.0 f4=IDLE/359/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=363 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/360/a0/c0 w=0.0000 dx=350.0 f3=IDLE/360/a0/c0 w=0.0000 dx=670.0 f4=IDLE/360/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=364 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/361/a0/c0 w=0.0000 dx=350.0 f3=IDLE/361/a0/c0 w=0.0000 dx=670.0 f4=IDLE/361/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=365 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/362/a0/c0 w=0.0000 dx=350.0 f3=IDLE/362/a0/c0 w=0.0000 dx=670.0 f4=IDLE/362/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=366 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/363/a0/c0 w=0.0000 dx=350.0 f3=IDLE/363/a0/c0 w=0.0000 dx=670.0 f4=IDLE/363/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=367 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/364/a0/c0 w=0.0000 dx=350.0 f3=IDLE/364/a0/c0 w=0.0000 dx=670.0 f4=IDLE/364/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=368 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/365/a0/c0 w=0.0000 dx=350.0 f3=IDLE/365/a0/c0 w=0.0000 dx=670.0 f4=IDLE/365/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=369 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/366/a0/c0 w=0.0000 dx=350.0 f3=IDLE/366/a0/c0 w=0.0000 dx=670.0 f4=IDLE/366/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=370 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/367/a0/c0 w=0.0000 dx=350.0 f3=IDLE/367/a0/c0 w=0.0000 dx=670.0 f4=IDLE/367/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=371 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/368/a0/c0 w=0.0000 dx=350.0 f3=IDLE/368/a0/c0 w=0.0000 dx=670.0 f4=IDLE/368/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=372 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/369/a0/c0 w=0.0000 dx=350.0 f3=IDLE/369/a0/c0 w=0.0000 dx=670.0 f4=IDLE/369/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=373 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/370/a0/c0 w=0.0000 dx=350.0 f3=IDLE/370/a0/c0 w=0.0000 dx=670.0 f4=IDLE/370/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=374 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/371/a0/c0 w=0.0000 dx=350.0 f3=IDLE/371/a0/c0 w=0.0000 dx=670.0 f4=IDLE/371/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=375 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/372/a0/c0 w=0.0000 dx=350.0 f3=IDLE/372/a0/c0 w=0.0000 dx=670.0 f4=IDLE/372/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=376 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/373/a0/c0 w=0.0000 dx=350.0 f3=IDLE/373/a0/c0 w=0.0000 dx=670.0 f4=IDLE/373/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=377 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/374/a0/c0 w=0.0000 dx=350.0 f3=IDLE/374/a0/c0 w=0.0000 dx=670.0 f4=IDLE/374/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=378 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/375/a0/c0 w=0.0000 dx=350.0 f3=IDLE/375/a0/c0 w=0.0000 dx=670.0 f4=IDLE/375/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=379 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/376/a0/c0 w=0.0000 dx=350.0 f3=IDLE/376/a0/c0 w=0.0000 dx=670.0 f4=IDLE/376/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=380 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/377/a0/c0 w=0.0000 dx=350.0 f3=IDLE/377/a0/c0 w=0.0000 dx=670.0 f4=IDLE/377/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=381 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=IDLE/378/a0/c0 w=0.0000 dx=350.0 f3=IDLE/378/a0/c0 w=0.0000 dx=670.0 f4=IDLE/378/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=382 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c47 w=0.0000 dx=0.0 f2=IDLE/379/a0/c0 w=0.0000 dx=350.0 f3=IDLE/379/a0/c0 w=0.0000 dx=670.0 f4=IDLE/379/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=383 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/1/a0/c46 w=0.0000 dx=0.0 f2=IDLE/380/a0/c0 w=0.0000 dx=350.0 f3=IDLE/380/a0/c0 w=0.0000 dx=670.0 f4=IDLE/380/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=384 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/2/a0/c45 w=0.0000 dx=0.0 f2=IDLE/381/a0/c0 w=0.0000 dx=350.0 f3=IDLE/381/a0/c0 w=0.0000 dx=670.0 f4=IDLE/381/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=385 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/3/a0/c44 w=0.0000 dx=0.0 f2=IDLE/382/a0/c0 w=0.0000 dx=350.0 f3=IDLE/382/a0/c0 w=0.0000 dx=670.0 f4=IDLE/382/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=386 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/4/a0/c43 w=0.0000 dx=0.0 f2=IDLE/383/a0/c0 w=0.0000 dx=350.0 f3=IDLE/383/a0/c0 w=0.0000 dx=670.0 f4=IDLE/383/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=387 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/5/a0/c42 w=0.0000 dx=0.0 f2=IDLE/384/a0/c0 w=0.0000 dx=350.0 f3=IDLE/384/a0/c0 w=0.0000 dx=670.0 f4=IDLE/384/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=388 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/6/a0/c41 w=0.0000 dx=0.0 f2=IDLE/385/a0/c0 w=0.0000 dx=350.0 f3=IDLE/385/a0/c0 w=0.0000 dx=670.0 f4=IDLE/385/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=389 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/7/a0/c40 w=0.0000 dx=0.0 f2=IDLE/386/a0/c0 w=0.0000 dx=350.0 f3=IDLE/386/a0/c0 w=0.0000 dx=670.0 f4=IDLE/386/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=390 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/8/a0/c39 w=0.0000 dx=0.0 f2=IDLE/387/a0/c0 w=0.0000 dx=350.0 f3=IDLE/387/a0/c0 w=0.0000 dx=670.0 f4=IDLE/387/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=391 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/9/a0/c38 w=0.0000 dx=0.0 f2=IDLE/388/a0/c0 w=0.0000 dx=350.0 f3=IDLE/388/a0/c0 w=0.0000 dx=670.0 f4=IDLE/388/a0/c0 w=0.0000 dx=1020.0
+TICK two-attacks t=392 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/10/a0/c37 w=0.0000 dx=0.0 f2=IDLE/389/a0/c0 w=0.0000 dx=350.0 f3=IDLE/389/a0/c0 w=0.0000 dx=670.0 f4=IDLE/389/a0/c0 w=0.0000 dx=1020.0
+PASS R6-L2-two-attacks-fork1-shadow-once-per-attack-on-telegraph-start: shadow events on [58, 225]; Telegraph first sampled on [58, 225]; warning there = 1/72: true
+PASS R6-L2-two-attacks-fork1-down-once-per-attack-on-stab-start: down events on [130, 297]; Stab first sampled on [130, 297]
+PASS R6-L2-two-attacks-fork1-attacks-observed: attacks 2 (want 2)
+PASS R6-L2-two-attacks-fork1-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-two-attacks-fork1-sfx-warn-consistent-t130: down on 130 with the shadow on screen and plate 1 in [jelly_plate 0, +1]: announced true
+PASS R6-L2-two-attacks-fork1-sfx-warn-consistent-t297: down on 297 with the shadow on screen and plate 1 in [jelly_plate 1, +1]: announced true
+PASS R6-L2-two-attacks-fork2-shadow-once-per-attack-on-telegraph-start: shadow events on []; Telegraph first sampled on []; warning there = 1/72: true
+PASS R6-L2-two-attacks-fork2-down-once-per-attack-on-stab-start: down events on []; Stab first sampled on []
+PASS R6-L2-two-attacks-fork2-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-two-attacks-fork3-shadow-once-per-attack-on-telegraph-start: shadow events on []; Telegraph first sampled on []; warning there = 1/72: true
+PASS R6-L2-two-attacks-fork3-down-once-per-attack-on-stab-start: down events on []; Stab first sampled on []
+PASS R6-L2-two-attacks-fork3-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-two-attacks-fork4-shadow-once-per-attack-on-telegraph-start: shadow events on []; Telegraph first sampled on []; warning there = 1/72: true
+PASS R6-L2-two-attacks-fork4-down-once-per-attack-on-stab-start: down events on []; Stab first sampled on []
+PASS R6-L2-two-attacks-fork4-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+RUN splat-elsewhere start_tick=394 level=2
+TICK splat-elsewhere t=395 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+TICK splat-elsewhere t=396 st=INTRO x=260.00 y=497.96 floor=false cp=0 | f1=IDLE/0/a0/c0 w=0.0000 dx=350.0 f2=IDLE/0/a0/c0 w=0.0000 dx=700.0 f3=IDLE/0/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/0/a0/c0 w=0.0000 dx=1370.0
+INPUT splat-elsewhere tick=396 key=Enter pressed=true
+TICK splat-elsewhere t=397 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/1/a0/c0 w=0.0000 dx=350.0 f2=IDLE/1/a0/c0 w=0.0000 dx=700.0 f3=IDLE/1/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/1/a0/c0 w=0.0000 dx=1370.0
+TICK splat-elsewhere t=398 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/2/a0/c0 w=0.0000 dx=350.0 f2=IDLE/2/a0/c0 w=0.0000 dx=700.0 f3=IDLE/2/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/2/a0/c0 w=0.0000 dx=1370.0
+INPUT splat-elsewhere tick=398 key=Enter pressed=false
+TICK splat-elsewhere t=399 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/3/a0/c0 w=0.0000 dx=350.0 f2=IDLE/3/a0/c0 w=0.0000 dx=700.0 f3=IDLE/3/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/3/a0/c0 w=0.0000 dx=1370.0
+TICK splat-elsewhere t=400 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | f1=IDLE/4/a0/c0 w=0.0000 dx=350.0 f2=IDLE/4/a0/c0 w=0.0000 dx=700.0 f3=IDLE/4/a0/c0 w=0.0000 dx=1020.0 f4=IDLE/4/a0/c0 w=0.0000 dx=1370.0
+INPUT splat-elsewhere tick=400 key=D pressed=true
+TICK splat-elsewhere t=401 st=PLAYING x=260.71 y=497.88 floor=true cp=0 | f1=IDLE/5/a0/c0 w=0.0000 dx=349.3 f2=IDLE/5/a0/c0 w=0.0000 dx=699.3 f3=IDLE/5/a0/c0 w=0.0000 dx=1019.3 f4=IDLE/5/a0/c0 w=0.0000 dx=1369.2
+TICK splat-elsewhere t=402 st=PLAYING x=262.13 y=497.88 floor=true cp=0 | f1=IDLE/6/a0/c0 w=0.0000 dx=347.9 f2=IDLE/6/a0/c0 w=0.0000 dx=697.8 f3=IDLE/6/a0/c0 w=0.0000 dx=1017.8 f4=IDLE/6/a0/c0 w=0.0000 dx=1367.8
+TICK splat-elsewhere t=403 st=PLAYING x=264.26 y=497.88 floor=true cp=0 | f1=IDLE/7/a0/c0 w=0.0000 dx=345.7 f2=IDLE/7/a0/c0 w=0.0000 dx=695.7 f3=IDLE/7/a0/c0 w=0.0000 dx=1015.7 f4=IDLE/7/a0/c0 w=0.0000 dx=1365.7
+TICK splat-elsewhere t=404 st=PLAYING x=267.11 y=497.88 floor=true cp=0 | f1=IDLE/8/a0/c0 w=0.0000 dx=342.9 f2=IDLE/8/a0/c0 w=0.0000 dx=692.9 f3=IDLE/8/a0/c0 w=0.0000 dx=1012.9 f4=IDLE/8/a0/c0 w=0.0000 dx=1362.8
+TICK splat-elsewhere t=405 st=PLAYING x=270.66 y=497.88 floor=true cp=0 | f1=IDLE/9/a0/c0 w=0.0000 dx=339.3 f2=IDLE/9/a0/c0 w=0.0000 dx=689.3 f3=IDLE/9/a0/c0 w=0.0000 dx=1009.3 f4=IDLE/9/a0/c0 w=0.0000 dx=1359.3
+TICK splat-elsewhere t=406 st=PLAYING x=274.93 y=497.88 floor=true cp=0 | f1=IDLE/10/a0/c0 w=0.0000 dx=335.1 f2=IDLE/10/a0/c0 w=0.0000 dx=685.0 f3=IDLE/10/a0/c0 w=0.0000 dx=1005.0 f4=IDLE/10/a0/c0 w=0.0000 dx=1355.0
+TICK splat-elsewhere t=407 st=PLAYING x=279.91 y=497.88 floor=true cp=0 | f1=IDLE/11/a0/c0 w=0.0000 dx=330.1 f2=IDLE/11/a0/c0 w=0.0000 dx=680.1 f3=IDLE/11/a0/c0 w=0.0000 dx=1000.1 f4=IDLE/11/a0/c0 w=0.0000 dx=1350.0
+TICK splat-elsewhere t=408 st=PLAYING x=285.24 y=497.88 floor=true cp=0 | f1=IDLE/12/a0/c0 w=0.0000 dx=324.7 f2=IDLE/12/a0/c0 w=0.0000 dx=674.7 f3=IDLE/12/a0/c0 w=0.0000 dx=994.7 f4=IDLE/12/a0/c0 w=0.0000 dx=1344.7
+TICK splat-elsewhere t=409 st=PLAYING x=290.57 y=497.88 floor=true cp=0 | f1=IDLE/13/a0/c0 w=0.0000 dx=319.4 f2=IDLE/13/a0/c0 w=0.0000 dx=669.4 f3=IDLE/13/a0/c0 w=0.0000 dx=989.4 f4=IDLE/13/a0/c0 w=0.0000 dx=1339.4
+TICK splat-elsewhere t=410 st=PLAYING x=295.91 y=497.88 floor=true cp=0 | f1=IDLE/14/a0/c0 w=0.0000 dx=314.1 f2=IDLE/14/a0/c0 w=0.0000 dx=664.1 f3=IDLE/14/a0/c0 w=0.0000 dx=984.1 f4=IDLE/14/a0/c0 w=0.0000 dx=1334.0
+TICK splat-elsewhere t=411 st=PLAYING x=301.24 y=497.88 floor=true cp=0 | f1=IDLE/15/a0/c0 w=0.0000 dx=308.7 f2=IDLE/15/a0/c0 w=0.0000 dx=658.7 f3=IDLE/15/a0/c0 w=0.0000 dx=978.7 f4=IDLE/15/a0/c0 w=0.0000 dx=1328.7
+TICK splat-elsewhere t=412 st=PLAYING x=306.57 y=497.88 floor=true cp=0 | f1=IDLE/16/a0/c0 w=0.0000 dx=303.4 f2=IDLE/16/a0/c0 w=0.0000 dx=653.4 f3=IDLE/16/a0/c0 w=0.0000 dx=973.4 f4=IDLE/16/a0/c0 w=0.0000 dx=1323.4
+TICK splat-elsewhere t=413 st=PLAYING x=311.91 y=497.88 floor=true cp=0 | f1=IDLE/17/a0/c0 w=0.0000 dx=298.1 f2=IDLE/17/a0/c0 w=0.0000 dx=648.1 f3=IDLE/17/a0/c0 w=0.0000 dx=968.1 f4=IDLE/17/a0/c0 w=0.0000 dx=1318.0
+TICK splat-elsewhere t=414 st=PLAYING x=317.24 y=497.88 floor=true cp=0 | f1=IDLE/18/a0/c0 w=0.0000 dx=292.7 f2=IDLE/18/a0/c0 w=0.0000 dx=642.7 f3=IDLE/18/a0/c0 w=0.0000 dx=962.7 f4=IDLE/18/a0/c0 w=0.0000 dx=1312.7
+TICK splat-elsewhere t=415 st=PLAYING x=322.57 y=497.88 floor=true cp=0 | f1=IDLE/19/a0/c0 w=0.0000 dx=287.4 f2=IDLE/19/a0/c0 w=0.0000 dx=637.4 f3=IDLE/19/a0/c0 w=0.0000 dx=957.4 f4=IDLE/19/a0/c0 w=0.0000 dx=1307.4
+TICK splat-elsewhere t=416 st=PLAYING x=327.91 y=497.88 floor=true cp=0 | f1=IDLE/20/a0/c0 w=0.0000 dx=282.1 f2=IDLE/20/a0/c0 w=0.0000 dx=632.1 f3=IDLE/20/a0/c0 w=0.0000 dx=952.1 f4=IDLE/20/a0/c0 w=0.0000 dx=1302.0
+TICK splat-elsewhere t=417 st=PLAYING x=333.24 y=497.88 floor=true cp=0 | f1=IDLE/21/a0/c0 w=0.0000 dx=276.7 f2=IDLE/21/a0/c0 w=0.0000 dx=626.7 f3=IDLE/21/a0/c0 w=0.0000 dx=946.7 f4=IDLE/21/a0/c0 w=0.0000 dx=1296.7
+TICK splat-elsewhere t=418 st=PLAYING x=338.57 y=497.88 floor=true cp=0 | f1=IDLE/22/a0/c0 w=0.0000 dx=271.4 f2=IDLE/22/a0/c0 w=0.0000 dx=621.4 f3=IDLE/22/a0/c0 w=0.0000 dx=941.4 f4=IDLE/22/a0/c0 w=0.0000 dx=1291.4
+INPUT splat-elsewhere tick=418 key=Space pressed=true
+TICK splat-elsewhere t=419 st=PLAYING x=343.91 y=487.21 floor=false cp=0 | f1=IDLE/23/a0/c0 w=0.0000 dx=266.1 f2=IDLE/23/a0/c0 w=0.0000 dx=616.1 f3=IDLE/23/a0/c0 w=0.0000 dx=936.1 f4=IDLE/23/a0/c0 w=0.0000 dx=1286.0
+TICK splat-elsewhere t=420 st=PLAYING x=349.24 y=477.08 floor=false cp=0 | f1=IDLE/24/a0/c0 w=0.0000 dx=260.7 f2=IDLE/24/a0/c0 w=0.0000 dx=610.7 f3=IDLE/24/a0/c0 w=0.0000 dx=930.7 f4=IDLE/24/a0/c0 w=0.0000 dx=1280.7
+INPUT splat-elsewhere tick=420 key=Space pressed=false
+TICK splat-elsewhere t=421 st=PLAYING x=354.57 y=467.48 floor=false cp=0 | f1=IDLE/25/a0/c0 w=0.0000 dx=255.4 f2=IDLE/25/a0/c0 w=0.0000 dx=605.4 f3=IDLE/25/a0/c0 w=0.0000 dx=925.4 f4=IDLE/25/a0/c0 w=0.0000 dx=1275.4
+TICK splat-elsewhere t=422 st=PLAYING x=359.91 y=458.41 floor=false cp=0 | f1=IDLE/26/a0/c0 w=0.0000 dx=250.1 f2=IDLE/26/a0/c0 w=0.0000 dx=600.1 f3=IDLE/26/a0/c0 w=0.0000 dx=920.1 f4=IDLE/26/a0/c0 w=0.0000 dx=1270.0
+TICK splat-elsewhere t=423 st=PLAYING x=365.24 y=449.88 floor=false cp=0 | f1=IDLE/27/a0/c0 w=0.0000 dx=244.7 f2=IDLE/27/a0/c0 w=0.0000 dx=594.7 f3=IDLE/27/a0/c0 w=0.0000 dx=914.7 f4=IDLE/27/a0/c0 w=0.0000 dx=1264.7
+TICK splat-elsewhere t=424 st=PLAYING x=370.57 y=441.88 floor=false cp=0 | f1=IDLE/28/a0/c0 w=0.0000 dx=239.4 f2=IDLE/28/a0/c0 w=0.0000 dx=589.4 f3=IDLE/28/a0/c0 w=0.0000 dx=909.4 f4=IDLE/28/a0/c0 w=0.0000 dx=1259.4
+TICK splat-elsewhere t=425 st=PLAYING x=375.91 y=434.41 floor=false cp=0 | f1=IDLE/29/a0/c0 w=0.0000 dx=234.1 f2=IDLE/29/a0/c0 w=0.0000 dx=584.1 f3=IDLE/29/a0/c0 w=0.0000 dx=904.1 f4=IDLE/29/a0/c0 w=0.0000 dx=1254.0
+TICK splat-elsewhere t=426 st=PLAYING x=381.24 y=427.48 floor=false cp=0 | f1=IDLE/30/a0/c0 w=0.0000 dx=228.7 f2=IDLE/30/a0/c0 w=0.0000 dx=578.7 f3=IDLE/30/a0/c0 w=0.0000 dx=898.7 f4=IDLE/30/a0/c0 w=0.0000 dx=1248.7
+TICK splat-elsewhere t=427 st=PLAYING x=386.57 y=421.08 floor=false cp=0 | f1=IDLE/31/a0/c0 w=0.0000 dx=223.4 f2=IDLE/31/a0/c0 w=0.0000 dx=573.4 f3=IDLE/31/a0/c0 w=0.0000 dx=893.4 f4=IDLE/31/a0/c0 w=0.0000 dx=1243.4
+TICK splat-elsewhere t=428 st=PLAYING x=391.91 y=415.21 floor=false cp=0 | f1=TRACK/0/a0/c0 w=0.0000 dx=218.1 f2=IDLE/32/a0/c0 w=0.0000 dx=568.1 f3=IDLE/32/a0/c0 w=0.0000 dx=888.1 f4=IDLE/32/a0/c0 w=0.0000 dx=1238.0
+TICK splat-elsewhere t=429 st=PLAYING x=397.24 y=409.88 floor=false cp=0 | f1=TRACK/1/a0/c0 w=0.0000 dx=212.7 f2=IDLE/33/a0/c0 w=0.0000 dx=562.7 f3=IDLE/33/a0/c0 w=0.0000 dx=882.7 f4=IDLE/33/a0/c0 w=0.0000 dx=1232.7
+TICK splat-elsewhere t=430 st=PLAYING x=402.57 y=405.08 floor=false cp=0 | f1=TRACK/2/a0/c0 w=0.0000 dx=207.4 f2=IDLE/34/a0/c0 w=0.0000 dx=557.4 f3=IDLE/34/a0/c0 w=0.0000 dx=877.4 f4=IDLE/34/a0/c0 w=0.0000 dx=1227.4
+TICK splat-elsewhere t=431 st=PLAYING x=407.91 y=400.81 floor=false cp=0 | f1=TRACK/3/a0/c0 w=0.0000 dx=202.1 f2=IDLE/35/a0/c0 w=0.0000 dx=552.1 f3=IDLE/35/a0/c0 w=0.0000 dx=872.1 f4=IDLE/35/a0/c0 w=0.0000 dx=1222.0
+TICK splat-elsewhere t=432 st=PLAYING x=413.24 y=397.08 floor=false cp=0 | f1=TRACK/4/a0/c0 w=0.0000 dx=196.7 f2=IDLE/36/a0/c0 w=0.0000 dx=546.7 f3=IDLE/36/a0/c0 w=0.0000 dx=866.7 f4=IDLE/36/a0/c0 w=0.0000 dx=1216.7
+TICK splat-elsewhere t=433 st=PLAYING x=418.57 y=393.88 floor=false cp=0 | f1=TRACK/5/a0/c0 w=0.0000 dx=191.4 f2=IDLE/37/a0/c0 w=0.0000 dx=541.4 f3=IDLE/37/a0/c0 w=0.0000 dx=861.4 f4=IDLE/37/a0/c0 w=0.0000 dx=1211.4
+TICK splat-elsewhere t=434 st=PLAYING x=423.91 y=391.21 floor=false cp=0 | f1=TRACK/6/a0/c0 w=0.0000 dx=186.1 f2=IDLE/38/a0/c0 w=0.0000 dx=536.1 f3=IDLE/38/a0/c0 w=0.0000 dx=856.1 f4=IDLE/38/a0/c0 w=0.0000 dx=1206.0
+TICK splat-elsewhere t=435 st=PLAYING x=429.24 y=389.08 floor=false cp=0 | f1=TRACK/7/a0/c0 w=0.0000 dx=180.7 f2=IDLE/39/a0/c0 w=0.0000 dx=530.7 f3=IDLE/39/a0/c0 w=0.0000 dx=850.7 f4=IDLE/39/a0/c0 w=0.0000 dx=1200.7
+TICK splat-elsewhere t=436 st=PLAYING x=434.57 y=387.48 floor=false cp=0 | f1=TRACK/8/a0/c0 w=0.0000 dx=175.4 f2=IDLE/40/a0/c0 w=0.0000 dx=525.4 f3=IDLE/40/a0/c0 w=0.0000 dx=845.4 f4=IDLE/40/a0/c0 w=0.0000 dx=1195.4
+TICK splat-elsewhere t=437 st=PLAYING x=439.91 y=386.41 floor=false cp=0 | f1=TRACK/9/a0/c0 w=0.0000 dx=170.1 f2=IDLE/41/a0/c0 w=0.0000 dx=520.1 f3=IDLE/41/a0/c0 w=0.0000 dx=840.1 f4=IDLE/41/a0/c0 w=0.0000 dx=1190.0
+TICK splat-elsewhere t=438 st=PLAYING x=445.24 y=385.88 floor=false cp=0 | f1=TRACK/10/a0/c0 w=0.0000 dx=164.7 f2=IDLE/42/a0/c0 w=0.0000 dx=514.7 f3=IDLE/42/a0/c0 w=0.0000 dx=834.7 f4=IDLE/42/a0/c0 w=0.0000 dx=1184.7
+TICK splat-elsewhere t=439 st=PLAYING x=450.57 y=385.88 floor=false cp=0 | f1=TRACK/11/a0/c0 w=0.0000 dx=159.4 f2=IDLE/43/a0/c0 w=0.0000 dx=509.4 f3=IDLE/43/a0/c0 w=0.0000 dx=829.4 f4=IDLE/43/a0/c0 w=0.0000 dx=1179.4
+TICK splat-elsewhere t=440 st=PLAYING x=455.91 y=386.41 floor=false cp=0 | f1=TRACK/12/a0/c0 w=0.0000 dx=154.1 f2=IDLE/44/a0/c0 w=0.0000 dx=504.1 f3=IDLE/44/a0/c0 w=0.0000 dx=824.1 f4=IDLE/44/a0/c0 w=0.0000 dx=1174.0
+TICK splat-elsewhere t=441 st=PLAYING x=461.24 y=387.48 floor=false cp=0 | f1=TRACK/13/a0/c0 w=0.0000 dx=148.7 f2=IDLE/45/a0/c0 w=0.0000 dx=498.7 f3=IDLE/45/a0/c0 w=0.0000 dx=818.7 f4=IDLE/45/a0/c0 w=0.0000 dx=1168.7
+TICK splat-elsewhere t=442 st=PLAYING x=466.57 y=389.08 floor=false cp=0 | f1=TRACK/14/a0/c0 w=0.0000 dx=143.4 f2=IDLE/46/a0/c0 w=0.0000 dx=493.4 f3=IDLE/46/a0/c0 w=0.0000 dx=813.4 f4=IDLE/46/a0/c0 w=0.0000 dx=1163.4
+TICK splat-elsewhere t=443 st=PLAYING x=471.91 y=391.21 floor=false cp=0 | f1=TRACK/15/a0/c0 w=0.0000 dx=138.1 f2=IDLE/47/a0/c0 w=0.0000 dx=488.1 f3=IDLE/47/a0/c0 w=0.0000 dx=808.1 f4=IDLE/47/a0/c0 w=0.0000 dx=1158.0
+TICK splat-elsewhere t=444 st=PLAYING x=477.24 y=393.88 floor=false cp=0 | f1=TRACK/16/a0/c0 w=0.0000 dx=132.7 f2=IDLE/48/a0/c0 w=0.0000 dx=482.7 f3=IDLE/48/a0/c0 w=0.0000 dx=802.7 f4=IDLE/48/a0/c0 w=0.0000 dx=1152.7
+TICK splat-elsewhere t=445 st=PLAYING x=482.57 y=397.08 floor=false cp=0 | f1=TRACK/17/a0/c0 w=0.0000 dx=127.4 f2=IDLE/49/a0/c0 w=0.0000 dx=477.4 f3=IDLE/49/a0/c0 w=0.0000 dx=797.4 f4=IDLE/49/a0/c0 w=0.0000 dx=1147.4
+TICK splat-elsewhere t=446 st=PLAYING x=487.91 y=400.81 floor=false cp=0 | f1=TRACK/18/a1/c0 w=0.0000 dx=122.1 f2=IDLE/50/a0/c0 w=0.0000 dx=472.1 f3=IDLE/50/a0/c0 w=0.0000 dx=792.1 f4=IDLE/50/a0/c0 w=0.0000 dx=1142.0
+TICK splat-elsewhere t=447 st=PLAYING x=493.24 y=405.08 floor=false cp=0 | f1=TRACK/19/a2/c0 w=0.0000 dx=116.7 f2=IDLE/51/a0/c0 w=0.0000 dx=466.7 f3=IDLE/51/a0/c0 w=0.0000 dx=786.7 f4=IDLE/51/a0/c0 w=0.0000 dx=1136.7
+TICK splat-elsewhere t=448 st=PLAYING x=498.57 y=409.88 floor=false cp=0 | f1=TRACK/20/a3/c0 w=0.0000 dx=111.4 f2=IDLE/52/a0/c0 w=0.0000 dx=461.4 f3=IDLE/52/a0/c0 w=0.0000 dx=781.4 f4=IDLE/52/a0/c0 w=0.0000 dx=1131.4
+TICK splat-elsewhere t=449 st=PLAYING x=503.91 y=415.21 floor=false cp=0 | f1=TRACK/21/a4/c0 w=0.0000 dx=106.1 f2=IDLE/53/a0/c0 w=0.0000 dx=456.1 f3=IDLE/53/a0/c0 w=0.0000 dx=776.1 f4=IDLE/53/a0/c0 w=0.0000 dx=1126.0
+TICK splat-elsewhere t=450 st=PLAYING x=509.24 y=421.08 floor=false cp=0 | f1=TRACK/22/a5/c0 w=0.0000 dx=100.7 f2=IDLE/54/a0/c0 w=0.0000 dx=450.7 f3=IDLE/54/a0/c0 w=0.0000 dx=770.7 f4=IDLE/54/a0/c0 w=0.0000 dx=1120.7
+EVENT splat-elsewhere tick=451 fork=1 name=shadow
+TICK splat-elsewhere t=451 st=PLAYING x=514.57 y=427.48 floor=false cp=0 | f1=TELEGRAPH/0/a0/c0 w=0.0139 dx=95.4 f2=IDLE/55/a0/c0 w=0.0000 dx=445.4 f3=IDLE/55/a0/c0 w=0.0000 dx=765.4 f4=IDLE/55/a0/c0 w=0.0000 dx=1115.4
+TICK splat-elsewhere t=452 st=PLAYING x=519.91 y=434.41 floor=false cp=0 | f1=TELEGRAPH/1/a0/c0 w=0.0278 dx=90.1 f2=IDLE/56/a0/c0 w=0.0000 dx=440.1 f3=IDLE/56/a0/c0 w=0.0000 dx=760.1 f4=IDLE/56/a0/c0 w=0.0000 dx=1110.0
+TICK splat-elsewhere t=453 st=PLAYING x=525.24 y=441.88 floor=false cp=0 | f1=TELEGRAPH/2/a0/c0 w=0.0417 dx=84.7 f2=IDLE/57/a0/c0 w=0.0000 dx=434.7 f3=IDLE/57/a0/c0 w=0.0000 dx=754.7 f4=IDLE/57/a0/c0 w=0.0000 dx=1104.7
+TICK splat-elsewhere t=454 st=PLAYING x=530.57 y=449.88 floor=false cp=0 | f1=TELEGRAPH/3/a0/c0 w=0.0556 dx=79.4 f2=IDLE/58/a0/c0 w=0.0000 dx=429.4 f3=IDLE/58/a0/c0 w=0.0000 dx=749.4 f4=IDLE/58/a0/c0 w=0.0000 dx=1099.4
+TICK splat-elsewhere t=455 st=PLAYING x=535.91 y=458.41 floor=false cp=0 | f1=TELEGRAPH/4/a0/c0 w=0.0694 dx=74.1 f2=IDLE/59/a0/c0 w=0.0000 dx=424.1 f3=IDLE/59/a0/c0 w=0.0000 dx=744.1 f4=IDLE/59/a0/c0 w=0.0000 dx=1094.0
+TICK splat-elsewhere t=456 st=PLAYING x=541.24 y=467.48 floor=false cp=0 | f1=TELEGRAPH/5/a0/c0 w=0.0833 dx=68.7 f2=IDLE/60/a0/c0 w=0.0000 dx=418.7 f3=IDLE/60/a0/c0 w=0.0000 dx=738.7 f4=IDLE/60/a0/c0 w=0.0000 dx=1088.7
+TICK splat-elsewhere t=457 st=PLAYING x=546.57 y=477.08 floor=false cp=0 | f1=TELEGRAPH/6/a0/c0 w=0.0972 dx=63.4 f2=IDLE/61/a0/c0 w=0.0000 dx=413.4 f3=IDLE/61/a0/c0 w=0.0000 dx=733.4 f4=IDLE/61/a0/c0 w=0.0000 dx=1083.4
+TICK splat-elsewhere t=458 st=PLAYING x=551.91 y=487.21 floor=false cp=0 | f1=TELEGRAPH/7/a0/c0 w=0.1111 dx=58.1 f2=IDLE/62/a0/c0 w=0.0000 dx=408.1 f3=IDLE/62/a0/c0 w=0.0000 dx=728.1 f4=IDLE/62/a0/c0 w=0.0000 dx=1078.0
+TICK splat-elsewhere t=459 st=PLAYING x=557.24 y=497.88 floor=false cp=0 | f1=TELEGRAPH/8/a0/c0 w=0.1250 dx=52.7 f2=IDLE/63/a0/c0 w=0.0000 dx=402.7 f3=IDLE/63/a0/c0 w=0.0000 dx=722.7 f4=IDLE/63/a0/c0 w=0.0000 dx=1072.7
+TICK splat-elsewhere t=460 st=PLAYING x=562.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/9/a0/c0 w=0.1389 dx=47.4 f2=IDLE/64/a0/c0 w=0.0000 dx=397.4 f3=IDLE/64/a0/c0 w=0.0000 dx=717.4 f4=IDLE/64/a0/c0 w=0.0000 dx=1067.4
+TICK splat-elsewhere t=461 st=PLAYING x=567.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/10/a0/c0 w=0.1528 dx=42.1 f2=IDLE/65/a0/c0 w=0.0000 dx=392.1 f3=IDLE/65/a0/c0 w=0.0000 dx=712.1 f4=IDLE/65/a0/c0 w=0.0000 dx=1062.0
+TICK splat-elsewhere t=462 st=PLAYING x=573.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/11/a0/c0 w=0.1667 dx=36.7 f2=IDLE/66/a0/c0 w=0.0000 dx=386.7 f3=IDLE/66/a0/c0 w=0.0000 dx=706.7 f4=IDLE/66/a0/c0 w=0.0000 dx=1056.7
+TICK splat-elsewhere t=463 st=PLAYING x=578.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/12/a0/c0 w=0.1806 dx=31.4 f2=IDLE/67/a0/c0 w=0.0000 dx=381.4 f3=IDLE/67/a0/c0 w=0.0000 dx=701.4 f4=IDLE/67/a0/c0 w=0.0000 dx=1051.4
+TICK splat-elsewhere t=464 st=PLAYING x=583.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/13/a0/c0 w=0.1944 dx=26.1 f2=IDLE/68/a0/c0 w=0.0000 dx=376.1 f3=IDLE/68/a0/c0 w=0.0000 dx=696.1 f4=IDLE/68/a0/c0 w=0.0000 dx=1046.0
+TICK splat-elsewhere t=465 st=PLAYING x=589.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/14/a0/c0 w=0.2083 dx=20.7 f2=IDLE/69/a0/c0 w=0.0000 dx=370.7 f3=IDLE/69/a0/c0 w=0.0000 dx=690.7 f4=IDLE/69/a0/c0 w=0.0000 dx=1040.7
+TICK splat-elsewhere t=466 st=PLAYING x=594.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/15/a0/c0 w=0.2222 dx=15.4 f2=IDLE/70/a0/c0 w=0.0000 dx=365.4 f3=IDLE/70/a0/c0 w=0.0000 dx=685.4 f4=IDLE/70/a0/c0 w=0.0000 dx=1035.4
+TICK splat-elsewhere t=467 st=PLAYING x=599.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/16/a0/c0 w=0.2361 dx=10.1 f2=IDLE/71/a0/c0 w=0.0000 dx=360.1 f3=IDLE/71/a0/c0 w=0.0000 dx=680.1 f4=IDLE/71/a0/c0 w=0.0000 dx=1030.0
+TICK splat-elsewhere t=468 st=PLAYING x=605.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/17/a0/c0 w=0.2500 dx=4.7 f2=IDLE/72/a0/c0 w=0.0000 dx=354.7 f3=IDLE/72/a0/c0 w=0.0000 dx=674.7 f4=IDLE/72/a0/c0 w=0.0000 dx=1024.7
+TICK splat-elsewhere t=469 st=PLAYING x=610.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/18/a0/c0 w=0.2639 dx=0.6 f2=IDLE/73/a0/c0 w=0.0000 dx=349.4 f3=IDLE/73/a0/c0 w=0.0000 dx=669.4 f4=IDLE/73/a0/c0 w=0.0000 dx=1019.4
+TICK splat-elsewhere t=470 st=PLAYING x=615.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/19/a0/c0 w=0.2778 dx=5.9 f2=IDLE/74/a0/c0 w=0.0000 dx=344.1 f3=IDLE/74/a0/c0 w=0.0000 dx=664.1 f4=IDLE/74/a0/c0 w=0.0000 dx=1014.0
+TICK splat-elsewhere t=471 st=PLAYING x=621.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/20/a0/c0 w=0.2917 dx=11.3 f2=IDLE/75/a0/c0 w=0.0000 dx=338.7 f3=IDLE/75/a0/c0 w=0.0000 dx=658.7 f4=IDLE/75/a0/c0 w=0.0000 dx=1008.7
+TICK splat-elsewhere t=472 st=PLAYING x=626.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/21/a0/c0 w=0.3056 dx=16.6 f2=IDLE/76/a0/c0 w=0.0000 dx=333.4 f3=IDLE/76/a0/c0 w=0.0000 dx=653.4 f4=IDLE/76/a0/c0 w=0.0000 dx=1003.4
+TICK splat-elsewhere t=473 st=PLAYING x=631.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/22/a0/c0 w=0.3194 dx=21.9 f2=IDLE/77/a0/c0 w=0.0000 dx=328.1 f3=IDLE/77/a0/c0 w=0.0000 dx=648.1 f4=IDLE/77/a0/c0 w=0.0000 dx=998.0
+TICK splat-elsewhere t=474 st=PLAYING x=637.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/23/a0/c0 w=0.3333 dx=27.3 f2=IDLE/78/a0/c0 w=0.0000 dx=322.7 f3=IDLE/78/a0/c0 w=0.0000 dx=642.7 f4=IDLE/78/a0/c0 w=0.0000 dx=992.7
+TICK splat-elsewhere t=475 st=PLAYING x=642.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/24/a0/c0 w=0.3472 dx=32.6 f2=IDLE/79/a0/c0 w=0.0000 dx=317.4 f3=IDLE/79/a0/c0 w=0.0000 dx=637.4 f4=IDLE/79/a0/c0 w=0.0000 dx=987.4
+TICK splat-elsewhere t=476 st=PLAYING x=647.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/25/a0/c0 w=0.3611 dx=37.9 f2=IDLE/80/a0/c0 w=0.0000 dx=312.1 f3=IDLE/80/a0/c0 w=0.0000 dx=632.1 f4=IDLE/80/a0/c0 w=0.0000 dx=982.0
+TICK splat-elsewhere t=477 st=PLAYING x=653.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/26/a0/c0 w=0.3750 dx=43.3 f2=IDLE/81/a0/c0 w=0.0000 dx=306.7 f3=IDLE/81/a0/c0 w=0.0000 dx=626.7 f4=IDLE/81/a0/c0 w=0.0000 dx=976.7
+TICK splat-elsewhere t=478 st=PLAYING x=658.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/27/a0/c0 w=0.3889 dx=48.6 f2=IDLE/82/a0/c0 w=0.0000 dx=301.4 f3=IDLE/82/a0/c0 w=0.0000 dx=621.4 f4=IDLE/82/a0/c0 w=0.0000 dx=971.4
+TICK splat-elsewhere t=479 st=PLAYING x=663.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/28/a0/c0 w=0.4028 dx=53.9 f2=IDLE/83/a0/c0 w=0.0000 dx=296.1 f3=IDLE/83/a0/c0 w=0.0000 dx=616.1 f4=IDLE/83/a0/c0 w=0.0000 dx=966.0
+TICK splat-elsewhere t=480 st=PLAYING x=669.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/29/a0/c0 w=0.4167 dx=59.3 f2=IDLE/84/a0/c0 w=0.0000 dx=290.7 f3=IDLE/84/a0/c0 w=0.0000 dx=610.7 f4=IDLE/84/a0/c0 w=0.0000 dx=960.7
+TICK splat-elsewhere t=481 st=PLAYING x=674.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/30/a0/c0 w=0.4306 dx=64.6 f2=IDLE/85/a0/c0 w=0.0000 dx=285.4 f3=IDLE/85/a0/c0 w=0.0000 dx=605.4 f4=IDLE/85/a0/c0 w=0.0000 dx=955.4
+TICK splat-elsewhere t=482 st=PLAYING x=679.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/31/a0/c0 w=0.4444 dx=69.9 f2=IDLE/86/a0/c0 w=0.0000 dx=280.1 f3=IDLE/86/a0/c0 w=0.0000 dx=600.1 f4=IDLE/86/a0/c0 w=0.0000 dx=950.0
+TICK splat-elsewhere t=483 st=PLAYING x=685.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/32/a0/c0 w=0.4583 dx=75.3 f2=IDLE/87/a0/c0 w=0.0000 dx=274.7 f3=IDLE/87/a0/c0 w=0.0000 dx=594.7 f4=IDLE/87/a0/c0 w=0.0000 dx=944.7
+TICK splat-elsewhere t=484 st=PLAYING x=690.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/33/a0/c0 w=0.4722 dx=80.6 f2=IDLE/88/a0/c0 w=0.0000 dx=269.4 f3=IDLE/88/a0/c0 w=0.0000 dx=589.4 f4=IDLE/88/a0/c0 w=0.0000 dx=939.4
+TICK splat-elsewhere t=485 st=PLAYING x=695.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/34/a0/c0 w=0.4861 dx=85.9 f2=IDLE/89/a0/c0 w=0.0000 dx=264.1 f3=IDLE/89/a0/c0 w=0.0000 dx=584.1 f4=IDLE/89/a0/c0 w=0.0000 dx=934.0
+TICK splat-elsewhere t=486 st=PLAYING x=701.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/35/a0/c0 w=0.5000 dx=91.3 f2=IDLE/90/a0/c0 w=0.0000 dx=258.7 f3=IDLE/90/a0/c0 w=0.0000 dx=578.7 f4=IDLE/90/a0/c0 w=0.0000 dx=928.7
+TICK splat-elsewhere t=487 st=PLAYING x=706.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/36/a0/c0 w=0.5139 dx=96.6 f2=IDLE/91/a0/c0 w=0.0000 dx=253.4 f3=IDLE/91/a0/c0 w=0.0000 dx=573.4 f4=IDLE/91/a0/c0 w=0.0000 dx=923.4
+TICK splat-elsewhere t=488 st=PLAYING x=711.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/37/a0/c0 w=0.5278 dx=101.9 f2=IDLE/92/a0/c0 w=0.0000 dx=248.1 f3=IDLE/92/a0/c0 w=0.0000 dx=568.1 f4=IDLE/92/a0/c0 w=0.0000 dx=918.0
+TICK splat-elsewhere t=489 st=PLAYING x=717.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/38/a0/c0 w=0.5417 dx=107.3 f2=IDLE/93/a0/c0 w=0.0000 dx=242.7 f3=IDLE/93/a0/c0 w=0.0000 dx=562.7 f4=IDLE/93/a0/c0 w=0.0000 dx=912.7
+TICK splat-elsewhere t=490 st=PLAYING x=722.57 y=497.88 floor=true cp=1 | f1=TELEGRAPH/39/a0/c0 w=0.5556 dx=112.6 f2=IDLE/94/a0/c0 w=0.0000 dx=237.4 f3=IDLE/94/a0/c0 w=0.0000 dx=557.4 f4=IDLE/94/a0/c0 w=0.0000 dx=907.4
+TICK splat-elsewhere t=491 st=PLAYING x=727.91 y=497.88 floor=true cp=1 | f1=TELEGRAPH/40/a0/c0 w=0.5694 dx=117.9 f2=IDLE/95/a0/c0 w=0.0000 dx=232.1 f3=IDLE/95/a0/c0 w=0.0000 dx=552.1 f4=IDLE/95/a0/c0 w=0.0000 dx=902.0
+TICK splat-elsewhere t=492 st=PLAYING x=733.24 y=497.88 floor=true cp=1 | f1=TELEGRAPH/41/a0/c0 w=0.5833 dx=123.3 f2=IDLE/96/a0/c0 w=0.0000 dx=226.7 f3=IDLE/96/a0/c0 w=0.0000 dx=546.7 f4=IDLE/96/a0/c0 w=0.0000 dx=896.7
+TICK splat-elsewhere t=493 st=PLAYING x=738.57 y=498.34 floor=true cp=1 | f1=TELEGRAPH/42/a0/c0 w=0.5972 dx=128.6 f2=IDLE/97/a0/c0 w=0.0000 dx=221.4 f3=IDLE/97/a0/c0 w=0.0000 dx=541.4 f4=IDLE/97/a0/c0 w=0.0000 dx=891.4
+INPUT splat-elsewhere tick=493 key=Space pressed=true
+TICK splat-elsewhere t=494 st=PLAYING x=743.91 y=487.67 floor=false cp=1 | f1=TELEGRAPH/43/a0/c0 w=0.6111 dx=133.9 f2=TRACK/0/a0/c0 w=0.0000 dx=216.1 f3=IDLE/98/a0/c0 w=0.0000 dx=536.1 f4=IDLE/98/a0/c0 w=0.0000 dx=886.0
+TICK splat-elsewhere t=495 st=PLAYING x=749.24 y=477.54 floor=false cp=1 | f1=TELEGRAPH/44/a0/c0 w=0.6250 dx=139.3 f2=TRACK/1/a0/c0 w=0.0000 dx=210.7 f3=IDLE/99/a0/c0 w=0.0000 dx=530.7 f4=IDLE/99/a0/c0 w=0.0000 dx=880.7
+INPUT splat-elsewhere tick=495 key=Space pressed=false
+TICK splat-elsewhere t=496 st=PLAYING x=754.57 y=467.94 floor=false cp=1 | f1=TELEGRAPH/45/a0/c0 w=0.6389 dx=144.6 f2=TRACK/2/a0/c0 w=0.0000 dx=205.4 f3=IDLE/100/a0/c0 w=0.0000 dx=525.4 f4=IDLE/100/a0/c0 w=0.0000 dx=875.4
+TICK splat-elsewhere t=497 st=PLAYING x=759.91 y=458.87 floor=false cp=1 | f1=TELEGRAPH/46/a0/c0 w=0.6528 dx=149.9 f2=TRACK/3/a0/c0 w=0.0000 dx=200.1 f3=IDLE/101/a0/c0 w=0.0000 dx=520.1 f4=IDLE/101/a0/c0 w=0.0000 dx=870.0
+TICK splat-elsewhere t=498 st=PLAYING x=765.24 y=450.34 floor=false cp=1 | f1=TELEGRAPH/47/a0/c0 w=0.6667 dx=155.3 f2=TRACK/4/a0/c0 w=0.0000 dx=194.7 f3=IDLE/102/a0/c0 w=0.0000 dx=514.7 f4=IDLE/102/a0/c0 w=0.0000 dx=864.7
+TICK splat-elsewhere t=499 st=PLAYING x=770.57 y=442.34 floor=false cp=1 | f1=TELEGRAPH/48/a0/c0 w=0.6806 dx=160.6 f2=TRACK/5/a0/c0 w=0.0000 dx=189.4 f3=IDLE/103/a0/c0 w=0.0000 dx=509.4 f4=IDLE/103/a0/c0 w=0.0000 dx=859.4
+TICK splat-elsewhere t=500 st=PLAYING x=775.91 y=434.87 floor=false cp=1 | f1=TELEGRAPH/49/a0/c0 w=0.6944 dx=165.9 f2=TRACK/6/a0/c0 w=0.0000 dx=184.1 f3=IDLE/104/a0/c0 w=0.0000 dx=504.1 f4=IDLE/104/a0/c0 w=0.0000 dx=854.0
+TICK splat-elsewhere t=501 st=PLAYING x=781.24 y=427.94 floor=false cp=1 | f1=TELEGRAPH/50/a0/c0 w=0.7083 dx=171.3 f2=TRACK/7/a0/c0 w=0.0000 dx=178.7 f3=IDLE/105/a0/c0 w=0.0000 dx=498.7 f4=IDLE/105/a0/c0 w=0.0000 dx=848.7
+TICK splat-elsewhere t=502 st=PLAYING x=786.57 y=421.54 floor=false cp=1 | f1=TELEGRAPH/51/a0/c0 w=0.7222 dx=176.6 f2=TRACK/8/a0/c0 w=0.0000 dx=173.4 f3=IDLE/106/a0/c0 w=0.0000 dx=493.4 f4=IDLE/106/a0/c0 w=0.0000 dx=843.4
+TICK splat-elsewhere t=503 st=PLAYING x=791.91 y=415.67 floor=false cp=1 | f1=TELEGRAPH/52/a0/c0 w=0.7361 dx=181.9 f2=TRACK/9/a0/c0 w=0.0000 dx=168.1 f3=IDLE/107/a0/c0 w=0.0000 dx=488.1 f4=IDLE/107/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=504 st=PLAYING x=797.24 y=410.34 floor=false cp=1 | f1=TELEGRAPH/53/a0/c0 w=0.7500 dx=187.3 f2=TRACK/10/a0/c0 w=0.0000 dx=162.7 f3=IDLE/108/a0/c0 w=0.0000 dx=482.7 f4=IDLE/108/a0/c0 w=0.0000 dx=832.7
+TICK splat-elsewhere t=505 st=PLAYING x=802.57 y=405.54 floor=false cp=1 | f1=TELEGRAPH/54/a0/c0 w=0.7639 dx=192.6 f2=TRACK/11/a0/c0 w=0.0000 dx=157.4 f3=IDLE/109/a0/c0 w=0.0000 dx=477.4 f4=IDLE/109/a0/c0 w=0.0000 dx=827.4
+TICK splat-elsewhere t=506 st=PLAYING x=807.91 y=401.27 floor=false cp=1 | f1=TELEGRAPH/55/a0/c0 w=0.7778 dx=197.9 f2=TRACK/12/a0/c0 w=0.0000 dx=152.1 f3=IDLE/110/a0/c0 w=0.0000 dx=472.1 f4=IDLE/110/a0/c0 w=0.0000 dx=822.0
+TICK splat-elsewhere t=507 st=PLAYING x=813.24 y=397.54 floor=false cp=1 | f1=TELEGRAPH/56/a0/c0 w=0.7917 dx=203.3 f2=TRACK/13/a0/c0 w=0.0000 dx=146.7 f3=IDLE/111/a0/c0 w=0.0000 dx=466.7 f4=IDLE/111/a0/c0 w=0.0000 dx=816.7
+TICK splat-elsewhere t=508 st=PLAYING x=818.57 y=394.34 floor=false cp=1 | f1=TELEGRAPH/57/a0/c0 w=0.8056 dx=208.6 f2=TRACK/14/a0/c0 w=0.0000 dx=141.4 f3=IDLE/112/a0/c0 w=0.0000 dx=461.4 f4=IDLE/112/a0/c0 w=0.0000 dx=811.4
+TICK splat-elsewhere t=509 st=PLAYING x=823.91 y=391.67 floor=false cp=1 | f1=TELEGRAPH/58/a0/c0 w=0.8194 dx=213.9 f2=TRACK/15/a0/c0 w=0.0000 dx=136.1 f3=IDLE/113/a0/c0 w=0.0000 dx=456.1 f4=IDLE/113/a0/c0 w=0.0000 dx=806.0
+TICK splat-elsewhere t=510 st=PLAYING x=829.24 y=389.54 floor=false cp=1 | f1=TELEGRAPH/59/a0/c0 w=0.8333 dx=219.3 f2=TRACK/16/a0/c0 w=0.0000 dx=130.7 f3=IDLE/114/a0/c0 w=0.0000 dx=450.7 f4=IDLE/114/a0/c0 w=0.0000 dx=800.7
+TICK splat-elsewhere t=511 st=PLAYING x=834.57 y=387.94 floor=false cp=1 | f1=TELEGRAPH/60/a0/c0 w=0.8472 dx=224.6 f2=TRACK/17/a0/c0 w=0.0000 dx=125.4 f3=IDLE/115/a0/c0 w=0.0000 dx=445.4 f4=IDLE/115/a0/c0 w=0.0000 dx=795.4
+TICK splat-elsewhere t=512 st=PLAYING x=839.91 y=386.87 floor=false cp=1 | f1=TELEGRAPH/61/a0/c0 w=0.8611 dx=229.9 f2=TRACK/18/a1/c0 w=0.0000 dx=120.1 f3=IDLE/116/a0/c0 w=0.0000 dx=440.1 f4=IDLE/116/a0/c0 w=0.0000 dx=790.1
+TICK splat-elsewhere t=513 st=PLAYING x=845.24 y=386.34 floor=false cp=1 | f1=TELEGRAPH/62/a0/c0 w=0.8750 dx=235.3 f2=TRACK/19/a2/c0 w=0.0000 dx=114.7 f3=IDLE/117/a0/c0 w=0.0000 dx=434.7 f4=IDLE/117/a0/c0 w=0.0000 dx=784.7
+INPUT splat-elsewhere tick=513 key=D pressed=false
+INPUT splat-elsewhere tick=513 key=A pressed=true
+TICK splat-elsewhere t=514 st=PLAYING x=849.86 y=386.34 floor=false cp=1 | f1=TELEGRAPH/63/a0/c0 w=0.8889 dx=239.9 f2=TRACK/20/a3/c0 w=0.0000 dx=110.1 f3=IDLE/118/a0/c0 w=0.0000 dx=430.1 f4=IDLE/118/a0/c0 w=0.0000 dx=780.1
+TICK splat-elsewhere t=515 st=PLAYING x=853.77 y=386.87 floor=false cp=1 | f1=TELEGRAPH/64/a0/c0 w=0.9028 dx=243.8 f2=TRACK/21/a4/c0 w=0.0000 dx=106.2 f3=IDLE/119/a0/c0 w=0.0000 dx=426.2 f4=IDLE/119/a0/c0 w=0.0000 dx=776.2
+TICK splat-elsewhere t=516 st=PLAYING x=856.97 y=387.94 floor=false cp=1 | f1=TELEGRAPH/65/a0/c0 w=0.9167 dx=247.0 f2=TRACK/22/a5/c0 w=0.0000 dx=103.0 f3=IDLE/120/a0/c0 w=0.0000 dx=423.0 f4=IDLE/120/a0/c0 w=0.0000 dx=773.0
+EVENT splat-elsewhere tick=517 fork=2 name=shadow
+TICK splat-elsewhere t=517 st=PLAYING x=859.46 y=389.54 floor=false cp=1 | f1=TELEGRAPH/66/a0/c0 w=0.9306 dx=249.5 f2=TELEGRAPH/0/a0/c0 w=0.0139 dx=100.5 f3=IDLE/121/a0/c0 w=0.0000 dx=420.5 f4=IDLE/121/a0/c0 w=0.0000 dx=770.5
+TICK splat-elsewhere t=518 st=PLAYING x=861.24 y=391.67 floor=false cp=1 | f1=TELEGRAPH/67/a0/c0 w=0.9444 dx=251.3 f2=TELEGRAPH/1/a0/c0 w=0.0278 dx=98.7 f3=IDLE/122/a0/c0 w=0.0000 dx=418.7 f4=IDLE/122/a0/c0 w=0.0000 dx=768.7
+TICK splat-elsewhere t=519 st=PLAYING x=862.31 y=394.34 floor=false cp=1 | f1=TELEGRAPH/68/a0/c0 w=0.9583 dx=252.3 f2=TELEGRAPH/2/a0/c0 w=0.0417 dx=97.7 f3=IDLE/123/a0/c0 w=0.0000 dx=417.7 f4=IDLE/123/a0/c0 w=0.0000 dx=767.7
+TICK splat-elsewhere t=520 st=PLAYING x=862.66 y=397.54 floor=false cp=1 | f1=TELEGRAPH/69/a0/c0 w=0.9722 dx=252.7 f2=TELEGRAPH/3/a0/c0 w=0.0556 dx=97.3 f3=IDLE/124/a0/c0 w=0.0000 dx=417.3 f4=IDLE/124/a0/c0 w=0.0000 dx=767.3
+TICK splat-elsewhere t=521 st=PLAYING x=862.31 y=401.27 floor=false cp=1 | f1=TELEGRAPH/70/a0/c0 w=0.9861 dx=252.3 f2=TELEGRAPH/4/a0/c0 w=0.0694 dx=97.7 f3=IDLE/125/a0/c0 w=0.0000 dx=417.7 f4=IDLE/125/a0/c0 w=0.0000 dx=767.7
+TICK splat-elsewhere t=522 st=PLAYING x=861.24 y=405.54 floor=false cp=1 | f1=TELEGRAPH/71/a0/c0 w=1.0000 dx=251.3 f2=TELEGRAPH/5/a0/c0 w=0.0833 dx=98.7 f3=IDLE/126/a0/c0 w=0.0000 dx=418.7 f4=IDLE/126/a0/c0 w=0.0000 dx=768.7
+EVENT splat-elsewhere tick=523 fork=1 name=down
+TICK splat-elsewhere t=523 st=PLAYING x=859.46 y=410.34 floor=false cp=1 | f1=STAB/0/a0/c0 w=0.0000 dx=249.5 f2=TELEGRAPH/6/a0/c0 w=0.0972 dx=100.5 f3=IDLE/127/a0/c0 w=0.0000 dx=420.5 f4=IDLE/127/a0/c0 w=0.0000 dx=770.5
+TICK splat-elsewhere t=524 st=PLAYING x=856.97 y=415.67 floor=false cp=1 | f1=STAB/1/a0/c0 w=0.0000 dx=247.0 f2=TELEGRAPH/7/a0/c0 w=0.1111 dx=103.0 f3=IDLE/128/a0/c0 w=0.0000 dx=423.0 f4=IDLE/128/a0/c0 w=0.0000 dx=773.0
+TICK splat-elsewhere t=525 st=PLAYING x=853.77 y=421.54 floor=false cp=1 | f1=STAB/2/a0/c0 w=0.0000 dx=243.8 f2=TELEGRAPH/8/a0/c0 w=0.1250 dx=106.2 f3=IDLE/129/a0/c0 w=0.0000 dx=426.2 f4=IDLE/129/a0/c0 w=0.0000 dx=776.2
+TICK splat-elsewhere t=526 st=PLAYING x=849.86 y=427.94 floor=false cp=1 | f1=STAB/3/a0/c0 w=0.0000 dx=239.9 f2=TELEGRAPH/9/a0/c0 w=0.1389 dx=110.1 f3=IDLE/130/a0/c0 w=0.0000 dx=430.1 f4=IDLE/130/a0/c0 w=0.0000 dx=780.1
+TICK splat-elsewhere t=527 st=PLAYING x=845.24 y=434.87 floor=false cp=1 | f1=STAB/4/a0/c0 w=0.0000 dx=235.3 f2=TELEGRAPH/10/a0/c0 w=0.1528 dx=114.7 f3=IDLE/131/a0/c0 w=0.0000 dx=434.7 f4=IDLE/131/a0/c0 w=0.0000 dx=784.7
+TICK splat-elsewhere t=528 st=PLAYING x=839.91 y=442.34 floor=false cp=1 | f1=STAB/5/a0/c0 w=0.0000 dx=229.9 f2=TELEGRAPH/11/a0/c0 w=0.1667 dx=120.1 f3=IDLE/132/a0/c0 w=0.0000 dx=440.1 f4=IDLE/132/a0/c0 w=0.0000 dx=790.1
+TICK splat-elsewhere t=529 st=PLAYING x=834.57 y=450.34 floor=false cp=1 | f1=STAB/6/a0/c0 w=0.0000 dx=224.6 f2=TELEGRAPH/12/a0/c0 w=0.1806 dx=125.4 f3=IDLE/133/a0/c0 w=0.0000 dx=445.4 f4=IDLE/133/a0/c0 w=0.0000 dx=795.4
+TICK splat-elsewhere t=530 st=PLAYING x=829.24 y=458.87 floor=false cp=1 | f1=STAB/7/a0/c0 w=0.0000 dx=219.3 f2=TELEGRAPH/13/a0/c0 w=0.1944 dx=130.7 f3=IDLE/134/a0/c0 w=0.0000 dx=450.7 f4=IDLE/134/a0/c0 w=0.0000 dx=800.7
+TICK splat-elsewhere t=531 st=PLAYING x=823.91 y=467.94 floor=false cp=1 | f1=STAB/8/a0/c0 w=0.0000 dx=213.9 f2=TELEGRAPH/14/a0/c0 w=0.2083 dx=136.1 f3=IDLE/135/a0/c0 w=0.0000 dx=456.1 f4=IDLE/135/a0/c0 w=0.0000 dx=806.1
+TICK splat-elsewhere t=532 st=PLAYING x=818.57 y=477.54 floor=false cp=1 | f1=STAB/9/a0/c0 w=0.0000 dx=208.6 f2=TELEGRAPH/15/a0/c0 w=0.2222 dx=141.4 f3=IDLE/136/a0/c0 w=0.0000 dx=461.4 f4=IDLE/136/a0/c0 w=0.0000 dx=811.4
+TICK splat-elsewhere t=533 st=PLAYING x=813.24 y=487.67 floor=false cp=1 | f1=STAB/10/a0/c0 w=0.0000 dx=203.3 f2=TELEGRAPH/16/a0/c0 w=0.2361 dx=146.7 f3=IDLE/137/a0/c0 w=0.0000 dx=466.7 f4=IDLE/137/a0/c0 w=0.0000 dx=816.7
+TICK splat-elsewhere t=534 st=PLAYING x=807.91 y=498.34 floor=false cp=1 | f1=STAB/11/a0/c0 w=0.0000 dx=197.9 f2=TELEGRAPH/17/a0/c0 w=0.2500 dx=152.1 f3=IDLE/138/a0/c0 w=0.0000 dx=472.1 f4=IDLE/138/a0/c0 w=0.0000 dx=822.0
+TICK splat-elsewhere t=535 st=PLAYING x=802.57 y=509.54 floor=false cp=1 | f1=STAB/12/a0/c0 w=0.0000 dx=192.6 f2=TELEGRAPH/18/a0/c0 w=0.2639 dx=157.4 f3=IDLE/139/a0/c0 w=0.0000 dx=477.4 f4=IDLE/139/a0/c0 w=0.0000 dx=827.4
+TICK splat-elsewhere t=536 st=PLAYING x=797.24 y=519.93 floor=true cp=1 | f1=STAB/13/a0/c0 w=0.0000 dx=187.3 f2=TELEGRAPH/19/a0/c0 w=0.2778 dx=162.7 f3=IDLE/140/a0/c0 w=0.0000 dx=482.7 f4=IDLE/140/a0/c0 w=0.0000 dx=832.7
+TICK splat-elsewhere t=537 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/14/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/20/a0/c0 w=0.2917 dx=168.1 f3=IDLE/141/a0/c0 w=0.0000 dx=488.1 f4=IDLE/141/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=538 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/15/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/21/a0/c0 w=0.3056 dx=168.1 f3=IDLE/142/a0/c0 w=0.0000 dx=488.1 f4=IDLE/142/a0/c0 w=0.0000 dx=838.0
+INPUT splat-elsewhere tick=538 key=A pressed=false
+TICK splat-elsewhere t=539 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/16/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/22/a0/c0 w=0.3194 dx=168.1 f3=IDLE/143/a0/c0 w=0.0000 dx=488.1 f4=IDLE/143/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=540 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/17/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/23/a0/c0 w=0.3333 dx=168.1 f3=IDLE/144/a0/c0 w=0.0000 dx=488.1 f4=IDLE/144/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=541 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/18/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/24/a0/c0 w=0.3472 dx=168.1 f3=IDLE/145/a0/c0 w=0.0000 dx=488.1 f4=IDLE/145/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=542 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/19/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/25/a0/c0 w=0.3611 dx=168.1 f3=IDLE/146/a0/c0 w=0.0000 dx=488.1 f4=IDLE/146/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=543 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/20/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/26/a0/c0 w=0.3750 dx=168.1 f3=IDLE/147/a0/c0 w=0.0000 dx=488.1 f4=IDLE/147/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=544 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/21/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/27/a0/c0 w=0.3889 dx=168.1 f3=IDLE/148/a0/c0 w=0.0000 dx=488.1 f4=IDLE/148/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=545 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/22/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/28/a0/c0 w=0.4028 dx=168.1 f3=IDLE/149/a0/c0 w=0.0000 dx=488.1 f4=IDLE/149/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=546 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/23/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/29/a0/c0 w=0.4167 dx=168.1 f3=IDLE/150/a0/c0 w=0.0000 dx=488.1 f4=IDLE/150/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=547 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=STAB/24/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/30/a0/c0 w=0.4306 dx=168.1 f3=IDLE/151/a0/c0 w=0.0000 dx=488.1 f4=IDLE/151/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=548 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/0/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/31/a0/c0 w=0.4444 dx=168.1 f3=IDLE/152/a0/c0 w=0.0000 dx=488.1 f4=IDLE/152/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=549 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/1/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/32/a0/c0 w=0.4583 dx=168.1 f3=IDLE/153/a0/c0 w=0.0000 dx=488.1 f4=IDLE/153/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=550 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/2/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/33/a0/c0 w=0.4722 dx=168.1 f3=IDLE/154/a0/c0 w=0.0000 dx=488.1 f4=IDLE/154/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=551 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/3/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/34/a0/c0 w=0.4861 dx=168.1 f3=IDLE/155/a0/c0 w=0.0000 dx=488.1 f4=IDLE/155/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=552 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/4/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/35/a0/c0 w=0.5000 dx=168.1 f3=IDLE/156/a0/c0 w=0.0000 dx=488.1 f4=IDLE/156/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=553 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/5/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/36/a0/c0 w=0.5139 dx=168.1 f3=IDLE/157/a0/c0 w=0.0000 dx=488.1 f4=IDLE/157/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=554 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/6/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/37/a0/c0 w=0.5278 dx=168.1 f3=IDLE/158/a0/c0 w=0.0000 dx=488.1 f4=IDLE/158/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=555 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/7/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/38/a0/c0 w=0.5417 dx=168.1 f3=IDLE/159/a0/c0 w=0.0000 dx=488.1 f4=IDLE/159/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=556 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/8/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/39/a0/c0 w=0.5556 dx=168.1 f3=IDLE/160/a0/c0 w=0.0000 dx=488.1 f4=IDLE/160/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=557 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/9/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/40/a0/c0 w=0.5694 dx=168.1 f3=IDLE/161/a0/c0 w=0.0000 dx=488.1 f4=IDLE/161/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=558 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/10/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/41/a0/c0 w=0.5833 dx=168.1 f3=IDLE/162/a0/c0 w=0.0000 dx=488.1 f4=IDLE/162/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=559 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/11/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/42/a0/c0 w=0.5972 dx=168.1 f3=IDLE/163/a0/c0 w=0.0000 dx=488.1 f4=IDLE/163/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=560 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/12/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/43/a0/c0 w=0.6111 dx=168.1 f3=IDLE/164/a0/c0 w=0.0000 dx=488.1 f4=IDLE/164/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=561 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/13/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/44/a0/c0 w=0.6250 dx=168.1 f3=IDLE/165/a0/c0 w=0.0000 dx=488.1 f4=IDLE/165/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=562 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/14/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/45/a0/c0 w=0.6389 dx=168.1 f3=IDLE/166/a0/c0 w=0.0000 dx=488.1 f4=IDLE/166/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=563 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/15/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/46/a0/c0 w=0.6528 dx=168.1 f3=IDLE/167/a0/c0 w=0.0000 dx=488.1 f4=IDLE/167/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=564 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=RETRACT/16/a0/c0/P w=0.0000 dx=181.9 f2=TELEGRAPH/47/a0/c0 w=0.6667 dx=168.1 f3=IDLE/168/a0/c0 w=0.0000 dx=488.1 f4=IDLE/168/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=565 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/48/a0/c0 w=0.6806 dx=168.1 f3=IDLE/169/a0/c0 w=0.0000 dx=488.1 f4=IDLE/169/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=566 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/49/a0/c0 w=0.6944 dx=168.1 f3=IDLE/170/a0/c0 w=0.0000 dx=488.1 f4=IDLE/170/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=567 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/50/a0/c0 w=0.7083 dx=168.1 f3=IDLE/171/a0/c0 w=0.0000 dx=488.1 f4=IDLE/171/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=568 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/51/a0/c0 w=0.7222 dx=168.1 f3=IDLE/172/a0/c0 w=0.0000 dx=488.1 f4=IDLE/172/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=569 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/52/a0/c0 w=0.7361 dx=168.1 f3=IDLE/173/a0/c0 w=0.0000 dx=488.1 f4=IDLE/173/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=570 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/53/a0/c0 w=0.7500 dx=168.1 f3=IDLE/174/a0/c0 w=0.0000 dx=488.1 f4=IDLE/174/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=571 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/54/a0/c0 w=0.7639 dx=168.1 f3=IDLE/175/a0/c0 w=0.0000 dx=488.1 f4=IDLE/175/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=572 st=SPLAT x=791.91 y=519.93 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=181.9 f2=TELEGRAPH/55/a0/c0 w=0.7778 dx=168.1 f3=IDLE/176/a0/c0 w=0.0000 dx=488.1 f4=IDLE/176/a0/c0 w=0.0000 dx=838.0
+TICK splat-elsewhere t=573 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/56/a0/c0 w=0.7917 dx=350.0 f3=IDLE/177/a0/c0 w=0.0000 dx=670.0 f4=IDLE/177/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=574 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/57/a0/c0 w=0.8056 dx=350.0 f3=IDLE/178/a0/c0 w=0.0000 dx=670.0 f4=IDLE/178/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=575 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/58/a0/c0 w=0.8194 dx=350.0 f3=IDLE/179/a0/c0 w=0.0000 dx=670.0 f4=IDLE/179/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=576 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/59/a0/c0 w=0.8333 dx=350.0 f3=IDLE/180/a0/c0 w=0.0000 dx=670.0 f4=IDLE/180/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=577 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/60/a0/c0 w=0.8472 dx=350.0 f3=IDLE/181/a0/c0 w=0.0000 dx=670.0 f4=IDLE/181/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=578 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/61/a0/c0 w=0.8611 dx=350.0 f3=IDLE/182/a0/c0 w=0.0000 dx=670.0 f4=IDLE/182/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=579 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/62/a0/c0 w=0.8750 dx=350.0 f3=IDLE/183/a0/c0 w=0.0000 dx=670.0 f4=IDLE/183/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=580 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/63/a0/c0 w=0.8889 dx=350.0 f3=IDLE/184/a0/c0 w=0.0000 dx=670.0 f4=IDLE/184/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=581 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/64/a0/c0 w=0.9028 dx=350.0 f3=IDLE/185/a0/c0 w=0.0000 dx=670.0 f4=IDLE/185/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=582 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/65/a0/c0 w=0.9167 dx=350.0 f3=IDLE/186/a0/c0 w=0.0000 dx=670.0 f4=IDLE/186/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=583 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/66/a0/c0 w=0.9306 dx=350.0 f3=IDLE/187/a0/c0 w=0.0000 dx=670.0 f4=IDLE/187/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=584 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/67/a0/c0 w=0.9444 dx=350.0 f3=IDLE/188/a0/c0 w=0.0000 dx=670.0 f4=IDLE/188/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=585 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/68/a0/c0 w=0.9583 dx=350.0 f3=IDLE/189/a0/c0 w=0.0000 dx=670.0 f4=IDLE/189/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=586 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/69/a0/c0 w=0.9722 dx=350.0 f3=IDLE/190/a0/c0 w=0.0000 dx=670.0 f4=IDLE/190/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=587 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/70/a0/c0 w=0.9861 dx=350.0 f3=IDLE/191/a0/c0 w=0.0000 dx=670.0 f4=IDLE/191/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=588 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=TELEGRAPH/71/a0/c0 w=1.0000 dx=350.0 f3=IDLE/192/a0/c0 w=0.0000 dx=670.0 f4=IDLE/192/a0/c0 w=0.0000 dx=1020.0
+EVENT splat-elsewhere tick=589 fork=2 name=down
+TICK splat-elsewhere t=589 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/0/a0/c0 w=0.0000 dx=350.0 f3=IDLE/193/a0/c0 w=0.0000 dx=670.0 f4=IDLE/193/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=590 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/1/a0/c0 w=0.0000 dx=350.0 f3=IDLE/194/a0/c0 w=0.0000 dx=670.0 f4=IDLE/194/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=591 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/2/a0/c0 w=0.0000 dx=350.0 f3=IDLE/195/a0/c0 w=0.0000 dx=670.0 f4=IDLE/195/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=592 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/3/a0/c0 w=0.0000 dx=350.0 f3=IDLE/196/a0/c0 w=0.0000 dx=670.0 f4=IDLE/196/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=593 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/4/a0/c0 w=0.0000 dx=350.0 f3=IDLE/197/a0/c0 w=0.0000 dx=670.0 f4=IDLE/197/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=594 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/5/a0/c0 w=0.0000 dx=350.0 f3=IDLE/198/a0/c0 w=0.0000 dx=670.0 f4=IDLE/198/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=595 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/6/a0/c0 w=0.0000 dx=350.0 f3=IDLE/199/a0/c0 w=0.0000 dx=670.0 f4=IDLE/199/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=596 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/7/a0/c0 w=0.0000 dx=350.0 f3=IDLE/200/a0/c0 w=0.0000 dx=670.0 f4=IDLE/200/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=597 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/8/a0/c0 w=0.0000 dx=350.0 f3=IDLE/201/a0/c0 w=0.0000 dx=670.0 f4=IDLE/201/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=598 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/9/a0/c0 w=0.0000 dx=350.0 f3=IDLE/202/a0/c0 w=0.0000 dx=670.0 f4=IDLE/202/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=599 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/10/a0/c0 w=0.0000 dx=350.0 f3=IDLE/203/a0/c0 w=0.0000 dx=670.0 f4=IDLE/203/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=600 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/11/a0/c0 w=0.0000 dx=350.0 f3=IDLE/204/a0/c0 w=0.0000 dx=670.0 f4=IDLE/204/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=601 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/12/a0/c0 w=0.0000 dx=350.0 f3=IDLE/205/a0/c0 w=0.0000 dx=670.0 f4=IDLE/205/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=602 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/13/a0/c0 w=0.0000 dx=350.0 f3=IDLE/206/a0/c0 w=0.0000 dx=670.0 f4=IDLE/206/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=603 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/14/a0/c0 w=0.0000 dx=350.0 f3=IDLE/207/a0/c0 w=0.0000 dx=670.0 f4=IDLE/207/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=604 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/15/a0/c0 w=0.0000 dx=350.0 f3=IDLE/208/a0/c0 w=0.0000 dx=670.0 f4=IDLE/208/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=605 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/16/a0/c0 w=0.0000 dx=350.0 f3=IDLE/209/a0/c0 w=0.0000 dx=670.0 f4=IDLE/209/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=606 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/17/a0/c0 w=0.0000 dx=350.0 f3=IDLE/210/a0/c0 w=0.0000 dx=670.0 f4=IDLE/210/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=607 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/18/a0/c0 w=0.0000 dx=350.0 f3=IDLE/211/a0/c0 w=0.0000 dx=670.0 f4=IDLE/211/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=608 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/19/a0/c0 w=0.0000 dx=350.0 f3=IDLE/212/a0/c0 w=0.0000 dx=670.0 f4=IDLE/212/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=609 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/20/a0/c0 w=0.0000 dx=350.0 f3=IDLE/213/a0/c0 w=0.0000 dx=670.0 f4=IDLE/213/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=610 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/21/a0/c0 w=0.0000 dx=350.0 f3=IDLE/214/a0/c0 w=0.0000 dx=670.0 f4=IDLE/214/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=611 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/22/a0/c0 w=0.0000 dx=350.0 f3=IDLE/215/a0/c0 w=0.0000 dx=670.0 f4=IDLE/215/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=612 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/23/a0/c0 w=0.0000 dx=350.0 f3=IDLE/216/a0/c0 w=0.0000 dx=670.0 f4=IDLE/216/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=613 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=STAB/24/a0/c0 w=0.0000 dx=350.0 f3=IDLE/217/a0/c0 w=0.0000 dx=670.0 f4=IDLE/217/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=614 st=REFORM x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c0/H w=0.0000 dx=0.0 f2=RETRACT/0/a0/c0 w=0.0000 dx=350.0 f3=IDLE/218/a0/c0 w=0.0000 dx=670.0 f4=IDLE/218/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=615 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/0/a0/c47 w=0.0000 dx=0.0 f2=RETRACT/1/a0/c0 w=0.0000 dx=350.0 f3=IDLE/219/a0/c0 w=0.0000 dx=670.0 f4=IDLE/219/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=616 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/1/a0/c46 w=0.0000 dx=0.0 f2=RETRACT/2/a0/c0 w=0.0000 dx=350.0 f3=IDLE/220/a0/c0 w=0.0000 dx=670.0 f4=IDLE/220/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=617 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/2/a0/c45 w=0.0000 dx=0.0 f2=RETRACT/3/a0/c0 w=0.0000 dx=350.0 f3=IDLE/221/a0/c0 w=0.0000 dx=670.0 f4=IDLE/221/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=618 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/3/a0/c44 w=0.0000 dx=0.0 f2=RETRACT/4/a0/c0 w=0.0000 dx=350.0 f3=IDLE/222/a0/c0 w=0.0000 dx=670.0 f4=IDLE/222/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=619 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/4/a0/c43 w=0.0000 dx=0.0 f2=RETRACT/5/a0/c0 w=0.0000 dx=350.0 f3=IDLE/223/a0/c0 w=0.0000 dx=670.0 f4=IDLE/223/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=620 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/5/a0/c42 w=0.0000 dx=0.0 f2=RETRACT/6/a0/c0 w=0.0000 dx=350.0 f3=IDLE/224/a0/c0 w=0.0000 dx=670.0 f4=IDLE/224/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=621 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/6/a0/c41 w=0.0000 dx=0.0 f2=RETRACT/7/a0/c0 w=0.0000 dx=350.0 f3=IDLE/225/a0/c0 w=0.0000 dx=670.0 f4=IDLE/225/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=622 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/7/a0/c40 w=0.0000 dx=0.0 f2=RETRACT/8/a0/c0 w=0.0000 dx=350.0 f3=IDLE/226/a0/c0 w=0.0000 dx=670.0 f4=IDLE/226/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=623 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/8/a0/c39 w=0.0000 dx=0.0 f2=RETRACT/9/a0/c0 w=0.0000 dx=350.0 f3=IDLE/227/a0/c0 w=0.0000 dx=670.0 f4=IDLE/227/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=624 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/9/a0/c38 w=0.0000 dx=0.0 f2=RETRACT/10/a0/c0 w=0.0000 dx=350.0 f3=IDLE/228/a0/c0 w=0.0000 dx=670.0 f4=IDLE/228/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=625 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/10/a0/c37 w=0.0000 dx=0.0 f2=RETRACT/11/a0/c0 w=0.0000 dx=350.0 f3=IDLE/229/a0/c0 w=0.0000 dx=670.0 f4=IDLE/229/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=626 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/11/a0/c36 w=0.0000 dx=0.0 f2=RETRACT/12/a0/c0 w=0.0000 dx=350.0 f3=IDLE/230/a0/c0 w=0.0000 dx=670.0 f4=IDLE/230/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=627 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/12/a0/c35 w=0.0000 dx=0.0 f2=RETRACT/13/a0/c0 w=0.0000 dx=350.0 f3=IDLE/231/a0/c0 w=0.0000 dx=670.0 f4=IDLE/231/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=628 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/13/a0/c34 w=0.0000 dx=0.0 f2=RETRACT/14/a0/c0 w=0.0000 dx=350.0 f3=IDLE/232/a0/c0 w=0.0000 dx=670.0 f4=IDLE/232/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=629 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/14/a0/c33 w=0.0000 dx=0.0 f2=RETRACT/15/a0/c0 w=0.0000 dx=350.0 f3=IDLE/233/a0/c0 w=0.0000 dx=670.0 f4=IDLE/233/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=630 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/15/a0/c32 w=0.0000 dx=0.0 f2=RETRACT/16/a0/c0 w=0.0000 dx=350.0 f3=IDLE/234/a0/c0 w=0.0000 dx=670.0 f4=IDLE/234/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=631 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/16/a0/c31 w=0.0000 dx=0.0 f2=IDLE/0/a0/c47 w=0.0000 dx=350.0 f3=IDLE/235/a0/c0 w=0.0000 dx=670.0 f4=IDLE/235/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=632 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/17/a0/c30 w=0.0000 dx=0.0 f2=IDLE/1/a0/c46 w=0.0000 dx=350.0 f3=IDLE/236/a0/c0 w=0.0000 dx=670.0 f4=IDLE/236/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=633 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/18/a0/c29 w=0.0000 dx=0.0 f2=IDLE/2/a0/c45 w=0.0000 dx=350.0 f3=IDLE/237/a0/c0 w=0.0000 dx=670.0 f4=IDLE/237/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=634 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/19/a0/c28 w=0.0000 dx=0.0 f2=IDLE/3/a0/c44 w=0.0000 dx=350.0 f3=IDLE/238/a0/c0 w=0.0000 dx=670.0 f4=IDLE/238/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=635 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/20/a0/c27 w=0.0000 dx=0.0 f2=IDLE/4/a0/c43 w=0.0000 dx=350.0 f3=IDLE/239/a0/c0 w=0.0000 dx=670.0 f4=IDLE/239/a0/c0 w=0.0000 dx=1020.0
+TICK splat-elsewhere t=636 st=PLAYING x=609.99 y=497.96 floor=true cp=1 | f1=IDLE/21/a0/c26 w=0.0000 dx=0.0 f2=IDLE/5/a0/c42 w=0.0000 dx=350.0 f3=IDLE/240/a0/c0 w=0.0000 dx=670.0 f4=IDLE/240/a0/c0 w=0.0000 dx=1020.0
+PASS R6-L2-splat-elsewhere-fork1-shadow-once-per-attack-on-telegraph-start: shadow events on [451]; Telegraph first sampled on [451]; warning there = 1/72: true
+PASS R6-L2-splat-elsewhere-fork1-down-once-per-attack-on-stab-start: down events on [523]; Stab first sampled on [523]
+PASS R6-L2-splat-elsewhere-fork1-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-splat-elsewhere-fork1-sfx-warn-consistent-t523: down on 523 with the shadow on screen and plate 1 in [jelly_plate 1, +1]: announced true
+PASS R6-L2-splat-elsewhere-fork2-shadow-once-per-attack-on-telegraph-start: shadow events on [517]; Telegraph first sampled on [517]; warning there = 1/72: true
+PASS R6-L2-splat-elsewhere-fork2-down-once-per-attack-on-stab-start: down events on [589]; Stab first sampled on [589]
+PASS R6-L2-splat-elsewhere-fork2-attacks-observed: attacks 1 (want 1)
+PASS R6-L2-splat-elsewhere-fork2-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-splat-elsewhere-fork2-sfx-warn-consistent-t589: down on 589 with the shadow on screen and plate 2 in [jelly_plate 1, +1]: announced true
+PASS R6-L2-splat-elsewhere-fork3-shadow-once-per-attack-on-telegraph-start: shadow events on []; Telegraph first sampled on []; warning there = 1/72: true
+PASS R6-L2-splat-elsewhere-fork3-down-once-per-attack-on-stab-start: down events on []; Stab first sampled on []
+PASS R6-L2-splat-elsewhere-fork3-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+PASS R6-L2-splat-elsewhere-fork4-shadow-once-per-attack-on-telegraph-start: shadow events on []; Telegraph first sampled on []; warning there = 1/72: true
+PASS R6-L2-splat-elsewhere-fork4-down-once-per-attack-on-stab-start: down events on []; Stab first sampled on []
+PASS R6-L2-splat-elsewhere-fork4-warning-ramp-and-zero: warning = (k+1)/72 in Telegraph, 0 in Idle and Track; violations []
+TICK level1 t=640 st=INTRO x=260.00 y=497.96 floor=false cp=0 | 
+INPUT level1 tick=640 key=Enter pressed=true
+TICK level1 t=641 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=642 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+INPUT level1 tick=642 key=Enter pressed=false
+TICK level1 t=643 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=644 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=645 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=646 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=647 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=648 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=649 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=650 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=651 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=652 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=653 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=654 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=655 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=656 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=657 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=658 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=659 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=660 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=661 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=662 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=663 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=664 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=665 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=666 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=667 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=668 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=669 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=670 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=671 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=672 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=673 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=674 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=675 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=676 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=677 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=678 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=679 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=680 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=681 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=682 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=683 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=684 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=685 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=686 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=687 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=688 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=689 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=690 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=691 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=692 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=693 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=694 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=695 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=696 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=697 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=698 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=699 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=700 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=701 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=702 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=703 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=704 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=705 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=706 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=707 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=708 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=709 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=710 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=711 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=712 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=713 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=714 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=715 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=716 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=717 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=718 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=719 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=720 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=721 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=722 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=723 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=724 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=725 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=726 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=727 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=728 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=729 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=730 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=731 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=732 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=733 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=734 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=735 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=736 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=737 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=738 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=739 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=740 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=741 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=742 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=743 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=744 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=745 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=746 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=747 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=748 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=749 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=750 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=751 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=752 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=753 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=754 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=755 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=756 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=757 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=758 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=759 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=760 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=761 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=762 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=763 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=764 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=765 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=766 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=767 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=768 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=769 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=770 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=771 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=772 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=773 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=774 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=775 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=776 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=777 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=778 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=779 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=780 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=781 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=782 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=783 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=784 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=785 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=786 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=787 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=788 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=789 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=790 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=791 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=792 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=793 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=794 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=795 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=796 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=797 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=798 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=799 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=800 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=801 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=802 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=803 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=804 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=805 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=806 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=807 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=808 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=809 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=810 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=811 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=812 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=813 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=814 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=815 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=816 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=817 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=818 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=819 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=820 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=821 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=822 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=823 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=824 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=825 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=826 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=827 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=828 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=829 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=830 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=831 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=832 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=833 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=834 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=835 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=836 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=837 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=838 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=839 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=840 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=841 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=842 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=843 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=844 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=845 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=846 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=847 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=848 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=849 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=850 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=851 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=852 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=853 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=854 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=855 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=856 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=857 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=858 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=859 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=860 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=861 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=862 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=863 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=864 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=865 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=866 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=867 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=868 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=869 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=870 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=871 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=872 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=873 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=874 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=875 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=876 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=877 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=878 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=879 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=880 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=881 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=882 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=883 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=884 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=885 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=886 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=887 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=888 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=889 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=890 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=891 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=892 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=893 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=894 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=895 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=896 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=897 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=898 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=899 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=900 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=901 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=902 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=903 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=904 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=905 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=906 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=907 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=908 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=909 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=910 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=911 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=912 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=913 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=914 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=915 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=916 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=917 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=918 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=919 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=920 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=921 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=922 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=923 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=924 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=925 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=926 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=927 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=928 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=929 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=930 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=931 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=932 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=933 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=934 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=935 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=936 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=937 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=938 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=939 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=940 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=941 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=942 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=943 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=944 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=945 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=946 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=947 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=948 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=949 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=950 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=951 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=952 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=953 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=954 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=955 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=956 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=957 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=958 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=959 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=960 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=961 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=962 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=963 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=964 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=965 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=966 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=967 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=968 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=969 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=970 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=971 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=972 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=973 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=974 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=975 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=976 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=977 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=978 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=979 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=980 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=981 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=982 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=983 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=984 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=985 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=986 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=987 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=988 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=989 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=990 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=991 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=992 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=993 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=994 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=995 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=996 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=997 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=998 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=999 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1000 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1001 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1002 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1003 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1004 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1005 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1006 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1007 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1008 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1009 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1010 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1011 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1012 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1013 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1014 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1015 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1016 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1017 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1018 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1019 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1020 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1021 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1022 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1023 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1024 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1025 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1026 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1027 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1028 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1029 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1030 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1031 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1032 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1033 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1034 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1035 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1036 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1037 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1038 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1039 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1040 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1041 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1042 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1043 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1044 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1045 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1046 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1047 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1048 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1049 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1050 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1051 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1052 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1053 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1054 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1055 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1056 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1057 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1058 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1059 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1060 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1061 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1062 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1063 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1064 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1065 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1066 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1067 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1068 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1069 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1070 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1071 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1072 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1073 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1074 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1075 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1076 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1077 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1078 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1079 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1080 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1081 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1082 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1083 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1084 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1085 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1086 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1087 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1088 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1089 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1090 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1091 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1092 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1093 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1094 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1095 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1096 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1097 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1098 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1099 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1100 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1101 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1102 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1103 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1104 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1105 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1106 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1107 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1108 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1109 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1110 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1111 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1112 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1113 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1114 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1115 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1116 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1117 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1118 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1119 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1120 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1121 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1122 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1123 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1124 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1125 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1126 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1127 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1128 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1129 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1130 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1131 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1132 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1133 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1134 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1135 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1136 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1137 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1138 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1139 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1140 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1141 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1142 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1143 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1144 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1145 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1146 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1147 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1148 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1149 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1150 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1151 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1152 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1153 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1154 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1155 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1156 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1157 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1158 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1159 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1160 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1161 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1162 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1163 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1164 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1165 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1166 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1167 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1168 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1169 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1170 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1171 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1172 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1173 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1174 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1175 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1176 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1177 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1178 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1179 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1180 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1181 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1182 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1183 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1184 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1185 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1186 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1187 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1188 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1189 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1190 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1191 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1192 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1193 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1194 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1195 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1196 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1197 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1198 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1199 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1200 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1201 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1202 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1203 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1204 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1205 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1206 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1207 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1208 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1209 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1210 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1211 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1212 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1213 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1214 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1215 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1216 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1217 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1218 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1219 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1220 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1221 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1222 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1223 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1224 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1225 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1226 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1227 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1228 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1229 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1230 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1231 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1232 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1233 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1234 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1235 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1236 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1237 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1238 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+TICK level1 t=1239 st=PLAYING x=260.00 y=497.96 floor=true cp=0 | 
+PASS R6-level1-cycle-path-never-emits: 5 CYCLE forks connected; 16 shadow-phase starts in 600 ticks; ai_event emissions 0
+A9 EVENTS: 32 checks / 0 failures
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

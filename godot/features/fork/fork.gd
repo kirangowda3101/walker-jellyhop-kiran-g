@@ -8,6 +8,12 @@ extends Node2D
 const T = preload("res://game/slice_tuning.gd")
 const WARNING_MATERIAL = preload("res://materials/fork_warning.tres")   # base; each fork's sprite gets a duplicate
 enum Phase { SAFE, SHADOW, DOWN, HOLD, UP }
+## A9 (CHANGE-BRIEF.md §4.1): CYCLE runs the fixed cycle above, unchanged. REACTIVE runs the state machine
+## Idle -> Track -> Telegraph -> Stab -> Retract -> Idle behind the same method names (see "A9 reactive").
+enum Mode { CYCLE, REACTIVE }
+enum AiState { IDLE, TRACK, TELEGRAPH, STAB, RETRACT }
+## REACTIVE only: emitted from inside advance() with the same string it returns ("shadow" or "down").
+signal ai_event(name: String)
 const ART_TIP_ROW := 1258.0       # first transparent row below the tips (tips end at row 1257)
 const ART_TINE_CENTER_X := 167.5  # centre of the tine span (9..326)
 
@@ -29,6 +35,22 @@ var head: Node2D
 var sprite: Sprite2D
 var hit_area: Area2D
 var scale_factor: float = T.fork_scale()
+var mode: Mode = Mode.CYCLE
+# ---- REACTIVE state (read through the getters below; written only by this script)
+var ai: AiState = AiState.IDLE
+var ai_n: int = 0            # ticks in the current state: 0 on the tick the state is entered
+var ai_aim: int = 0          # consecutive strike-band ticks (Track)
+var ai_cool: int = 0         # future Idle ticks that still ignore the jelly (cooldown)
+var target: Node2D           # the jelly: read only (its x)
+var presence: Callable       # returns true when the jelly is present (session state PLAYING): read only
+
+func setup_reactive(index: int, present: Callable) -> void:
+	## A9: a reactive fork. It reads the jelly's position (`target`, set by the session once the jelly
+	## exists) and presence each tick, and writes neither. The strike lengths reuse STRIKE_DOWN / HOLD / UP;
+	## safe, shadow and offset are unused in REACTIVE.
+	mode = Mode.REACTIVE
+	presence = present
+	setup(index, {"safe": 0.0, "shadow": 0.0, "offset": 0.0})
 
 func setup(index: int, cycle: Dictionary) -> void:
 	plate_index = index
@@ -112,6 +134,13 @@ static func tine_outlines(texture: Texture2D) -> Array:
 
 func reset_cycle() -> void:
 	## Start of play or a replay: every fork back to its fixed starting point.
+	if mode == Mode.REACTIVE:
+		_ai_enter(AiState.IDLE, 0)
+		held = false
+		hold_pending = false
+		announced = false
+		_apply()
+		return
 	t = offset_ticks
 	held = false
 	hold_pending = false
@@ -134,11 +163,15 @@ func phase_of(pos: int) -> Phase:
 	return Phase.UP
 
 func phase() -> Phase:
+	if mode == Mode.REACTIVE:
+		return _ai_phase()
 	return phase_of(t)
 
 func harmless_in(k: int) -> bool:
 	## Whether the fork will be raised (safe or shadow phase) k ticks from now, if it keeps
 	## its rhythm. Used by the scripted route; held forks are raised.
+	if mode == Mode.REACTIVE:
+		return _ai_harmless_in(k)
 	if held:
 		return true
 	return phase_of(t + k) in [Phase.SAFE, Phase.SHADOW]
@@ -146,6 +179,8 @@ func harmless_in(k: int) -> bool:
 func advance() -> String:
 	## One physics tick. Returns "shadow" when the shadow phase starts on this tick, "down" when the fork
 	## starts descending (the start of its strike), otherwise "".
+	if mode == Mode.REACTIVE:
+		return _ai_advance()
 	if held:
 		return ""
 	var before := phase()
@@ -166,6 +201,16 @@ func advance() -> String:
 func hold_raised() -> void:
 	## Respawn on this plate: no new shadow or strike until control returns.
 	## A strike in progress finishes (the cause stays visible), then the fork holds.
+	if mode == Mode.REACTIVE:
+		# R7: Idle, Track or Telegraph -> held raised at once (a Telegraph is dropped); Stab or Retract finish first.
+		if ai in [AiState.IDLE, AiState.TRACK, AiState.TELEGRAPH]:
+			_ai_enter(AiState.IDLE, 0)
+			held = true
+			announced = false
+		else:
+			hold_pending = true
+		_apply()
+		return
 	if phase() in [Phase.SAFE, Phase.SHADOW]:
 		t = 0
 		held = true
@@ -176,6 +221,14 @@ func hold_raised() -> void:
 
 func restart_at_safe() -> void:
 	## Control has returned: the safe window begins now (panel 6, failure #12).
+	if mode == Mode.REACTIVE:
+		# R7: Idle with a fresh 48-tick cooldown; this tick is cooldown tick 0.
+		_ai_enter(AiState.IDLE, T.AI_COOLDOWN_TICKS - 1)
+		held = false
+		hold_pending = false
+		announced = false
+		_apply()
+		return
 	t = 0
 	held = false
 	hold_pending = false
@@ -185,6 +238,17 @@ func restart_at_safe() -> void:
 func tip_y() -> float:
 	## Tine tips relative to the plate surface (0 = touching the landing surface).
 	var raised := T.FORK_RAISED_TIP_Y - T.plate_landing_y()
+	if mode == Mode.REACTIVE:
+		match phase():
+			Phase.DOWN:
+				var kd := float(ai_n + 1) / float(down_ticks)
+				return lerpf(raised, 0.0, kd * kd)
+			Phase.HOLD:
+				return 0.0
+			Phase.UP:
+				var ku := float(ai_n + 1) / float(up_ticks)
+				return lerpf(0.0, raised, 1.0 - (1.0 - ku) * (1.0 - ku))
+		return raised
 	var p := posmod(t, period)
 	match phase():
 		Phase.DOWN:
@@ -199,6 +263,15 @@ func tip_y() -> float:
 
 func shadow_amount() -> float:
 	## 0 = no shadow, 1 = full size. Grows through the shadow phase, full during the strike.
+	if mode == Mode.REACTIVE:
+		match phase():
+			Phase.SHADOW:
+				return float(ai_n + 1) / float(T.AI_TELEGRAPH_TICKS)
+			Phase.DOWN, Phase.HOLD:
+				return 1.0
+			Phase.UP:
+				return 1.0 - float(ai_n + 1) / float(up_ticks)
+		return 0.0
 	var p := posmod(t, period)
 	match phase():
 		Phase.SHADOW:
@@ -244,3 +317,125 @@ func _draw() -> void:
 			var a := TAU * float(i) / 32.0
 			points.append(Vector2(cos(a) * half * f, sin(a) * 7.0 * f - 1.0))
 		draw_colored_polygon(points, Color(0.05, 0.03, 0.02, 0.28 * lerpf(0.45, 1.0, amount)))
+
+# ---------------------------------------------------------------- A9 reactive (CHANGE-BRIEF.md §4.3)
+## Every rule counts physics ticks: advance() runs once per tick inside the session's _advance_forks()
+## (priority 10), after the player (priority 0) has moved, so detection reads the jelly's position of
+## the same tick. No randomness: transitions depend only on integer counters, the jelly's x and presence.
+
+func ai_state() -> AiState:
+	return ai
+
+func ai_state_name() -> String:
+	return AiState.keys()[ai]
+
+func ticks_in_state() -> int:
+	return ai_n
+
+func aim_count() -> int:
+	return ai_aim
+
+func cooldown_left() -> int:
+	## Future Idle ticks that still ignore the jelly (0 = the next Idle tick may detect).
+	return ai_cool if ai == AiState.IDLE else 0
+
+func is_held() -> bool:
+	return held
+
+func is_hold_pending() -> bool:
+	return hold_pending
+
+func jelly_dx() -> float:
+	## Horizontal distance from the jelly's centre to the fork's centre (read only).
+	if not is_instance_valid(target):
+		return INF
+	return absf(target.global_position.x - global_position.x)
+
+func _ai_enter(state: AiState, cool: int) -> void:
+	ai = state
+	ai_n = 0
+	ai_aim = 0
+	ai_cool = cool
+
+func _ai_phase() -> Phase:
+	match ai:
+		AiState.TELEGRAPH:
+			return Phase.SHADOW
+		AiState.STAB:
+			return Phase.DOWN if ai_n < down_ticks else Phase.HOLD
+		AiState.RETRACT:
+			return Phase.UP
+	return Phase.SAFE
+
+func _ai_advance() -> String:
+	if held:
+		return ""
+	var present: bool = presence.is_valid() and presence.call()
+	var dx := jelly_dx()
+	var event := ""
+	match ai:
+		AiState.IDLE:
+			ai_n += 1
+			if ai_cool > 0:
+				ai_cool -= 1   # R5: cooldown, the jelly is ignored
+			elif present and dx <= T.AI_DETECT_PX:
+				# R1: Idle -> Track. Revision 1: this tick counts toward the aim if the jelly is in the strike band.
+				_ai_enter(AiState.TRACK, 0)
+				ai_aim = 1 if dx <= T.AI_STRIKE_PX else 0
+		AiState.TRACK:
+			if not present or dx > T.AI_DETECT_PX:
+				_ai_enter(AiState.IDLE, 0)   # R1: Track -> Idle
+			else:
+				ai_n += 1
+				ai_aim = ai_aim + 1 if dx <= T.AI_STRIKE_PX else 0   # R2: leaving the strike band resets the count
+		AiState.TELEGRAPH:
+			ai_n += 1
+			if ai_n >= T.AI_TELEGRAPH_TICKS:
+				_ai_enter(AiState.STAB, 0)   # R3: committed, whatever the jelly does
+				event = "down"
+		AiState.STAB:
+			ai_n += 1
+			if ai_n >= down_ticks + hold_ticks:
+				_ai_enter(AiState.RETRACT, 0)   # R4
+		AiState.RETRACT:
+			ai_n += 1
+			if ai_n >= up_ticks:
+				if hold_pending:
+					# R7: the checkpoint fork finished its attack during a respawn: hold raised.
+					_ai_enter(AiState.IDLE, 0)
+					held = true
+					hold_pending = false
+				else:
+					_ai_enter(AiState.IDLE, T.AI_COOLDOWN_TICKS - 1)   # R5: this tick is cooldown tick 0
+	if ai == AiState.TRACK and ai_aim >= T.AI_AIM_TICKS:
+		_ai_enter(AiState.TELEGRAPH, 0)   # R2: the 6th consecutive strike-band tick
+		event = "shadow"
+		announced = false
+	_apply()
+	if event != "":
+		ai_event.emit(event)
+	return event
+
+func _ai_harmless_in(k: int) -> bool:
+	## R10, conservative: true guarantees the fork is raised exactly k ticks from now, whatever the
+	## jelly does; false makes no promise. e = the earliest k at which a Stab could start.
+	if k < 0:
+		return false
+	if held:
+		return true   # assumes the hold lasts these k ticks, as CYCLE mode assumes for `held`
+	var aim_then_telegraph := T.AI_AIM_TICKS + T.AI_TELEGRAPH_TICKS
+	match ai:
+		AiState.IDLE:
+			# Detection at the earliest on k = cooldown + 1 (aim 1), Telegraph 5 ticks later, Stab 72 after that.
+			return k < ai_cool + 1 + (T.AI_AIM_TICKS - 1) + T.AI_TELEGRAPH_TICKS
+		AiState.TRACK:
+			return k < (T.AI_AIM_TICKS - ai_aim) + T.AI_TELEGRAPH_TICKS
+		AiState.TELEGRAPH:
+			return k < T.AI_TELEGRAPH_TICKS - ai_n
+	# Stab or Retract: r = ticks until the attack ends (Idle with cooldown, or held).
+	var r := (down_ticks + hold_ticks - ai_n) + up_ticks if ai == AiState.STAB else up_ticks - ai_n
+	if k < r:
+		return false
+	if hold_pending:
+		return true
+	return k < r + T.AI_COOLDOWN_TICKS + aim_then_telegraph - 1
