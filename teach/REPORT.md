@@ -141,3 +141,6 @@ The "where a check would show it" column records only which check is designed to
 - Not predicted: whether exactly 220 px counts as inside detection. One hint was given, and AN then read `<=` correctly.
 - Assistance: help locating and opening files, plus one hint. The debrief used the trace, not the live debug view.
 - Tutorial change in response: a first-tick worked example in Exercise 1. The rules and checks are unchanged.
+
+### Next step (Kiran; future work, not part of A9)
+Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike pattern would change when the player jumps, while a moving landing spot would change where they aim.

@@ -180,7 +180,7 @@ Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Termi
 ## Short answers for narration and REPORT (Kiran, 2026-12-10)
 - (a) Fairness: The warning was clear without debug and allowed enough time to dodge.
 - (b) Debug view: The display matched the behavior I observed: tracking appeared in range, warnings preceded attacks, and state/tick counters froze during pause.
-- (c) Next step (PROPOSED, pending Kiran's confirmation): Add difficulty presets, then evaluate how different warning and cooldown durations affect playability.
+- (c) Next step (confirmed by Kiran, 2026-12-10; future work, not part of A9): Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike pattern would change when the player jumps, while a moving landing spot would change where they aim.
 - (d) Contributions: I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, teaching projects, and film tooling. Documentation drafts also received assistance and were reviewed by me.
 - (e) Order: Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
 
