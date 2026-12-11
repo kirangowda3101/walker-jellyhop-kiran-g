@@ -249,7 +249,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
 
 **Tools**
 - Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer. Headless for every test, check and cost run.
-- Claude Code, model `claude-opus-5-5`, `claude_code_version` `2.1.332`. Both values are recorded in every A9 transcript: `sessions/a9/01-inspect-baseline-plan.jsonl`, `02-build-technique-and-rule-tests.jsonl`, `03-build-resume.jsonl` and `04-review-cost-teach-evidence.jsonl`. The prompts are in `prompts/a9/01-*.md` to `04-*.md`.
+- Claude Code, model `claude-opus-5-5`, `claude_code_version` `2.1.332`. Both values are recorded in every A9 transcript, `sessions/a9/01-*.jsonl` to `13-*.jsonl` (session 09 has none: prompt 09 was applied by session 10; rechecked in session 13). The prompts are in `prompts/a9/01-*.md` to `13-*.md`; transcripts over ~1 MB are kept out of git and committed as labelled excerpts (`sessions/a9/*.excerpt.md`).
 - Claude (claude.ai chat): drafted CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8 from Kiran's decisions (CHANGE-BRIEF.md, "Authorship").
 
 **Assets**
@@ -280,14 +280,14 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
   - a test-only fixture for the cost;
   - the aim count includes the Idle → Track tick.
 - Replacing `scripts/run-test.sh` with the A9 handout version (`565d257`).
-- `teach/TUTORIAL.md` and `teach/REPORT.md` are his to write; neither exists yet.
+- `teach/TUTORIAL.md`: written by Kiran (`53db059`; revisions he approved in `3ce13e8`, `f335466` and `b99abde`). `teach/REPORT.md`: §1's learner, objectives and rationale and §3's next step are Kiran's; the §2 analysis and the §3 tables were drafted by Claude Code from the records.
 
 **Commercial-game claims (A9 film)** (added in session 06, 2026-12-09, after Kiran's decision 4; details and quotes in `youtube/claude-liam-jelly-hop-a9/sources.md`):
 - Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006. Read: pages 1–2 of https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a course-handout copy). It supports one claim in the film: FSMs are common in commercial game AI, and F.E.A.R.'s characters use a three-state FSM with A* planning of action sequences on top (p. 1, p. 2).
 - The committed telegraph is **our design choice** (CHANGE-BRIEF.md §1), not attributed to any game.
 - Not used: the Dark Souls 3 blog analysis (dropped by Kiran's decision 4) and Isla's Halo 2 paper.
 
-**Film tools (A9, planned; nothing rendered or voiced yet):** Godot 4.7.2 Movie Maker for the scripted-input gameplay takes (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`); Manim Community 0.20.1 for the show-tell Explain drawings (`youtube/claude-liam-jelly-hop-a9/explain/`); the Brutalist `godot-waikthrough` (walker mode), `show-tell` and `your-turn` skill workflows. Narration (Kokoro `am_onyx`) and the render come after Kiran's observations.
+**Film tools (A9; final render 2026-12-10, re-rendered with the greeting fix):** Godot 4.7.2 Movie Maker for the scripted-input gameplay takes (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`); Manim Community 0.20.1 for the show-tell Explain drawings (`youtube/claude-liam-jelly-hop-a9/explain/`); the Brutalist `godot-waikthrough` (walker mode), `show-tell` and `your-turn` skill workflows; narration voiced locally with Kokoro `am_onyx` ($0.00); a local faster-whisper `base.en` transcript check (`youtube/claude-liam-jelly-hop-a9/tools/whisper_check.py`). Records: CAPTURE.md, "Session 11: final render" and "Session 12: greeting fix".
 
 **Collaborators:** none. A9 is individual work, with AI assistance as recorded above.
 - teach/TUTORIAL.md, Exercise 1 "Worked example: the first tick in the strike band": drafted by Claude (claude.ai) from Kiran's tryout notes (participant AN); approved by Kiran. Tryout notes consolidated from Kiran's reports and confirmed by him (sessions/a9/A9-TRYOUT-AN.md).

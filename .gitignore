@@ -35,3 +35,7 @@ youtube/claude-liam-jelly-hop-a9/exports/
 youtube/claude-liam-jelly-hop-a9/explain/_stills/
 youtube/claude-liam-jelly-hop-a9/explain/media/
 sessions/a9/12-fix-greeting.jsonl
+
+# old A6 transcripts and A6 film QC (not A9)
+sessions/a6/*.jsonl
+youtube/claude-liam-jelly-hop-gamedev/_qc/

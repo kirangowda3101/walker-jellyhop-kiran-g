@@ -1,6 +1,6 @@
 # REPORT — Teaching a reactive fork state machine (A9)
 
-Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Pending items are marked.
+Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Status lines updated in session 13 (2026-12-10) to the recorded human checks and tryout; the one item still pending is marked (§2.5, Kiran's rationale for the rig choice).
 
 ## 1. Learner, objectives and rationale
 
@@ -81,7 +81,7 @@ The state machine uses no randomness. Its transitions depend only on integer tic
 - **The L key isn't shown on screen.** Level 1's win-screen text is unchanged, because `test_slice.gd:794` asserts its exact lines. README.md documents the shortcut (CHANGE-BRIEF.md Revision 1).
 - **The cost fixture is test-only.** Level 2 has 4 reactive forks; the 8-fork measurement uses `cost_ai_fixture.gd`, which isn't part of the game.
 - **Wall-time caveat.** The cost is a difference of whole-frame wall times, on one machine (Apple M4), headless. It isn't a profiler measurement of `advance()` alone, and it doesn't cover a windowed or GPU-bound frame.
-- **Not yet checked by eye.** The scenarios have been checked by the headless rule tests, with scenario 2 only partly covered (2.1). They have also been checked in six scripted-input film takes, rendered by Godot (2.6). Neither is a human judgement. Whether the Telegraph reads well and feels fair in play, and whether the debug view shows the decision the tests assert, are human checks that are still PENDING (TEST-REPORT.md, A9, "Human checks"; `sessions/a9/A9-HUMAN-RECORD.md`, which replaces A9-HUMAN-CHECKS.md).
+- **Checked by eye by one person.** The scenarios are checked by the headless rule tests, with scenario 2 only partly covered (2.1), and in six scripted-input film takes, rendered by Godot (2.6); neither is a human judgement. Kiran then checked the game in two gameplay passes (2026-12-10): the warning was clear without the debug view and allowed enough time to dodge, and the debug view matched the behaviour he observed (TEST-REPORT.md, A9 human checks; `sessions/a9/A9-HUMAN-RECORD.md`). These are one person's judgements, not a wider playtest.
 
 ### 2.5 The Ex2 and Ex3 scaffolding (session 05 design; labelled in session 06)
 
@@ -105,27 +105,27 @@ The state machine uses no randomness. Its transitions depend only on integer tic
   - **L loads Level 2** from Level 1's win screen (Level 1 won by key events, 0 splats);
   - **Esc freezes the forks mid-telegraph** (91 paused ticks, every counter unchanged, resume by exactly 1 tick, Stab after 72 playing ticks);
   - **Level 1 keeps its fixed cycle** (all 5 forks CYCLE; cycle position +1 on every one of 2875 fork-ticks checked; fork 1 strikes its empty plate with the jelly on P0; F3 shows nothing).
-- These are scripted runs, not playtests. Human play is still pending (`sessions/a9/A9-HUMAN-RECORD.md`).
+- These are scripted runs, not playtests. Kiran's own play is recorded separately (gameplay passes 1 and 2, 2026-12-10, `sessions/a9/A9-HUMAN-RECORD.md`); the film quotes his words and does not show his play as footage.
 - **One limit seen in the footage:** Level 2's intro looks like Level 1's, so the L take doesn't visibly say "Level 2". The scene change is proven by the take's checks, not by the picture.
 
 ## 3. Predicted vs observed
 
 The predictions are Kiran's (CHANGE-BRIEF.md §6). The observed columns are filled only from a recorded fresh-clone walkthrough and a recorded tryout.
 
-| # | Predicted learner challenge (§6) | Where a check would show it | Fresh-clone walkthrough: PENDING | Tryout: PENDING |
+| # | Predicted learner challenge (§6) | Where a check would show it | Fresh-clone walkthrough (assisted, 2026-12-10) | Tryout (AN, 2026-12-10, Exercise 1) |
 |---|---|---|---|---|
-| 1 | Counting rendered frames instead of physics ticks. | the tick counts in all three checks, which assert exact physics ticks | PENDING | PENDING |
-| 2 | Cancelling Telegraph when the jelly leaves. | `check_telegraph.gd`, run B (message: "Leaving range changed the attack time. …") | PENDING | PENDING |
-| 3 | Accumulating six ticks across separate visits instead of consecutive contact. | `check_detection.gd`, `no-telegraph-after-interrupted-contact` (message: "Telegraph started after interrupted contact. …") | PENDING | PENDING |
-| 4 | Entering or leaving a state one tick early. | exact-tick assertions in each check (e.g. `track-on-first-tick-within-220`, `reacts-again-on-idle-tick-48`) | PENDING | PENDING |
-| 5 | Assuming passing checks prove the warning feels fair. | no check can show it; objective 4 (learner explanation) and play | PENDING | PENDING |
+| 1 | Counting rendered frames instead of physics ticks. | the tick counts in all three checks, which assert exact physics ticks | not testable (assisted) | not reported; one pass doesn't prove mastery of the two clocks |
+| 2 | Cancelling Telegraph when the jelly leaves. | `check_telegraph.gd`, run B (message: "Leaving range changed the attack time. …") | not testable (assisted) | not tested (Exercise 1 only) |
+| 3 | Accumulating six ticks across separate visits instead of consecutive contact. | `check_detection.gd`, `no-telegraph-after-interrupted-contact` (message: "Telegraph started after interrupted contact. …") | not testable (assisted) | not seen; AN described the reset and the check passed |
+| 4 | Entering or leaving a state one tick early. | exact-tick assertions in each check (e.g. `track-on-first-tick-within-220`, `reacts-again-on-idle-tick-48`) | not testable (assisted) | uncertainty about the first aim tick; the final code passed |
+| 5 | Assuming passing checks prove the warning feels fair. | no check can show it; objective 4 (learner explanation) and play | not testable (assisted) | not seen; AN separated tested scenarios from fairness in play |
 
 The "where a check would show it" column records only which check is designed to catch each mistake; three of those mistakes were reproduced as typical wrong answers (`teach/DEBUGGING.md` C1–C3). That is evidence about the checks, not about learners.
 
-**Every effectiveness claim is predicted until a real tryout is recorded.** No learner has used the tutorial or the exercises yet.
+**One real tryout is recorded** (participant AN, Exercise 1, below). Every effectiveness claim beyond that one participant and that one exercise is still predicted.
 
 ### Fresh-clone walkthrough observations (assisted, 2026-12-10)
-- None of the five predicted learner challenges could be tested properly, because the walkthrough was assisted. They stay to be compared against the real tryout (PENDING).
+- None of the five predicted learner challenges could be tested properly, because the walkthrough was assisted. They were compared against the real tryout instead (participant AN, below).
 - **Not predicted:** a setup problem. The tutorial didn't say which Terminal and folder to run the commands from. Fixed in TUTORIAL.md ("Getting started": cd to the cloned folder, then pwd). Also not predicted: Fn + F3 was needed on the tested Mac laptop (noted beside the shortcut).
 - The assisted run of all three exercises from the clone passed (8/0, 6/0, 7/0; logs/a9-walkthrough-assisted_*), so the tutorial's commands, paths and expected outputs are correct as written.
 

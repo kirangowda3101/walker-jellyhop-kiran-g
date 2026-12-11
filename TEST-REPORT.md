@@ -996,11 +996,11 @@ Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-l
 
 | Check | Owner | Result |
 |---|---|---|
-| Debug view in play (Level 2, F3): does it show the decision the tests assert? (R11) | Kiran | **PENDING** |
-| Telegraph readability and fairness in play, several runs of each scenario (§4.6: single fork, two adjacent forks, respawn on a reactive checkpoint) | Kiran | **PENDING** |
-| L on Level 1's win screen loads Level 2; N only mutes; Enter replays | Kiran | **PENDING** |
-| Fresh-clone walkthrough (clone, import, run the game, both teach projects and every check) | Kiran | **PENDING** |
-| Learner tryout (objective 4, the learner's explanation) | Kiran | **PENDING** |
+| Debug view in play (Level 2, F3): does it show the decision the tests assert? (R11) | Kiran | PENDING at session 04; **DONE 2026-12-10** (gameplay pass 1, below) |
+| Telegraph readability and fairness in play, several runs of each scenario (§4.6: single fork, two adjacent forks, respawn on a reactive checkpoint) | Kiran | PENDING at session 04; **DONE 2026-12-10** (gameplay passes 1 and 2, below) |
+| L on Level 1's win screen loads Level 2; N only mutes; Enter replays | Kiran | PENDING at session 04; **DONE 2026-12-10** (gameplay pass 1, below) |
+| Fresh-clone walkthrough (clone, import, run the game, both teach projects and every check) | Kiran | PENDING at session 04; **DONE (assisted) 2026-12-10** (below) |
+| Learner tryout (objective 4, the learner's explanation) | Kiran | PENDING at session 04; **DONE 2026-12-10** (participant AN, Exercise 1; below) |
 
 ### A9 human checks: gameplay pass 1 (Kiran, 2026-12-10, revision 04886aa, Godot 4.7.2, Compatibility, macOS)
 | Check | Result | Kiran's observation (summary; full text in sessions/a9/A9-HUMAN-RECORD.md) |
@@ -1008,9 +1008,9 @@ Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-l
 | Debug visualization (HUMAN CHECK) | PASS | Fn + F3 shows bands, states, aim, cooldown and the tracking line; entering blue gives Track and the yellow line, leaving gives Idle |
 | In play, Level 1 boundaries (HUMAN CHECK) | PASS | fixed-rhythm forks; N mutes music only and restores it; Esc freezes and resumes; win text unchanged; Enter restarts; L loads Level 2 |
 | In play, Level 2 scenarios (HUMAN CHECK) | PASS | warning clear without debug, enough time to dodge; pause freezes warning and tick counter; crossing right after the rise works; neighbouring warnings distinguishable; respawn protected, then a brief rest |
-| Not observed in pass 1 | PENDING | movement feel, F3 in the Level 1 intro, aim 1 to 6, rim targeting, plate 3 rim, Level 2 win screen |
-| Fresh-clone walkthrough (HUMAN CHECK) | PENDING | |
-| Tryout (HUMAN CHECK) | PENDING | |
+| Not observed in pass 1 | PENDING after pass 1; observed in gameplay pass 2 (below) | movement feel, F3 in the Level 1 intro, aim 1 to 6, rim targeting, plate 3 rim, Level 2 win screen |
+| Fresh-clone walkthrough (HUMAN CHECK) | PENDING after pass 1; DONE (assisted) 2026-12-10, below | |
+| Tryout (HUMAN CHECK) | PENDING after pass 1; DONE 2026-12-10, below | |
 
 ### A9 assisted fresh-clone walkthrough — 2026-12-10
 
@@ -1018,7 +1018,12 @@ Clone revision: b925fd4. Both imports succeeded. Untouched Ex1 failed on asserti
 
 Evidence: logs/a9-walkthrough-assisted_check_*_60fps.log and sessions/a9/A9-HUMAN-RECORD.md.
 
-Finding: identifying the correct Terminal and working directory required help. Independent learner tryout: PENDING.
+Finding: identifying the correct Terminal and working directory required help. Independent learner tryout: PENDING at the time of the walkthrough; done later the same day (participant AN, row below).
+
+| Check | Result | Evidence |
+|---|---|---|
 | Inspect-and-revise (observation-driven) | DONE 2026-12-10 | observation: the walkthrough's setup difficulty (which Terminal and folder) and Fn + F3 on the tested Mac; revision: TUTORIAL.md "Getting started" location step with cd and pwd, plus the Fn + F3 note (approved by Kiran) |
 | Tryout (HUMAN CHECK) | DONE 2026-12-10 | participant AN (initials, consent given), in person, fresh clone at 8ce8391, Exercise 1, about 18 min, one boundary hint plus help locating files; check_detection 8/0 PASS (evidence/a9-tryout-AN/); tutorial change: first-tick worked example. Full record: sessions/a9/A9-TRYOUT-AN.md |
 | In play, gameplay pass 2 (HUMAN CHECK) | DONE 2026-12-10 | movement smooth; Fn+F3 skips the Level 1 intro with no bands; aim seen rising then 0 at Telegraph (a 6 not visually confirmed; by design aim resets on the transition tick); rim still targeted (125 px); plate 4 tracks from plate 3's rim without telegraphing; Level 2 win screen replays and F3 still toggles. All gameplay rows observed. |
+| Final film viewing (HUMAN CHECK) | DONE 2026-12-10 | Kiran watched the first final render (SHA-256 08eec095…5a7c) and asked for "Hello" instead of "Hallo"; he watched the re-render `claude-liam-jelly-hop-a9.mp4` (10:47.9, SHA-256 c698b365…6873) and found no issues. sessions/a9/A9-HUMAN-RECORD.md section 8; youtube/claude-liam-jelly-hop-a9/CAPTURE.md, "Session 12: greeting fix" |
+| Upload and reviewer access (HUMAN CHECK) | DONE 2026-12-10 | YouTube unlisted https://youtu.be/Pre605xu2Gk, uploaded from that original file; the video plays in a logged-out private window and the GitHub repository opens logged out (Kiran). sessions/a9/A9-HUMAN-RECORD.md section 8 |

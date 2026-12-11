@@ -1,0 +1,176 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 38,
+  "duration_ms": 406159,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== TRACKED CHANGES ===
+ M A9-CHECKLIST.md
+ M README.md
+ M SOURCES.md
+ M SUBMISSION.md
+ M TEST-REPORT.md
+ M teach/REPORT.md
+
+=== NEW FILES ===
+?? sessions/a9/11-final-render.excerpt.md
+?? sessions/a9/12-fix-greeting.excerpt.md
+?? sessions/a9/13-pre-tag-pass.jsonl
+?? sessions/a9/13-review-bundle.txt
+
+=== DIFF STAT ===
+ A9-CHECKLIST.md | 90 ++++++++++++++++++++++++++++-----------------------------
+ README.md       |  2 +-
+ SOURCES.md      |  6 ++--
+ SUBMISSION.md   | 21 +++++++-------
+ TEST-REPORT.md  | 23 +++++++++------
+ teach/REPORT.md | 22 +++++++-------
+ 6 files changed, 85 insertions(+), 79 deletions(-)
+
+=== FINAL REPORT ===
+The pre-tag pass is finished and nothing is committed. Six files are edited and two excerpts are new. One problem needs your decision before tagging: checklist row 9.7's own test (`git diff … -- godot/ teach/`) would fail as written.
+
+## 1. Excerpts and transcripts
+
+| Excerpt | Bytes | Source bytes / lines | Source SHA-256 | Tool calls / errors / denials | Scan |
+|---|---|---|---|---|---|
+| `11-final-render.excerpt.md` | 40,219 | 4,353,522 / 812 | `b7043105…a558` | 94 / 1 / 0 | 4 hits, 0 redactions. All harmless: a tool-call description ("Inspect the sk- scan hit") and the word "task-notification" |
+| `12-fix-greeting.excerpt.md` | 25,718 | 2,502,617 / 448 | `133417e9…b836` | 52 / 1 / 0 | 0 hits |
+
+Both raw files were already in `.gitignore` (lines 26 and 37).
+
+| Transcript | Size | State |
+|---|---|---|
+| 01, 02 | 516 KB, 198 KB | committed raw |
+| 03, 04, 05, 06, 07, 08, 10, 11, 12 | 1.0–7.4 MB | excerpted and ignored |
+| **13-pre-tag-pass** (this session) | **819,477 bytes and growing** | **untracked and not ignored.** If it ends under ~1 MB, commit it raw; otherwise excerpt it and ignore it. Only you can do this after the session closes. |
+
+## 2. SUBMISSION.md, the A9 block as it now reads
+
+Every field is filled. The fields the earlier blocks already had were refreshed, and the following lines are new:
+- Git tag and submitted commit SHA: a9 (the final submitted SHA is given in the Canvas note)
+- Game-source revision shown in the film: 18a5abc (game source unchanged through the a9 tag; verified by git diff in the final audit)
+- Exercises and their checks:
+  - starter all FAIL on assertions: 4/4, 4/2, 2/5;
+  - solution all PASS: 8/0, 6/0, 7/0;
+  - the same counts in the session 07 rehearsal and the assisted walkthrough.
+- Measured cost: 0.0074–0.0102 ms per fork per tick (three runs), 8 forks, Apple M4, budget 0.02 ms, headless CPU only.
+- Tryout: AN, 2026-12-10, Exercise 1, about 18 minutes, 8/8 PASS, one boundary hint plus help finding files; first-tick worked example added; Exercises 2–3 not tried by a learner.
+- Film: https://youtu.be/Pre605xu2Gk (unlisted, reviewer access checked), `claude-liam-jelly-hop-a9.mp4`, SHA-256 `c698b365…6873`.
+- The line "DRAFT — Kiran approves or edits before tagging" sits directly above:
+  - **Summary of my work.** In first person, it lists what you did separately from what Claude Code and Claude chat did. Your part: your decisions, the brief sections you wrote, R10 simplified, Revisions 1–2, approving the rigs, the CLAUDE.md review (`d32245d`), the wrapper, the tutorial explanations, both gameplay passes, the walkthrough, the tryout, the final viewing, the upload and the access check.
+  - **Known limitations.** The same five points as README's "Known limitations", in the same order.
+
+The full text is in `SUBMISSION.md` lines 41–59.
+
+## 3. Checklist
+
+**Changed to DONE (or DONE through S12):**
+- 2.3–2.6, 2.19, 2.21, 2.22
+- 3.3, 3.5
+- 4.9
+- 5.1, 5.2, 5.4–5.12
+- 6.2, 6.3, 6.8
+- 9.9, set as you asked. Section 9's table has no evidence column, so the evidence went into the status cell.
+
+**Also fixed:** row 2.19 had one cell too many. Every table now matches its header's width (checked by script).
+
+**Still open:**
+
+| Row | Status | Reason |
+|---|---|---|
+| 9.1–9.7, 6.10 | PENDING (final audit) | Each needs the a9 tag to exist. |
+| 9.7 | **Problem** | `godot/` hasn't changed since `18a5abc`. But `b63b539` (the scaffolding labels) changed `teach/*/ex2_fork.gd` and `ex3_fork.gd` after `18a5abc`, so the row's `-- godot/ teach/` test would not come back empty. Decide whether "game source" means `godot/` (as SUBMISSION.md says) or reword the row. |
+| 9.8 | PENDING | The Canvas note. |
+| 2.20 | DRAFT → your review | DEBUGGING.md's header still says your review is pending. |
+| 6.4 | one line left | `teach/REPORT.md:99`, your rationale for the rig choice, still says PENDING. |
+| 6.6, 7.1–7.5 | yours, partly done | FRICTIONAL has only two A9 entries so far. |
+| 8.1–8.4 | yours | SOURCES review; being able to explain the code and the checks. |
+
+## 4. Stale claims
+
+| Where | Text | Still true? | Action |
+|---|---|---|---|
+| README.md:337 | "not yet tagged" | yes | left |
+| README.md:339 | "with Revision 1" | no, Revision 2 exists too | fixed |
+| README.md:351 | DEBUGGING.md "(draft)" | yes, its review is pending | left |
+| TEST-REPORT.md:848, SOURCES.md:245 | "Not yet reviewed by Kiran" | can't tell from the record | reported; you confirm |
+| TEST-REPORT.md:999–1003, 1011–1013, 1021 | human checks PENDING | no | fixed, marked "PENDING at session 04; DONE …"; header added to rows that had none; film-viewing and access rows added |
+| teach/REPORT.md:3, 84, 108, 115–121, 125, 128 | not checked by eye, "no learner", PENDING table columns | no | fixed (analysis sections only) |
+| teach/REPORT.md:99 | your rationale for the rigs: PENDING | yes | reported; your text |
+| SOURCES.md:252 | transcripts and prompts "01–04" | no | fixed to 01–13 (model and version rechecked in each) |
+| SOURCES.md:283 | TUTORIAL and REPORT "neither exists yet" | no | fixed |
+| SOURCES.md:289 | film "nothing rendered or voiced yet" | no | fixed |
+| SUBMISSION.md:47, 54, 57, 58 | PENDING fields | no | filled |
+| A9-CHECKLIST.md | many rows | mostly no | fixed (section 3) |
+| teach/TUTORIAL.md:3 | "walkthrough, playtesting and learner tryout remain pending" | no | reported (your file) |
+| FRICTIONAL.md:1071 | "The tryout is pending." | no longer, though it was true when written | reported (your file) |
+| A9-HUMAN-RECORD.md:176, 206 | tryout and upload PENDING | no (superseded by later lines) | reported (human record) |
+| CAPTURE.md:249 | "needs Kiran's viewing (PENDING). Not uploaded." | no | reported (outside the named files) |
+
+## 5. Events not yet in FRICTIONAL.md
+
+For you to add in your own words:
+1. **Session 02 stopped at the win-screen gate**, offering three options. Sources: `frictional-notes.md` (Session 02), `02-review-bundle.txt`, DEBUGGING A1, Revision 1 "Compatibility". Your "option 1" choice is presumably this one.
+2. **Terminal menu freeze.** Only named in `A9-HUMAN-REQUEST.md:65` and checklist 7.1. No details are recorded anywhere, so it can come only from your memory.
+3. **Godot crash during the captures.** The closest record is DEBUGGING E3: the session 06 import aborted (exit 134) and the retry exited 0 (06 excerpt L486). If your crash was a different one, in a window, it isn't recorded.
+4. **Session 07 stopped at the usage limit, then resumed as session 08.** Sources: 07 excerpt lines 779 and 809 ("You've hit your 5-hour limit"), `07-review-bundle.txt:48`, `prompts/a9/08-*.md:1`.
+5. **The 125 px band.** Sources: `01-report.md` "Open decisions", Revision 1 (`a145d36`), gameplay pass 2 row 4.4.
+6. **R10 simplified to a conservative guarantee.** Source: CHANGE-BRIEF "Kiran's review" (line 23). This happened in claude.ai chat, before `60ec18a`.
+7. **The starter leaked an answer, and the fix.** Sources: DEBUGGING D4, Revision 2 (`3954d08`), `393e2f7`, the rigcopy control log, labelling `b63b539`.
+8. **"Hallo" changed to "Hello".** Sources: human record §8, CAPTURE Session 12, DEBUGGING F1, `05dd84e`.
+
+Also found in the records:
+- the tests compared against the code's own constants, so the `brief-values-pinned` check was added (S04);
+- the first cost attempt failed (DEBUGGING B2–B3);
+- an `rm -rf` was blocked (D2);
+- the session 03 parse errors and the R8 test indexing error (A2–A3);
+- the tutorial review: two corrections adopted, six not;
+- a Mermaid-parser install was denied;
+- aim 6 was never visually confirmed (pass 2).
+
+## 6. Rubric map
+
+| Criterion | Evidence | Gap |
+|---|---|---|
+| Brief (6) | CHANGE-BRIEF.md (`60ec18a`, before the first prompt), Revisions 1–2 | none |
+| Concept and implementation (14) | `fork.gd`, `level2.tscn`, `ai_debug_view.gd`, `test_a9_*` with logs, `cost_ai` runs 1–3, TEST-REPORT A9, gameplay passes 1–2 | scenario 2 is only partly covered by rule tests; the cost is headless on one machine |
+| Tutorial and exercises (16) | `teach/TUTORIAL.md`, starter and solution, identical checks, logs, DEBUGGING.md, LICENSE | DEBUGGING.md is unreviewed; Exercises 2–3 not tried by a learner |
+| Film (12) | YouTube link, CAPTURE.md, `final-s12/qc/` | none known |
+| Report (8) | `teach/REPORT.md` | line 99 is still PENDING |
+| Tryout (4) | `A9-TRYOUT-AN.md`, `evidence/a9-tryout-AN/` (committed) | one participant, one exercise |
+| Frictional (10) | FRICTIONAL.md, two A9 entries | **the biggest gap:** most of the A9 account isn't written yet (list in section 5) |
+| GitHub/Canvas (10) | README, SUBMISSION, `prompts/a9/`, transcripts | tag, audit and Canvas note pending; the 9.7 problem; the session 13 transcript |
+
+## 7. git status --short (151 untracked `evidence/*.json` left out; they were there at the start)
+
+```
+ M A9-CHECKLIST.md
+ M README.md
+ M SOURCES.md
+ M SUBMISSION.md
+ M TEST-REPORT.md
+ M teach/REPORT.md
+?? godot/**/*.gd.uid           (26 files, Godot-generated, already there at the start)
+?? sessions/a6/session-4a.jsonl, 4d, 7a, 7c   (1.0–1.5 MB, A6, not ignored, already there)
+?? sessions/a9/11-final-render.excerpt.md
+?? sessions/a9/12-fix-greeting.excerpt.md
+?? sessions/a9/13-pre-tag-pass.jsonl
+?? youtube/claude-liam-jelly-hop-gamedev/_qc/contact_sheet.png + 4 logs   (not A9, not ignored, already there)
+```
+
+`git diff --stat`: 6 files changed, 85 insertions(+), 79 deletions(-).
+- A9-CHECKLIST.md 90
+- SUBMISSION.md 21
+- TEST-REPORT.md 23
+- teach/REPORT.md 22
+- SOURCES.md 6
+- README.md 2
+
+The four A6 transcripts and the gamedev PNG are untracked and not ignored, and the A6 transcripts are over 1 MB. They will get swept up by any `git add -A`, so decide on them before the tag.
+
+I stopped here, with nothing added, committed or tagged.

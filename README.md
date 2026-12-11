@@ -336,7 +336,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 
 ## Assignment 9 — teach one game-AI technique (tag `a9`, not yet tagged)
 
-**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revision 1.
+**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revisions 1 and 2.
 
 **What A9 added**
 - **A reactive fork, a finite state machine:** Idle → Track → Telegraph → Stab → Retract → Idle, in `godot/features/fork/fork.gd` (`REACTIVE` mode; the fixed `CYCLE` mode is unchanged).
