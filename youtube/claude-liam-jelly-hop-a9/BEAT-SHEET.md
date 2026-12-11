@@ -55,7 +55,7 @@ Drafted by Claude Code: structure in session 05; **session 06 (2026-12-09)** upd
 | K1 | Close | 0:30 | drawing: two columns, "checks prove" / "eyes judge" | What the checks prove (R1–R11, RR, exercise checks, cost) and what they don't (fairness, readability, learning). |
 | K2 | Close | 0:20 | drawing or tryout still | **PENDING (human)**: what the tryout showed, or that there wasn't one. |
 | K3 | Close | 0:15 | drawing | One next step. **PENDING (human)**. |
-| K4 | Close | 0:25 | drawing: human / AI | Human and AI contributions (CHANGE-BRIEF.md "Authorship", SOURCES.md). **PENDING (human)** for Kiran's own words. |
+| K4 | Close | 0:25 | drawing: human / AI | Human and AI contributions (CHANGE-BRIEF.md "Authorship", SOURCES.md). Filled in the final render from Kiran's answer (d), sessions/a9/A9-HUMAN-RECORD.md, Short answers. |
 | K5 | Close | 0:15 | revision slate | The revision shown: rev `18a5abc`, build_id `3a4dc17f…d4a3` (`capture/take-run.txt`). |
 | BVDT | Verdict | 0:25 | `ClaudeVerdictArtifact` | Observed working (headless and in the scripted takes), untested (play feel, tryout), planned. **PENDING (human)** for anything from play. |
 | BHTF | Your Turn | 0:30 | `ClaudeComposerAsk`, "Your turn." | One relevant Walker prompt, read in full, and one experiment. |

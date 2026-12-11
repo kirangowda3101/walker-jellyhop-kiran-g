@@ -267,7 +267,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
   - both teaching projects, `teach/starter/` and `teach/solution/`, with their checks (04);
   - drafts of `teach/DEBUGGING.md`, `sessions/a9/frictional-notes.md`, `sessions/a9/04-outstanding.md`, and these A9 sections of TEST-REPORT.md, README.md and SOURCES.md (04).
 - **Claude (claude.ai chat):** CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8. It also pointed out three separate pieces of code a learner could write (CHANGE-BRIEF.md, "Authorship").
-- teach/TUTORIAL.md: structure and Mermaid state diagram drafted by Claude (claude.ai) from the session-06 tutorial packet; all explanations written by Kiran.
+- teach/TUTORIAL.md: structure and Mermaid state diagram drafted by Claude (claude.ai) from the session-06 tutorial packet; Kiran reviewed and approved the tutorial, whose prose and explanations received substantial AI drafting assistance from Claude (claude.ai chat) (corrected 2026-12-10; see the authorship correction below).
 
 **Written or decided by Kiran**
 - CHANGE-BRIEF.md §2 (the learner), §3 (learning objectives), §5 (exercise plan, including the three failure messages the checks print word for word), §6 (predicted learner challenges) and the last answer in §8. These are merged with no wording changes (CHANGE-BRIEF.md, "Authorship").
@@ -280,7 +280,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
   - a test-only fixture for the cost;
   - the aim count includes the Idle → Track tick.
 - Replacing `scripts/run-test.sh` with the A9 handout version (`565d257`).
-- `teach/TUTORIAL.md`: written by Kiran (`53db059`; revisions he approved in `3ce13e8`, `f335466` and `b99abde`). `teach/REPORT.md`: §1's learner, objectives and rationale and §3's next step are Kiran's; the §2 analysis and the §3 tables were drafted by Claude Code from the records.
+- `teach/TUTORIAL.md`: reviewed and approved by Kiran, with substantial AI drafting assistance from Claude (claude.ai chat) (authorship correction 2026-12-10; `53db059`; revisions he approved in `3ce13e8`, `f335466` and `b99abde`). `teach/REPORT.md`: §1's learner, objectives and rationale and §3's next step are Kiran's; the §2 analysis and the §3 tables were drafted by Claude Code from the records.
 
 **Commercial-game claims (A9 film)** (added in session 06, 2026-12-09, after Kiran's decision 4; details and quotes in `youtube/claude-liam-jelly-hop-a9/sources.md`):
 - Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006. Read: pages 1–2 of https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a course-handout copy). It supports one claim in the film: FSMs are common in commercial game AI, and F.E.A.R.'s characters use a three-state FSM with A* planning of action sequences on top (p. 1, p. 2).
@@ -291,3 +291,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
 
 **Collaborators:** none. A9 is individual work, with AI assistance as recorded above.
 - teach/TUTORIAL.md, Exercise 1 "Worked example: the first tick in the strike band": drafted by Claude (claude.ai) from Kiran's tryout notes (participant AN); approved by Kiran. Tryout notes consolidated from Kiran's reports and confirmed by him (sessions/a9/A9-TRYOUT-AN.md).
+
+
+### Authorship correction (Kiran, 2026-12-10)
+Earlier records described the explanations in teach/TUTORIAL.md as written by Kiran: the commit message of 53db059 ("teach/TUTORIAL.md (Kiran's explanations; ...)"), the earlier version of the TUTORIAL.md line above, checklist row 2.19, and a README limitation line. That was inaccurate. The tutorial prose and explanations received substantial AI drafting assistance from Claude (claude.ai chat); Kiran reviewed, corrected and approved them. The original logs and commit history are kept unchanged; this note and the corrected current lines supersede the earlier claims.

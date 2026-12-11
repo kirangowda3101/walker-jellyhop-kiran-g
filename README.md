@@ -378,7 +378,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - Kiran checked the game by eye in two gameplay passes (2026-12-10): the warning read clearly without the debug view, and the debug view matched the behaviour (TEST-REPORT.md, A9 human checks). These are one person's judgements, not a wider playtest.
 - The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only.
 - The automated checks prove the tick-level behaviour, not that a learner understood it. One real learner (AN) worked Exercise 1 (8/8, with one hint); Exercises 2 and 3 have not been tried by a learner (sessions/a9/A9-TRYOUT-AN.md).
-- `teach/TUTORIAL.md` (Kiran's) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it.
+- `teach/TUTORIAL.md` (reviewed and approved by Kiran; substantial AI drafting assistance) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it.
 - The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
 
 **Film:** https://youtu.be/Pre605xu2Gk (YouTube, unlisted; plays in a logged-out private window, checked 2026-12-10). File `claude-liam-jelly-hop-a9.mp4` (final render, not in git), SHA-256 `c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873`; record in [youtube/claude-liam-jelly-hop-a9/CAPTURE.md](youtube/claude-liam-jelly-hop-a9/CAPTURE.md), "Session 12: greeting fix".
