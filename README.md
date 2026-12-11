@@ -348,7 +348,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - **Level 2** (`godot/game/level2.tscn`): six plates and four reactive forks, the same width as Level 1. Level 1 is unchanged, with fixed-cycle forks.
 - **AI debug view** (`godot/features/fork/ai_debug_view.gd`), Level 2 only. It shows each fork's detection band (220 px) and strike band (125 px), its state and ticks in state, the aim count, the cooldown, and a line to the jelly while tracking.
 - **Rule tests** `godot/tests/test_a9_*.gd` (R1–R11 and RR) and a CPU cost script, `godot/tests/cost_ai.gd`.
-- **Teaching projects** `teach/starter/` and `teach/solution/`: three greybox exercises with automatic checks. Also `teach/DEBUGGING.md` (draft) and `teach/LICENSE` (MIT).
+- **Teaching projects** `teach/starter/` and `teach/solution/`: three greybox exercises with automatic checks. Also `teach/DEBUGGING.md` (reviewed by Kiran, 2026-12-10) and `teach/LICENSE` (MIT).
 
 **Play Level 2**
 - **Directly:** open `godot/` in Godot 4.7.2, open `res://game/level2.tscn` and press **F6** (Run Current Scene). From a terminal: `godot --path godot res://game/level2.tscn`.

@@ -1,6 +1,6 @@
 # DEBUGGING — what actually went wrong while building the reactive fork and its exercises
 
-Draft by Claude Code from session logs; Kiran's review: PENDING. Tryout entries: see T1 and T2 (participant AN, 2026-12-10).
+Draft by Claude Code from session logs; Kiran's review: done 2026-12-10 (accurate; one stale line about the tryout corrected). Tryout entries: see T1 and T2 (participant AN, 2026-12-10).
 
 Each entry has the symptom, the output or observation that revealed it, the fix and a source. Sources are a session transcript in `sessions/a9/` with its line number (`file.jsonl:line`) or a log with its line number. Session lines carry UTC timestamps. Only failures that happened are listed; nothing here is predicted.
 
@@ -161,7 +161,7 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 - **Meaning of the cooldown count:** session 03 defined the Idle entry tick as cooldown tick 0, with `cooldown_left()` reading 47 on entry (`sessions/a9/03-build-resume.jsonl:838`). That was a definition, not a failure. The teach projects count Idle ticks instead (`b.ticks >= b.cooldown`, so the jelly is ignored on Idle ticks 0–47), and their checks assert the same tick, Idle tick 48, as R5.
 
 ## Tryout entries
-PENDING. No learner tryout has happened yet.
+PENDING. A learner tryout has since happened (participant AN, 2026-12-10; sessions/a9/A9-TRYOUT-AN.md); its findings are T1 and T2 below.
 
 
 ## Tryout findings (participant AN, 2026-12-10, Exercise 1; details in sessions/a9/A9-TRYOUT-AN.md)
