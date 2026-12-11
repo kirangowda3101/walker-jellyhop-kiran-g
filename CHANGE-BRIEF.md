@@ -243,3 +243,8 @@ Exercise 2 (objective 2; check_telegraph.gd): A labelled scripted rig gets the f
 
 Exercise 3 (objective 3; check_recovery.gd): Scripted scaffolding supplies the earlier stages. You write the descent/hold distinction, the transition to Retract, the return to Idle, and the cooldown gate. The check verifies seven ticks down, eighteen holding, seventeen retracting, and forty-eight Idle ticks before detection resumes.
 - Typical failure message (unchanged check output): `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.`
+
+
+### Revision 5 — 2026-12-11 (documentation clarification; after implementation)
+- Revision 4’s “Written by Kiran” credits the final wording Kiran supplied. Its reference to assistance describes the reference drafts he read and the assembly/insertion work; it does not claim that every part of the teaching package was unaided. The specific division of work remains recorded in SOURCES.md. Revisions 1–4 remain unchanged as history.
+- The tutorial’s first-tick explanation now uses sentences Kiran already supplied in his Exercise 1 paragraph, moved without rewording. The numerical table is retained with its drafting credit. Rules, checks, values and learner stubs are unchanged.

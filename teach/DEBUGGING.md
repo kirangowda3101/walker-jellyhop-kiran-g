@@ -161,7 +161,7 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 - **Meaning of the cooldown count:** session 03 defined the Idle entry tick as cooldown tick 0, with `cooldown_left()` reading 47 on entry (`sessions/a9/03-build-resume.jsonl:838`). That was a definition, not a failure. The teach projects count Idle ticks instead (`b.ticks >= b.cooldown`, so the jelly is ignored on Idle ticks 0–47), and their checks assert the same tick, Idle tick 48, as R5.
 
 ## Tryout entries
-PENDING. A learner tryout has since happened (participant AN, 2026-12-10; sessions/a9/A9-TRYOUT-AN.md); its findings are T1 and T2 below.
+Completed: participant AN, 2026-12-10, Exercise 1; see sessions/a9/A9-TRYOUT-AN.md and findings T1 and T2 below.
 
 
 ## Tryout findings (participant AN, 2026-12-10, Exercise 1; details in sessions/a9/A9-TRYOUT-AN.md)

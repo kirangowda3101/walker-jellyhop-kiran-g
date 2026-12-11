@@ -845,7 +845,7 @@ Kiran: In its r1 comparison (TUNING.md, "A7 — landing, r1: Claude's comparison
 
 ## A9
 
-Written by Claude Code (session 04), from the runs in this session and the reports of sessions 01 and 03. Not yet reviewed by Kiran.
+Written by Claude Code (session 04), from the runs in this session and the reports of sessions 01 and 03. A9 section reviewed by Kiran, 2026-12-11; he confirmed in chat that it is accurate.
 
 - **Source revision:** `ccdc925` (`git log -1 --format=%h`), plus this session's uncommitted changes:
   - `godot/tests/a9_base.gd` (one added check);
@@ -992,7 +992,7 @@ Each message was checked against CHANGE-BRIEF.md §5 with a fixed-string whole-l
 
 **Rerun, 2026-12-09, session 05 (CHANGE-BRIEF.md Revision 2).** `common/provided.gd` was removed from both projects; Exercises 2 and 3 now reach their starting state through a fixed rig in their own fork script (`ex2_commit/ex2_fork.gd`, `ex3_recover/ex3_fork.gd`; `teach/DEBUGGING.md` D4). After a fresh `--import` of each project, all 9 checks above and the 3 wrong-answer copies (rebuilt in `/tmp/a9s05/a9-wrong-exN`) were rerun. Every exit code, PASS / FAIL count and message is the same as in the tables; only TRACE lines changed (Track now starts on the first strike-band tick, and the on-screen aim count stays 0 in Exercises 2 and 3). The check files are still byte-identical (`cmp`). Control: the Exercise 2 rig's logic in the Exercise 1 stub fails `check_detection` 3 / 5 (`logs/a9-rigcopy-ex1_check_detection_60fps.log`).
 
-**Session 15 rerun after the interrupted session 14 (2026-12-11): all counts match.** 31 earlier runs, 13 A9 runs, three `cost_ai.gd` runs (per fork 0.00925, 0.00895, 0.01001 ms; `logs/godot_cost_ai_60fps_s15_run{1,2,3}.log`) and six teach checks, on the working tree at `0304bda` plus uncommitted documentation; no log contains an error pattern. Index of every session 15 log (path, test, rate, final result line): `evidence/a9-session15-rerun/INDEX.md`.
+**Session 15 rerun after the interrupted session 14 (2026-12-11): all counts match.** 31 earlier runs, 13 A9 runs, three `cost_ai.gd` runs (per fork 0.00925, 0.00895, 0.01001 ms; `evidence/a9-session15-rerun/godot_cost_ai_60fps_s15_run{1,2,3}.log`) and six teach checks, on the working tree at `0304bda` plus uncommitted documentation; no log contains an error pattern. Index of every session 15 log (path, test, rate, final result line): `evidence/a9-session15-rerun/INDEX.md`.
 
 ### Human checks
 

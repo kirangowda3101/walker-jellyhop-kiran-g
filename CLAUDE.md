@@ -112,7 +112,8 @@ For A9, CHANGE-BRIEF.md (with Revisions 1 and 2) governs scope; older sections a
 
 ## Ownership (A9)
 
-- CHANGE-BRIEF.md §2, §3, §5, §6 and the last answer in §8, and the prose of `teach/TUTORIAL.md`, are Kiran's. Agents do not edit them.
+- Original A9 ownership rule: CHANGE-BRIEF.md §2, §3, §5, §6 and the last answer in §8, and the prose of `teach/TUTORIAL.md`, are Kiran's. Agents do not edit them.
+- **Dated clarification (2026-12-11):** the original brief's mixed wording is disclosed in CHANGE-BRIEF.md Revision 3; Kiran supplied the current explanation paragraphs, objectives and exercise descriptions in sessions 14–15 after reading reference drafts. He authorized their verbatim insertion and documentation corrections. Agents may insert or move that supplied wording without claiming to have authored it; they must not silently rewrite it. The current worked-example prose is moved from his already supplied explanation. Diagram, table and reference-text drafting credits remain in SOURCES.md.
 - `scripts/run-test.sh` is the A9 handout version, replaced by Kiran; agents never edit it (AGENTS.md).
 - **Protections (CHANGE-BRIEF.md §4.4):** existing player behaviour (movement, collision, input handling and existing input actions), the A5 shaders, the A6 effects and the A7 animation stay unchanged; their source files are not edited. The only input additions are `toggle_ai_debug` (F3) and the L key on Level 1's win screen (Revision 1). Every earlier test stays unchanged: earlier tests are never edited, weakened or deleted, and every earlier suite keeps its baseline counts (R9).
 

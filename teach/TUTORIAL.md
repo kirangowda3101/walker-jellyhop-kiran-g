@@ -1,6 +1,6 @@
 # Teach a Fork to Think: a State Machine in Godot 4
 
-<!-- Explanations, objectives and exercise descriptions: written by Kiran. Drafting history: SOURCES.md (Assignment 9). -->
+<!-- Conceptual explanation paragraphs, objectives and exercise descriptions supplied in sessions 14–15: written by Kiran. The first-tick prose below uses his existing supplied wording. Diagram, worked-example table and reference-material credits: SOURCES.md (Assignment 9). -->
 
 ## Who this is for
 
@@ -116,14 +116,16 @@ The starter gives you the scene, movement controls, update loop, and state displ
   - If the jelly is already in the strike band on the Idle → Track tick, that tick counts as 1.
   - Track → Telegraph on the 6th consecutive strike-band tick.
 
-The fork starts tracking once the jelly's within 220 pixels, and it goes back to Idle when the distance goes past 220. While it's tracking, it counts consecutive ticks where the jelly's within 125 pixels - both boundaries count as inside. If the jelly leaves that smaller band, the count resets, so separate visits can't add up to an attack. On the sixth consecutive tick, Telegraph begins. And if the jelly's already inside the smaller band when tracking starts, that first tick counts too. Entering a state resets the counters, which is why I enter Track before counting contact. Entering Telegraph also resets aim - that's why its display reads zero when the warning starts.
+The fork starts tracking once the jelly's within 220 pixels, and it goes back to Idle when the distance goes past 220. While it's tracking, it counts consecutive ticks where the jelly's within 125 pixels - both boundaries count as inside. If the jelly leaves that smaller band, the count resets, so separate visits can't add up to an attack. On the sixth consecutive tick, Telegraph begins.
 
 The check visits both boundaries (dx = 220 and dx = 125). This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
 
 
 #### Worked example: the first tick in the strike band
 
-Everything below happens inside **one** physics tick, in this order:
+And if the jelly's already inside the smaller band when tracking starts, that first tick counts too. Entering a state resets the counters, which is why I enter Track before counting contact.
+
+**Same physics tick, dx = 125:**
 
 | Substep in the same tick | State | Aim |
 |---|---|---:|
@@ -131,7 +133,7 @@ Everything below happens inside **one** physics tick, in this order:
 | After `b.enter(Brain.TRACK)` | Track | 0 |
 | After counting this tick's contact | Track | 1 |
 
-These are substeps of one tick, not three separate ticks. Because `b.enter()` resets `aim` to 0, enter Track first, then count this tick's contact. On the 6th consecutive strike-band tick, `aim` reaches 6 and `b.enter(Brain.TELEGRAPH)` resets the displayed aim to 0, so the display shows Telegraph with aim 0/6.
+Entering Telegraph also resets aim - that's why its display reads zero when the warning starts.
 
 **Run the check:**
 

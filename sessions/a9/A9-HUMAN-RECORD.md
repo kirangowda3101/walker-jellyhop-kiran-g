@@ -206,3 +206,9 @@ All gameplay rows are now observed.
 - Upload and reviewer access: PENDING.
 - Upload (2026-12-10): YouTube, Unlisted, https://youtu.be/Pre605xu2Gk, uploaded from the original file claude-liam-jelly-hop-a9.mp4 (SHA-256 c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873).
 - Reviewer access (Kiran): the video plays in a logged-out private window; the GitHub repo opens logged out.
+
+
+## A9 documentation review confirmation (2026-12-11)
+- Kiran confirmed in chat: “I reviewed both A9 sections; they’re accurate.” The sections were SOURCES.md (A9) and TEST-REPORT.md (A9), presented together in A9-sections-for-your-review.md.
+- This confirmation covers those two sections. It does not claim that a revised ZIP was uploaded to Canvas.
+- Status clarification: the earlier “Upload and reviewer access: PENDING” line was superseded by the completed upload and logged-out access records immediately below it. Canvas submission remains unconfirmed.
