@@ -9,22 +9,22 @@ COST effect_a_lifecycle round: puffs created 24, freed 24 during 300 measured fr
 COST effect_a_lifecycle round: puffs created 24, freed 24 during 300 measured frames
 COST effect_a_lifecycle round: puffs created 24, freed 24 during 300 measured frames
 COST effect_a_lifecycle round: puffs created 24, freed 24 during 300 measured frames
-COST empty              wall 0.0033 ms (sd 0.0005, min 0.0020, p95 0.0040, max 0.0080; round means 0.0031-0.0034) | engine process 88.3992 ms (sd 44.4007) | engine physics 0.5340 ms (sd 0.2673)
-COST game_off           wall 0.2146 ms (sd 0.0732, min 0.0770, p95 0.3600, max 0.5380; round means 0.2128-0.2171) | engine process 88.3992 ms (sd 44.4007) | engine physics 0.5340 ms (sd 0.2673)
-COST effect_a_restart   wall 0.2118 ms (sd 0.0733, min 0.0780, p95 0.3570, max 0.5180; round means 0.1925-0.2207) | engine process 90.6976 ms (sd 45.5817) | engine physics 0.5408 ms (sd 0.2708)
-COST effect_a_lifecycle wall 0.2131 ms (sd 0.0753, min 0.0860, p95 0.3610, max 0.5160; round means 0.2079-0.2184) | engine process 90.4003 ms (sd 45.4519) | engine physics 0.5398 ms (sd 0.2703)
-COST effect_b           wall 0.2143 ms (sd 0.0738, min 0.0830, p95 0.3610, max 0.5270; round means 0.2113-0.2156) | engine process 88.3992 ms (sd 44.4007) | engine physics 0.5340 ms (sd 0.2673)
+COST empty              wall 0.0033 ms (sd 0.0005, min 0.0020, p95 0.0040, max 0.0070; round means 0.0031-0.0034) | engine process 89.1344 ms (sd 44.8294) | engine physics 0.5358 ms (sd 0.2692)
+COST game_off           wall 0.2113 ms (sd 0.0739, min 0.0750, p95 0.3580, max 0.5280; round means 0.2004-0.2176) | engine process 89.1344 ms (sd 44.8294) | engine physics 0.5358 ms (sd 0.2692)
+COST effect_a_restart   wall 0.2113 ms (sd 0.0738, min 0.0830, p95 0.3580, max 0.5390; round means 0.1980-0.2159) | engine process 91.8008 ms (sd 46.2027) | engine physics 0.5452 ms (sd 0.2746)
+COST effect_a_lifecycle wall 0.2153 ms (sd 0.0763, min 0.0850, p95 0.3640, max 0.5630; round means 0.2100-0.2172) | engine process 90.2764 ms (sd 45.4518) | engine physics 0.5413 ms (sd 0.2722)
+COST effect_b           wall 0.2169 ms (sd 0.0733, min 0.0920, p95 0.3600, max 0.5360; round means 0.2157-0.2180) | engine process 89.1344 ms (sd 44.8294) | engine physics 0.5358 ms (sd 0.2692)
 COST effect_a_lifecycle total: puffs created 120, freed 120 during 1500 measured frames (5 rounds)
-COST compare game_off           vs empty             : diff +0.2114 ms, larger round-mean spread 0.0044 ms -> differ
-COST compare effect_a_restart   vs empty             : diff +0.2085 ms, larger round-mean spread 0.0282 ms -> differ
-COST compare effect_a_lifecycle vs empty             : diff +0.2099 ms, larger round-mean spread 0.0105 ms -> differ
-COST compare effect_b           vs empty             : diff +0.2110 ms, larger round-mean spread 0.0043 ms -> differ
-COST compare effect_a_restart   vs game_off          : diff -0.0029 ms, larger round-mean spread 0.0282 ms -> not distinguishable within spread
-COST compare effect_a_lifecycle vs game_off          : diff -0.0015 ms, larger round-mean spread 0.0105 ms -> not distinguishable within spread
-COST compare effect_b           vs game_off          : diff -0.0004 ms, larger round-mean spread 0.0044 ms -> not distinguishable within spread
-COST compare effect_a_lifecycle vs effect_a_restart  : diff +0.0014 ms, larger round-mean spread 0.0282 ms -> not distinguishable within spread
-COST compare effect_b           vs effect_a_restart  : diff +0.0025 ms, larger round-mean spread 0.0282 ms -> not distinguishable within spread
-COST compare effect_b           vs effect_a_lifecycle: diff +0.0011 ms, larger round-mean spread 0.0105 ms -> not distinguishable within spread
+COST compare game_off           vs empty             : diff +0.2080 ms, larger round-mean spread 0.0172 ms -> differ
+COST compare effect_a_restart   vs empty             : diff +0.2080 ms, larger round-mean spread 0.0179 ms -> differ
+COST compare effect_a_lifecycle vs empty             : diff +0.2119 ms, larger round-mean spread 0.0072 ms -> differ
+COST compare effect_b           vs empty             : diff +0.2136 ms, larger round-mean spread 0.0023 ms -> differ
+COST compare effect_a_restart   vs game_off          : diff +0.0000 ms, larger round-mean spread 0.0179 ms -> not distinguishable within spread
+COST compare effect_a_lifecycle vs game_off          : diff +0.0040 ms, larger round-mean spread 0.0172 ms -> not distinguishable within spread
+COST compare effect_b           vs game_off          : diff +0.0056 ms, larger round-mean spread 0.0172 ms -> not distinguishable within spread
+COST compare effect_a_lifecycle vs effect_a_restart  : diff +0.0039 ms, larger round-mean spread 0.0179 ms -> not distinguishable within spread
+COST compare effect_b           vs effect_a_restart  : diff +0.0056 ms, larger round-mean spread 0.0179 ms -> not distinguishable within spread
+COST compare effect_b           vs effect_a_lifecycle: diff +0.0017 ms, larger round-mean spread 0.0072 ms -> not distinguishable within spread
 COST EFFECTS: 5 cases x 5 rounds x 300 frames; control separates: true
 WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)

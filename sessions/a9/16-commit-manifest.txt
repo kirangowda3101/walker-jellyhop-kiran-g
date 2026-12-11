@@ -1,0 +1,248 @@
+# A9 session 16 commit manifest (written by Claude Code in session 16, 2026-12-11; prompts/a9/16-finalize-docs.md)
+# One repo-relative path per line. Lines starting with # are comments. logs/ paths are not listed: the driver adds the changed tracked logs itself.
+# EXCERPT_USAGE: python3 -I scripts/excerpt_session.py IN
+# (the helper takes no output argument: it writes <name>.excerpt.md next to IN, so the output path follows from IN)
+# SESSION16_EXCERPT_PATH: sessions/a9/16-finalize-docs.excerpt.md
+#
+.gitignore
+A9-CHECKLIST.md
+CHANGE-BRIEF.md
+FRICTIONAL.md
+README.md
+SOURCES.md
+SUBMISSION.md
+TEST-REPORT.md
+teach/REPORT.md
+teach/TUTORIAL.md
+prompts/a9/14-final-documentation-pass.md
+prompts/a9/15-finish-and-rerun.md
+prompts/a9/16-finalize-docs.md
+prompts/a9/16-finalize-and-audit.sh
+sessions/a9/14-final-documentation-pass.jsonl
+sessions/a9/14-partial-review.txt
+sessions/a9/15-final-approval.md
+sessions/a9/15-finish-and-rerun.excerpt.md
+evidence/a9-session15-rerun/INDEX.md
+evidence/a9-session15-rerun/godot_cost_ai_60fps_s15_run1.log
+evidence/a9-session15-rerun/godot_cost_ai_60fps_s15_run2.log
+evidence/a9-session15-rerun/godot_cost_ai_60fps_s15_run3.log
+sessions/a9/16-commit-manifest.txt
+#
+# EXCLUDED: every other path from `git status --porcelain --untracked-files=all` at the time of writing, with the reason it is left out
+#   logs/godot_check_lifecycle_peak_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_cost_ai_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_cost_effects_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a7_edges_144fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a7_pins_30fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a7_visual_state_144fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a7_visual_state_30fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a7_visual_state_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a9_commit_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a9_cooldown_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a9_debug_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a9_freeze_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_a9_respawn_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_dome_glints_state_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_fork_warning_144fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_fork_warning_30fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_fork_warning_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_game_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_land_puff_state_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   logs/godot_test_slice_60fps.log | tracked session-15 rerun log; the driver adds the changed tracked logs itself (logs/ is never listed in this manifest)
+#   evidence/a3-assets-1793129974.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/a3-assets-1793143988.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/a3-assets-1793145717.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/a3-assets-1794077504.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794084892.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794085272.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794086058.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794093512.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794099464.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/a3-assets-1794884967.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/a3-assets-1796867003.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/a3-assets-1796870720.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/a3-assets-1796881805.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/a3-assets-1796965394.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/cost-ai-1796965442.31602.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/cost-ai-1796965442.87834.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/cost-ai-1796965443.43657.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/cost-effects-1794112467.24713.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/cost-effects-1794113471.41471.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/cost-effects-1794114736.04451.json | older untracked evidence from an earlier run (dated 2026-11-08); never committed before and outside this commit
+#   evidence/cost-effects-1796867039.50293.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/cost-effects-1796870755.39085.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/cost-effects-1796965430.0328.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/dome-glints-config-1794097642.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-config-1794097657.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-config-1794099475.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-config-1794102078.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-config-1794102088.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-config-1794884992.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/dome-glints-config-1796867004.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/dome-glints-config-1796870730.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/dome-glints-config-1796881807.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/dome-glints-config-1796965405.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/dome-glints-state-1794099758.09103.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-state-1794099912.25496.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/dome-glints-state-1794884995.76547.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/dome-glints-state-1796867005.03185.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/dome-glints-state-1796870731.55884.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/dome-glints-state-1796881808.31875.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/dome-glints-state-1796965405.66035.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/fork-warning-0fps-1793144085.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-0fps-1793144090.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-0fps-1793144091.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-0fps-1793144133.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-0fps-1793144137.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-0fps-1793144222.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1793145161.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1793145595.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1793145696.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1793145723.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794077582.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794084898.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794085274.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794086060.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794093514.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794099467.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1794884969.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1796867008.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1796870722.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1796881814.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/fork-warning-144fps-1796965396.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/fork-warning-30fps-1793145155.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1793145251.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1793145583.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1793145689.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1793145719.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794077527.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794084896.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794085272.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794086059.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794093513.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794099465.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1794884968.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1796867006.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1796870721.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1796881810.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/fork-warning-30fps-1796965395.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/fork-warning-60fps-1793145159.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793145591.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793145694.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793145721.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793146068.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793146109.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1793146151.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794077568.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794084897.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794085273.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794086060.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794093513.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794099466.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1794884969.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1796867007.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1796870721.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1796881812.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/fork-warning-60fps-1796965395.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/fresh-copy-823497b.txt | older untracked evidence from an earlier run (dated 2026-10-05); never committed before and outside this commit
+#   evidence/fresh-copy-ca0656f.txt | older untracked evidence from an earlier run (dated 2026-10-05); never committed before and outside this commit
+#   evidence/keyboard-1793129956.09233.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/keyboard-1793143987.56654.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/keyboard-1793145716.99915.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/keyboard-1794077487.97964.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794084891.9707.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794085271.80793.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794086058.39161.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794093512.17328.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794099464.66829.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/keyboard-1794884967.43095.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/keyboard-1796867003.45037.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/keyboard-1796870720.1156.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/keyboard-1796881805.45277.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/keyboard-1796965394.13077.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/land-puff-config-1794082132.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794082282.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794083343.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794083488.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794083516.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794083553.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794084893.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794085281.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794093522.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794095989.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794096005.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794099474.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-config-1794884988.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/land-puff-config-1796867003.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/land-puff-config-1796870730.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/land-puff-config-1796881805.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/land-puff-config-1796965404.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/land-puff-state-1794086014.85888.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-state-1794086048.29258.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-state-1794093505.90883.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-state-1794099475.26202.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/land-puff-state-1794884990.51755.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/land-puff-state-1796867004.23794.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/land-puff-state-1796870730.76172.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/land-puff-state-1796881806.77141.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/land-puff-state-1796965404.86403.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/mechanics-1793129879.72866.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/mechanics-1793143972.04922.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/mechanics-1793145706.54972.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/mechanics-1794077394.76388.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794084871.00166.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794085267.92224.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794086054.44706.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794093508.22043.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794099460.68609.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/mechanics-1794884963.61269.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/mechanics-1796866999.56537.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/mechanics-1796870716.30683.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/mechanics-1796881800.47013.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/mechanics-1796965390.32373.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   evidence/slice-1793129913.26111.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/slice-1793143984.25312.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/slice-1793145715.78434.json | older untracked evidence from an earlier run (dated 2026-10-27); never committed before and outside this commit
+#   evidence/slice-1794077473.28939.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794084879.16958.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794084886.71666.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794085271.41796.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794086057.9688.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794093511.7384.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794099464.25481.json | older untracked evidence from an earlier run (dated 2026-11-07); never committed before and outside this commit
+#   evidence/slice-1794884966.98341.json | older untracked evidence from an earlier run (dated 2026-11-16); never committed before and outside this commit
+#   evidence/slice-1796867002.97933.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/slice-1796870719.67445.json | older untracked evidence from an earlier run (dated 2026-12-09); never committed before and outside this commit
+#   evidence/slice-1796881804.77467.json | older untracked evidence from an earlier run (dated 2026-12-10); never committed before and outside this commit
+#   evidence/slice-1796965393.70984.json | JSON evidence written by the session-15 check runs; outside this commit (the session-15 figures are in the logs and evidence/a9-session15-rerun/INDEX.md)
+#   godot/features/fork/ai_debug_view.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/previews/land_preview.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/previews/scoot_preview.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/a9_base.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/cost_ai.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/cost_ai_fixture.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/probe_a7_entry_order.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_edges.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_land_readback.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_pins.gd.uid | generated Godot .gd.uid (dated 2026-11-16, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_scoot_readback.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_visual_state.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a7_visual_structure.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_aim.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_commit.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_cooldown.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_debug.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_detection.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_events.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_freeze.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_harmless.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_level1.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_rates.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_respawn.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   godot/tests/test_a9_strike.gd.uid | generated Godot .gd.uid (dated 2026-12-10, predates session 15); nothing under godot/ is committed
+#   logs/godot_cost_ai_60fps_s15_run1.log | untracked session-15 cost log under logs/; copied byte for byte into evidence/a9-session15-rerun/ (listed above); logs/ is never listed in this manifest
+#   logs/godot_cost_ai_60fps_s15_run2.log | untracked session-15 cost log under logs/; copied byte for byte into evidence/a9-session15-rerun/ (listed above); logs/ is never listed in this manifest
+#   logs/godot_cost_ai_60fps_s15_run3.log | untracked session-15 cost log under logs/; copied byte for byte into evidence/a9-session15-rerun/ (listed above); logs/ is never listed in this manifest
+#   sessions/a9/16-finalize-docs.jsonl | session-16 transcript, still being written; the driver commits it raw if it is 1 MB or less, otherwise the excerpt at SESSION16_EXCERPT_PATH, and git-ignores the raw file
+#   (not listed by git status because they are git-ignored, and also left out: sessions/a9/15-finish-and-rerun.jsonl, the raw session-15 transcript, 1,613,355 bytes, replaced by its excerpt; caches such as .godot/, __pycache__ and .DS_Store; media)
+#   (do not exist in the working tree, so not listed: prompts/a9/14-apply-own-words.md, final_update.py, sessions/a9/A9-REVISED-EXPLANATIONS.md)

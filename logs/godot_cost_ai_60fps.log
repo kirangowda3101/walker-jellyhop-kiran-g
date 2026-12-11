@@ -3,16 +3,12 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 COST display server: headless
 COST rendering method: gl_compatibility
 COST physics ticks/s: 60  max_fps: 0
-COST empty     wall 0.0022 ms (sd 0.0006, min 0.0020, p95 0.0030, max 0.0070) | engine physics 0.0000 ms | engine process 0.0000 ms
+COST empty     wall 0.0022 ms (sd 0.0009, min 0.0020, p95 0.0030, max 0.0160) | engine physics 0.0000 ms | engine process 0.0000 ms
 COST forks_off check: state PLAYING, 0 reactive forks, all in Track through 300 measured ticks: <null>, debug views visible 0, forks []
-COST forks_off wall 0.0798 ms (sd 0.0213, min 0.0370, p95 0.1180, max 0.1560) | engine physics 0.0000 ms | engine process 0.0000 ms
+COST forks_off wall 0.0756 ms (sd 0.0181, min 0.0340, p95 0.1030, max 0.1340) | engine physics 0.0000 ms | engine process 0.0000 ms
 COST forks_8 check: state PLAYING, 8 reactive forks, all in Track through 300 measured ticks: true, debug views visible 0, forks ["TRACK/361 dx 210.0", "TRACK/361 dx 185.0", "TRACK/361 dx 160.0", "TRACK/361 dx 135.0", "TRACK/361 dx 135.0", "TRACK/361 dx 160.0", "TRACK/361 dx 185.0", "TRACK/361 dx 210.0"]
-COST forks_8   wall 0.1391 ms (sd 0.0271, min 0.1060, p95 0.1940, max 0.2600) | engine physics 0.0000 ms | engine process 0.0000 ms
-COST control: forks_off - empty wall +0.0775 ms per tick
-COST this run: forks_8 - forks_off wall +0.0593 ms per tick; per fork +0.00742 ms (budget 0.02 ms per fork per tick)
-COST evidence: /Users/kiran/Documents/walker-jellyhop-kiran-g/godot/../evidence/cost-ai-1796873193.65203.json
+COST forks_8   wall 0.1557 ms (sd 0.0203, min 0.1040, p95 0.1950, max 0.2230) | engine physics 0.0000 ms | engine process 0.0000 ms
+COST control: forks_off - empty wall +0.0734 ms per tick
+COST this run: forks_8 - forks_off wall +0.0801 ms per tick; per fork +0.01001 ms (budget 0.02 ms per fork per tick)
+COST evidence: /Users/kiran/Documents/walker-jellyhop-kiran-g/godot/../evidence/cost-ai-1796965443.43657.json
 COST AI: 3 cases x 300 frames after 60 warm-up; conditions held: true
-WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 2 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

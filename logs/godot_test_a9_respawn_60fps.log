@@ -796,7 +796,7 @@ PASS R7c-fork2-not-held: fork 2 neither held nor hold-pending from the splat 659
 PASS R7c-checkpoint-fork1-held-or-finishing: fork 1 at the splat: STAB held=false pending=true
 PASS R7c-no-tracking-or-aiming-in-splat-and-reform: non-checkpoint forks over ticks 660..736: Track / new Telegraph / aim>0 []; Idle fork-ticks with the jelly inside 220 px: 0
 A9 RESPAWN: 19 checks / 0 failures
-WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

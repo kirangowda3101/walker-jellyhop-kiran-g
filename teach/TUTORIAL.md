@@ -1,29 +1,27 @@
 # Teach a Fork to Think: a State Machine in Godot 4
 
-<!-- Review draft. Personal walkthrough, playtesting and learner tryout remain pending. -->
+<!-- Explanations, objectives and exercise descriptions: written by Kiran. Drafting history: SOURCES.md (Assignment 9). -->
 
 ## Who this is for
 
-This tutorial is for someone who knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. We'll use a reactive fork to learn how a game character detects the player, chooses an action, and moves between states.
+This tutorial is for someone who knows basic GDScript and how Godot updates a scene, but hasn't built an NPC state machine before.
+
+I split the work into detection, commitment, and recovery because each exercise adds one responsibility. The learner first decides when an attack should start, then makes the warning reliable, and finally stops the fork from attacking again too quickly.
 
 ## What you'll be able to do
 
-1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1
-2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2
-3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3
-4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → all three exercises, then the questions at the end
+1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, `check_detection.gd`.
+2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, `check_telegraph.gd`.
+3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, `check_recovery.gd`.
+4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting (the questions at the end).
 
 ---
 
 ## 1. The idea: a finite state machine
 
-A finite state machine organizes a character's behavior into a small set of states. The character occupies one state at a time, and rules determine when it changes state. Our fork can be Idle, Track, Telegraph, Stab, or Retract. A transition is a change from one state to another, triggered by a condition such as distance or elapsed ticks.
+A state machine breaks a character's behavior down into a handful of states. The fork is only ever in one state at a time - Idle, Track, Telegraph, whatever - and it switches to another state when some condition gets met, like the jelly getting close or a timer running out. I used this to keep detecting the jelly, warning, attacking, and recovering all separate, so each stage has its own clear rules that are easier to test and check in the debug view.
 
 Each physics tick follows three steps: sense, decide, and act. The fork senses `dx`, the absolute horizontal distance between its centre and the jelly's centre. Its decision code uses that distance and its counters to choose a state. The visual code then shows the result. In these exercises, `common/fork_base.gd` provides that update loop, so your work focuses on the decisions.
-
-Separating behavior into states makes the rules easier to follow. For example, distance matters while the fork is tracking, but it does not decide when an attack finishes. When a decision looks wrong, the state display helps us identify which rule was active instead of searching through unrelated behavior.
-
-Once Telegraph begins, the fork attacks exactly 72 physics ticks later, even if the jelly moves away. This is our design choice for a predictable warning. The player can use the warning to decide when to dodge, and the cooldown creates an opportunity to cross afterward. Whether those timings feel fair still needs playtesting.
 
 ### The fork's five states
 
@@ -54,9 +52,7 @@ Facts:
 - The jelly moves exactly **5 px per tick** while a key is held, and moves *before* the fork senses it in the same tick.
 - `_physics_process(_delta)` ignores `delta`. Nothing in the exercises uses frames, seconds or `delta`.
 
-Rendering speed can vary between machines, so counting rendered frames could change the warning's duration. We count physics ticks instead, with the physics rate configured to 60 ticks per second. Given the same starting conditions and tick-aligned input, this gives the checks a consistent timeline. Using elapsed seconds can also be valid in other designs; integer tick counts make the exact boundaries explicit here.
-
-Telegraph starts at tick 0 and occupies ticks 0 through 71. Stab begins at tick 72. Starting it at tick 71 would shorten the warning by one physics tick. Count the state-entry tick when reasoning about durations, and remember that the six-tick aim requirement uses `b.aim`, not the time spent in Track.
+I update the fork once per physics tick, and the project's set to 60 ticks per second. I count physics ticks rather than rendered frames, so a different display frame rate won't mess with the attack timing. A 72-tick warning works out to 1.2 seconds. When a state starts, its counter begins at zero, so Telegraph takes up ticks 0–71 and Stab kicks in on tick 72.
 
 ---
 
@@ -91,7 +87,7 @@ godot --headless --path teach/solution --import
 - **Line 2:** `dx <dx>   aim <aim>/6   cooldown <cooldown>`. Here `cooldown` shows the length set after Retract (48); Idle's `tick` counts up against it.
 - **Yellow line** to the jelly while tracking; a **shadow** that grows through the Telegraph; the jelly's thin centre line marks where `dx` is measured from.
 
-Start with the state name, then check the values relevant to that state. If an Idle fork does not track, look at `dx` and whether its cooldown has finished. In Exercise 1, watch `aim` while the jelly is inside the orange band: it should count consecutive contact and reset when the jelly steps out. During Telegraph, watch `tick`, because distance no longer controls the attack time. This lets you connect a visible action to the rule that caused it.
+I use the debug display to tie the fork's behavior to whatever state it's in at the moment. While it's in Track, I watch distance and aim; while it's in Telegraph, I watch the state's tick counter. During recovery, the state and timing tell me whether the fork's making progress or stuck.
 
 In Exercises 2 and 3, the `scripted setup` label identifies supplied scaffolding. Its Track timing and zero aim display are intentional, as explained in those exercises; they are not evidence that your Exercise 1 code has run.
 
@@ -99,13 +95,14 @@ In Exercises 2 and 3, the `scripted setup` label identifies supplied scaffolding
 
 - Each check drives the jelly with scripted key presses through the real game loop, prints one **PASS** or **FAIL** line per assertion, and prints a `MESSAGE:` after each FAIL that tells you what to fix.
 - On the untouched starter, every check **fails on an assertion**. That's expected; your job is to make it pass.
-A passing check shows that your code satisfies the assertions on the routes the check exercises. It does not prove every possible situation works, that you understand the code, or that the warning feels fair. Use the display, play the scene, and explain the decisions as well as running the checks.
 
-A `SCRIPT ERROR` or resource-loading error is not the expected starter failure. The starter should run successfully and then fail assertions because the learner's functions are unfinished. Read the `MESSAGE:` line to identify the missing behavior.
+A passing check only confirms the assertions on the routes it actually tested - not every possible movement pattern, not whether the learner understands it, and not whether the warning feels fair. Those things need explanation and observation during play. The untouched starter should run and fail its assertions with helpful messages. A script error is a different kind of problem, since the intended behavior check never finished.
 
 ---
 
 ## 3. Exercise 1: Detect the jelly (objective 1)
+
+The starter gives you the scene, movement controls, update loop, and state display. You fill in the detection boundaries and the consecutive-contact counter. The check verifies tracking at the detection boundary, going back to Idle outside it, resetting interrupted contact, and starting Telegraph on the sixth consecutive strike-band tick.
 
 - **Scene:** `res://ex1_detect/ex1_detect.tscn`
 - **Your file:** `teach/starter/ex1_detect/ex1_your_code.gd`
@@ -119,11 +116,9 @@ A `SCRIPT ERROR` or resource-loading error is not the expected starter failure. 
   - If the jelly is already in the strike band on the Idle → Track tick, that tick counts as 1.
   - Track → Telegraph on the 6th consecutive strike-band tick.
 
-The boundary belongs to the band: a jelly exactly 220 px away is inside detection, and one exactly 125 px away is inside the strike band. Using `<` would exclude those boundary positions. The check deliberately visits them, so the difference is observable.
+The fork starts tracking once the jelly's within 220 pixels, and it goes back to Idle when the distance goes past 220. While it's tracking, it counts consecutive ticks where the jelly's within 125 pixels - both boundaries count as inside. If the jelly leaves that smaller band, the count resets, so separate visits can't add up to an attack. On the sixth consecutive tick, Telegraph begins. And if the jelly's already inside the smaller band when tracking starts, that first tick counts too. Entering a state resets the counters, which is why I enter Track before counting contact. Entering Telegraph also resets aim - that's why its display reads zero when the warning starts.
 
-The six contact ticks must be consecutive. If the jelly stays in the strike band for five ticks, leaves for one, and returns for five more, the fork should not begin Telegraph. Keeping the old count would let separate visits add up to an attack. Reset `b.aim` when the jelly leaves the strike band, then begin counting again on re-entry.
-
-Think through the order of your conditions. On the tick Idle becomes Track, a jelly already inside the strike band contributes the first aim tick. Also remember that `b.enter()` resets the counters. This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
+The check visits both boundaries (dx = 220 and dx = 125). This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
 
 
 #### Worked example: the first tick in the strike band
@@ -154,6 +149,8 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60
 
 ## 4. Exercise 2: Commit the attack (objective 2)
 
+A labelled scripted rig gets the fork into Telegraph without needing Exercise 1 finished. You write the countdown and the transition to Stab. The check verifies that Stab starts exactly 72 physics ticks after Telegraph, both when the jelly stays nearby and when it leaves and comes back.
+
 - **Scene:** `res://ex2_commit/ex2_commit.tscn`
 - **Your file:** `teach/starter/ex2_commit/ex2_your_code.gd`
 - **Fill in:** `static func step_telegraph(b: Brain, dx: float) -> void`
@@ -167,9 +164,9 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60
 - `aim` stays **0/6** on screen;
 - a yellow `scripted setup` tag shows while the rig is in control.
 
-`dx` is available to the function, but this decision deliberately ignores it. Detection has already done its job by starting Telegraph. From that point, the tick counter decides when Stab begins. If we kept checking range and cancelled the warning when the jelly left, moving away and returning could change the attack time.
+Once Telegraph kicks in, the fork finishes its warning and attacks on tick 72, no matter whether the jelly moves away or comes back. The countdown just uses the state's tick counter instead of rechecking distance. That keeps the warning predictable - backing off helps the player dodge, but it won't cancel or restart the attack. Exercise 2 gives you a labelled scripted setup that gets the fork into Telegraph, so the learner can focus on the countdown. Its check covers both staying nearby and leaving and coming back.
 
-Keeping the warning committed gives the player a consistent signal: this attack will begin at tick 72. The check tests both staying in range and leaving and returning. This exercise ends at Stab; the fork stays down because recovery is the next exercise.
+`dx` is passed to the function, but the countdown does not use it. This exercise ends at Stab; the fork stays down because recovery is the next exercise.
 
 **Run the check:**
 
@@ -187,6 +184,8 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_telegraph.gd 60
 
 ## 5. Exercise 3: Recover before attacking again (objective 3)
 
+Scripted scaffolding supplies the earlier stages. You write the descent/hold distinction, the transition to Retract, the return to Idle, and the cooldown gate. The check verifies seven ticks down, eighteen holding, seventeen retracting, and forty-eight Idle ticks before detection resumes.
+
 - **Scene:** `res://ex3_recover/ex3_recover.tscn`
 - **Your file:** `teach/starter/ex3_recover/ex3_your_code.gd`
 - **Fill in four functions:**
@@ -199,9 +198,7 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_telegraph.gd 60
 - **Hint from the code:** `b.enter()` resets `b.cooldown` to 0, so set it **after** calling `b.enter(Brain.IDLE)`.
 - **Setup:** the same kind of scripted scaffolding as Exercise 2, but it plays Track and Telegraph and starts the Stab for you.
 
-Without a cooldown, a jelly still near the fork could trigger another warning as soon as the fork rises. The 48-tick rest creates a predictable opportunity to bait an attack and then cross. It is separate from Retract: the fork must finish rising before the rest begins.
-
-We measure the cooldown using ticks in Idle because that state marks the start of the rest. Idle ticks 0 through 47 ignore the jelly; detection can run again at tick 48. Set the cooldown after entering Idle, since `b.enter()` clears it. Watch both the state and tick display to distinguish a proper rest from a fork that has become stuck.
+The fork moves down for seven ticks, holds for eighteen, then retracts over seventeen ticks. Once it's back up, it stays Idle for forty-eight ticks before it can detect the jelly again. Retraction and cooldown are separate stages - finishing the upward movement doesn't immediately allow another attack. That rest gives the player a chance to cross. Idle ticks 0–47 ignore the jelly, and detection picks back up at tick 48. I set the cooldown after entering Idle because entering a state clears that value. Exercise 3 provides the earlier stages so the learner can focus on finishing the attack and recovery sequence.
 
 **Run the check:**
 
@@ -260,9 +257,7 @@ Keep the check's expected result intact while fixing your implementation. A smal
 - **Check it by eye:** run the Exercise 1 scene (F6) and stand inside the blue band but outside the orange one. You should see `TRACK tick` count up to 119, then, on the next tick, `IDLE tick 0 … cooldown 30`, then TRACK again when `tick` reaches 30.
 - **Check the old rules still hold:** rerun `check_detection.gd`. It should still pass, because the check's longest Track lasts 44 ticks before its Telegraph. With the timeout at 40 it would fail; with 120 it passes (we verified both).
 
-A lost-track timeout lets a character stop watching a target that stays nearby without committing to an attack. Here it creates another timing decision: the player can wait outside the strike band until the fork gives up, then use the short rest to move. The 30-tick rest matters because otherwise a jelly still inside detection would be tracked again immediately.
-
-This is an extension to the original rules, so judge both its visible effect and whether the original exercise still passes. Passing the existing check confirms its tested routes still work; it does not verify the new 120/30 behavior. Observe that behavior separately and, as a further extension, design a dedicated check for it.
+The challenge adds a timeout for when the fork keeps tracking without ever starting an attack. After 120 Track ticks, it drops back to Idle and rests for 30 ticks before it can track again. I'd watch it while standing inside detection range but outside the strike band: Track should show ticks 0–119, then Idle starts back at zero. The existing detection check should still pass, but that doesn't verify the new timeout. I'd also need to watch the 120/30 timing on its own, or write a dedicated check for it.
 
 ---
 

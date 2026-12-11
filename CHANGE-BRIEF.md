@@ -217,3 +217,29 @@ Use separate exercise scenarios within the starter project so unfinished earlier
 ### Revision 2 — 2026-12-09 (Kiran's clarification after session 04, sessions/a9/04-review-bundle.txt)
 - Two kinds of starter failure. Each exercise's §5 "typical failure message" is printed when its check sees that specific typical wrong answer (Exercise 1: the count accumulates across separate visits; Exercise 2: the countdown is cancelled when the jelly leaves; Exercise 3: the fork reacts before its 48-tick cooldown). Evidence: logs/a9-wrong-ex1_check_detection_60fps.log, logs/a9-wrong-ex2_check_telegraph_60fps.log, logs/a9-wrong-ex3_check_recovery_60fps.log. An untouched starter stub makes none of those mistakes, so it fails on earlier assertions, each with its own teaching message. Evidence: logs/starter_check_detection_60fps.log, logs/starter_check_telegraph_60fps.log, logs/starter_check_recovery_60fps.log. Both kinds are failures on an assertion, not script errors. No unrelated message is forced onto a stub failure.
 - Provided prerequisites. Exercises 2 and 3 provide the earlier steps working, as §5 says. That provided code must not hand the learner an earlier exercise's finished answer in a form they can copy.
+
+### Revision 3 — 2026-12-10 (authorship correction, recorded after implementation; session 14, prompts/a9/14-final-documentation-pass.md)
+- Correction to "Authorship" above. The original text says §2 (the learner), §3 (learning objectives), §5 (exercise plan), §6 (predicted learner challenges) and the last answer in §8 were written by Kiran and merged with no wording changes. That claim was inaccurate: the wording of those sections was mixed, with AI drafting assistance, and Kiran reviewed and approved it. The decisions behind them (the learner, the exercise split, the objectives' targets and the predicted challenges) are Kiran's, as recorded above.
+- This revision is dated 2026-12-10, after the implementation and the tutorial were built. It does not change the original text above, which stays as committed on 2026-12-09, and it does not pretend to predate the implementation.
+
+### Revision 4 — 2026-12-10 (current objectives and exercise plan; supplied by Kiran after assistant reference drafts, after implementation; session 14)
+Kiran supplied the wording below in ChatGPT after reading assistant-written reference drafts; ChatGPT assembled it into the session 14 prompt (prompts/a9/14-final-documentation-pass.md). These are assisted revisions. They replace §3 and §5 as the current objectives and exercise plan; the original §3 and §5 above stay unchanged as the historical version. The checks, values and learner stubs are unchanged.
+
+*Written by Kiran (the objectives and exercise plan below).*
+
+**Learning objectives (current)**
+1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, check_detection.gd.
+2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, check_telegraph.gd.
+3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, check_recovery.gd.
+4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting.
+
+**Exercise plan (current)**
+
+Exercise 1 (objective 1; check_detection.gd): The starter gives you the scene, movement controls, update loop, and state display. You fill in the detection boundaries and the consecutive-contact counter. The check verifies tracking at the detection boundary, going back to Idle outside it, resetting interrupted contact, and starting Telegraph on the sixth consecutive strike-band tick.
+- Typical failure message (unchanged check output): `Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band.`
+
+Exercise 2 (objective 2; check_telegraph.gd): A labelled scripted rig gets the fork into Telegraph without needing Exercise 1 finished. You write the countdown and the transition to Stab. The check verifies that Stab starts exactly 72 physics ticks after Telegraph, both when the jelly stays nearby and when it leaves and comes back.
+- Typical failure message (unchanged check output): `Leaving range changed the attack time. Finish the committed countdown independently of detection.`
+
+Exercise 3 (objective 3; check_recovery.gd): Scripted scaffolding supplies the earlier stages. You write the descent/hold distinction, the transition to Retract, the return to Idle, and the cooldown gate. The check verifies seven ticks down, eighteen holding, seventeen retracting, and forty-eight Idle ticks before detection resumes.
+- Typical failure message (unchanged check output): `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.`

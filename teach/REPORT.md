@@ -1,25 +1,19 @@
 # REPORT — Teaching a reactive fork state machine (A9)
 
-Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Status lines updated in session 13 (2026-12-10) to the recorded human checks and tryout; the one item still pending is marked (§2.5, Kiran's rationale for the rig choice).
+Section headings say who wrote each part. Drafting history: SOURCES.md (Assignment 9).
 
 ## 1. Learner, objectives and rationale
 
-The two passages below are Kiran's, quoted word for word from CHANGE-BRIEF.md §2 and §3.
+### Learner and progression (written by Kiran)
 
-### The learner (CHANGE-BRIEF.md §2, Kiran)
+This tutorial is for someone who knows basic GDScript and how Godot updates a scene, but hasn't built an NPC state machine before. I split the work into detection, commitment, and recovery because each exercise adds one responsibility. The learner first decides when an attack should start, then makes the warning reliable, and finally stops the fork from attacking again too quickly.
 
-The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen.
+### Learning objectives (current list: CHANGE-BRIEF.md Revision 4)
 
-### Learning objectives (CHANGE-BRIEF.md §3, Kiran)
-
-1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1, `check_detection.gd`.
-2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2, `check_telegraph.gd`.
-3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3, `check_recovery.gd`.
-4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → All three exercises, followed by a learner explanation.
-
-### Rationale
-
-Rationale for the progression (Kiran): Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
+1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, `check_detection.gd`.
+2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, `check_telegraph.gd`.
+3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, `check_recovery.gd`.
+4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting.
 
 ## 2. Implementation analysis (Claude Code's draft)
 
@@ -96,7 +90,11 @@ The state machine uses no randomness. Its transitions depend only on integer tic
   - The aim display stays 0, because the rig never writes `b.aim`.
 - **Control.** The Ex2 rig's logic in the Ex1 stub fails `check_detection` 3 passed / 5 failed (`logs/a9-rigcopy-ex1_check_detection_60fps.log:20`), so it can't serve as Exercise 1's answer.
 - **Labelling** (Kiran's decision 1, 2026-12-09: the rigs are approved, labelled clearly). Session 06 added a `SCRIPTED SCAFFOLDING - not part of the technique` header to both rig files in both projects, giving the two reasons above. It also added a small `scripted setup` line under the on-screen state display while the rig drives the state: Ex2 in Idle and Track, Ex3 in Track and Telegraph. Exercise 1 and the check files are unchanged. After the change, the six checks give the same results as session 05, the check files still `cmp` identical, and the logs are byte-identical to the committed ones.
-- Rationale for this choice from Kiran's side: PENDING (Kiran).
+- **Why I chose scripted scaffolding (written by Kiran):**
+
+  Exercises 2 and 3 need the fork to reach a particular starting state without making the learner finish every earlier exercise. The original shared helper gave away earlier answers, so I replaced it with labelled scripted rigs. That way each exercise runs on its own without spoiling the detection and countdown implementations.
+
+- **Contribution note:** Claude Code implemented the replacement rigs (session 05; labels in session 06); Kiran chose and approved that change (2026-12-09, decision 1).
 
 ### 2.6 Film coverage (session 06)
 

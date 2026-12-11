@@ -35,6 +35,7 @@ youtube/claude-liam-jelly-hop-a9/exports/
 youtube/claude-liam-jelly-hop-a9/explain/_stills/
 youtube/claude-liam-jelly-hop-a9/explain/media/
 sessions/a9/12-fix-greeting.jsonl
+sessions/a9/15-finish-and-rerun.jsonl
 
 # old A6 transcripts and A6 film QC (not A9)
 sessions/a6/*.jsonl

@@ -1063,15 +1063,44 @@ Kiran's r1 captures: 36 fixture frames, all checks passed. His r1 verdict in TUN
 
 **Kiran:** I could barely tell the versions apart at normal speed, but r1 looked slightly flatter at frames 2 and 4 in Preview. I kept it because the squash was a little clearer in those frames, the seam stayed clean, and Jelly returned to IDLE in the same spot.
 
-## A9: fresh-clone walkthrough finding and tutorial revision (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
+## A9: fresh-clone walkthrough finding and tutorial revision (Kiran, 2026-12-10; Kiran's reported observations, entry wording drafted by Claude at his request; label corrected 2026-12-10, session 14)
 - **What I tried:** I followed teach/TUTORIAL.md exactly, from a fresh GitHub clone of b925fd4 in ~/Desktop/a9-fresh.
 - **What happened:** I needed help working out which Terminal window and folder to run the tutorial's commands in, because the setup section didn't say. In gameplay pass 1, the debug toggle also needed Fn + F3 on my Mac laptop.
 - **What I checked:** with that resolved, the imports worked; the untouched Exercise 1 starter failed 4/4 as the tutorial says; and with assistance, Exercises 1-3 passed (8/0, 6/0, 7/0). The walkthrough was assisted, so it is not the learner tryout.
 - **What I changed:** I approved two tutorial fixes: a "go to the cloned folder first" step with cd and pwd at the start of Getting started, and an Fn + F3 note beside the debug shortcut. Claude proposed and applied the wording; I approved it.
 - **Still open:** whether a real learner hits other setup problems. The tryout is pending.
+- **Update (2026-12-10, added in session 14):** the tryout has since happened (participant AN, Exercise 1; next entry and sessions/a9/A9-TRYOUT-AN.md). The line above is kept as written at the time.
 
-## A9: real tryout with participant AN (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
+## A9: real tryout with participant AN (Kiran, 2026-12-10; Kiran's reported observations, entry wording drafted by Claude at his request; label corrected 2026-12-10, session 14)
 - **What I tried:** AN worked Exercise 1 in person on my Mac, from a fresh clone at 8ce8391, using the tutorial. It took about 18 minutes.
 - **What happened:** the check passed 8/0. AN asked whether exactly 220 px counts as inside detection. I gave one hint pointing at the `<=`, and AN got it. AN also had to think twice about the first aim tick, because `enter()` resets the counters. I helped AN find and open the tutorial and the exercise file.
 - **What I changed:** following AN's suggestion, I added a worked example of the substeps inside one tick to Exercise 1. The example was drafted by Claude from my notes and approved by me. The rules, checks and starter are unchanged.
 - **Limits:** one participant and one exercise. Exercises 2 and 3 weren't tried by a learner.
+
+## A9 retrospective accounts (Kiran, 2026-12-10)
+
+These four accounts were written after the events, on 2026-12-10, not during the original attempts. The wording is mixed: Kiran supplied it after reading reference drafts. The observations and decisions are his reported facts. Each keeps its source reference.
+
+### Reflection 1: finding the correct Terminal folder
+
+During the fresh-clone walkthrough, I needed help figuring out which Terminal window and folder to use. Once I ran the commands from the cloned repository, both imports went through fine. I updated the tutorial with a step to enter the cloned folder and verify it with pwd. I reported the setup difficulty; Claude proposed the documentation change, and I approved it.
+
+Source: assisted walkthrough record and commit f335466.
+
+### Reflection 2: checking the plate's rim
+
+The inspection found that the jelly could stand beyond the original 100-pixel strike band while still being on the plate. I went with the wider 125-pixel band, then checked the behavior in play. The fork still warned while I stood on the rim. Claude identified and implemented the boundary change; I made the decision and did the gameplay check.
+
+Source: Revision 1, commit a145d36, gameplay pass 2.
+
+### Reflection 3: the learner tryout
+
+AN worked on Exercise 1 in person for about eighteen minutes. I helped him locate the files and gave one hint when he asked whether exactly 220 pixels counted as inside detection. His final check passed all eight assertions. His question about counting the first aim tick led to a worked example showing the state and counter changes within a single tick. This was one participant and one exercise, so I can't generalize the result to all learners.
+
+Source: sessions/a9/A9-TRYOUT-AN.md and its evidence files.
+
+### Reflection 4: the film greeting
+
+During my final viewing, I noticed the opening used "Hallo" and asked for "Hello." We first treated it as a mistake, but the later inspection found that "Hallo" came from the course template's example. I kept the change as a presentation preference. Claude regenerated the opening and checked the revised film; I watched it and didn't spot any further issues.
+
+Source: CAPTURE Session 12 and the final-viewing record.

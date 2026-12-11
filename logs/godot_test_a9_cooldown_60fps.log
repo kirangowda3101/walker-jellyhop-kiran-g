@@ -256,7 +256,7 @@ PASS R5-track-on-idle-tick-48: tick 220 (Idle tick 48): TRACK
 PASS R5-revision1-track-tick-counts-toward-aim: aim on the Track entry tick 1, dx 64.48
 PASS R5-telegraph-on-idle-tick-53: Telegraph starts after the cooldown [225] (want [225])
 A9 COOLDOWN: 9 checks / 0 failures
-WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 8 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

@@ -4610,7 +4610,7 @@ CASE-COUNT b8-before-k+7 checks=46 failures=0
 CASE-COUNT b8-on-k+8 checks=50 failures=0
 CASE-COUNT b8-after-k+9 checks=54 failures=0
 A7 EDGES: 397 checks / 0 failures
-WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

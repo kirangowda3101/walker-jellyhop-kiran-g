@@ -336,7 +336,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 
 ## Assignment 9 — teach one game-AI technique (tag `a9`, not yet tagged)
 
-**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revisions 1 and 2.
+**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revisions 1 and 2; Revision 3 corrects its authorship note and Revision 4 gives the current objectives and exercise plan (both 2026-12-10, documentation only).
 
 **What A9 added**
 - **A reactive fork, a finite state machine:** Idle → Track → Telegraph → Stab → Retract → Idle, in `godot/features/fork/fork.gd` (`REACTIVE` mode; the fixed `CYCLE` mode is unchanged).
@@ -356,7 +356,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - **F3** shows or hides the AI debug view, in Level 2 only. It never skips, pauses or restarts. In Level 1, F3 is an ordinary key, as at a8.
 - The other controls are unchanged: A / D or ← / → move; Space, ↑ or W hop; Esc pause; M mute all; N mute music.
 
-**Teaching projects** (`teach/`; exercise plan in CHANGE-BRIEF.md §5)
+**Teaching projects** (`teach/`; exercise plan in CHANGE-BRIEF.md §5, current wording in Revision 4)
 - Each is a standalone Godot 4.7 project. Open `teach/starter/project.godot` (or `teach/solution/project.godot`) in the editor.
 - There is one scene per exercise: `ex1_detect/ex1_detect.tscn`, `ex2_commit/ex2_commit.tscn` and `ex3_recover/ex3_recover.tscn`. Use F6 on the open scene; A / D move the jelly and R restarts.
 - The learner edits only `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd` and `ex3_recover/ex3_your_code.gd`. The starter has stubs there; the solution has the answers.
@@ -378,7 +378,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - Kiran checked the game by eye in two gameplay passes (2026-12-10): the warning read clearly without the debug view, and the debug view matched the behaviour (TEST-REPORT.md, A9 human checks). These are one person's judgements, not a wider playtest.
 - The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only.
 - The automated checks prove the tick-level behaviour, not that a learner understood it. One real learner (AN) worked Exercise 1 (8/8, with one hint); Exercises 2 and 3 have not been tried by a learner (sessions/a9/A9-TRYOUT-AN.md).
-- `teach/TUTORIAL.md` (reviewed and approved by Kiran; substantial AI drafting assistance) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it.
+- `teach/TUTORIAL.md` (reviewed and approved by Kiran; substantial AI drafting assistance) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; its explanatory wording was revised again later on 2026-12-10 (sessions 14–15, explanations written by Kiran; drafting history in SOURCES.md), and that revised text has not been tried by a learner; a wider group of learners has not used it.
 - The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
 
 **Film:** https://youtu.be/Pre605xu2Gk (YouTube, unlisted; plays in a logged-out private window, checked 2026-12-10). File `claude-liam-jelly-hop-a9.mp4` (final render, not in git), SHA-256 `c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873`; record in [youtube/claude-liam-jelly-hop-a9/CAPTURE.md](youtube/claude-liam-jelly-hop-a9/CAPTURE.md), "Session 12: greeting fix".

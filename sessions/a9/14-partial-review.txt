@@ -1,0 +1,485 @@
+diff --git a/A9-CHECKLIST.md b/A9-CHECKLIST.md
+index 634cda3..e92d3f9 100644
+--- a/A9-CHECKLIST.md
++++ b/A9-CHECKLIST.md
+@@ -10,7 +10,7 @@ One row per handout requirement, plus the rubric and the submission instructions
+ - **KIRAN**: still to do; Kiran (human check, own writing, or a decision).
+ - **AUDIT**: verified only in the final audit of the a9 tag.
+ 
+-Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted until Kiran reviews it). Every row below is set from the evidence named in it. The rows left open are the final audit of tag a9 (6.10, 9.1–9.7), the Canvas note (9.8), and Kiran's own items (2.20, 6.4's one line, 6.6, 7.x, 8.x).
++Last updated: 2026-12-10, session 14, the consolidated documentation pass (Claude Code; uncommitted until Kiran reviews it). Session 14 applied wording Kiran supplied after ChatGPT reference drafts (assistance disclosed in SOURCES.md); this checklist does not certify own-words compliance, which is for the instructor to assess. The rows left open are the final audit of tag a9 (6.10, 9.1–9.7), the Canvas note (9.8), Kiran's final review of the new REPORT rationale (6.4), the retrospective accounts (7.x) and the SUBMISSION summary (9.6), and Kiran's own items (8.x).
+ 
+ ---
+ 
+@@ -20,17 +20,17 @@ Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted
+ |---|---|---|---|---|
+ | 1.1 | Brief replaced and committed **before the first prompt** | DONE | `60ec18a`, before `prompts/a9/01-*` (session 01 ran after it) | none |
+ | 1.2 | Technique: what it is, why it's worth teaching, where it works, what it replaces | DONE | CHANGE-BRIEF.md §1 | none |
+-| 1.3 | Learner: who they are, what they know, what they don't | DONE (Kiran) | §2 | none |
+-| 1.4 | 3–5 objectives, "after the tutorial…", each mapped to an exercise and its check | DONE (Kiran) | §3 | none |
++| 1.3 | Learner: who they are, what they know, what they don't | DONE (Kiran's decision; mixed wording, Revision 3) | §2 | none |
++| 1.4 | 3–5 objectives, "after the tutorial…", each mapped to an exercise and its check | DONE (Kiran's decision; mixed wording, Revision 3) | §3 (original); current wording in Revision 4 (2026-12-10, supplied after implementation; assistance disclosed) | none |
+ | 1.5 | Spec: observable, measurable rules | DONE | §4.3, R1–R11 + RR | none |
+ | 1.6 | Spec: boundaries | DONE | §4.4 | none |
+ | 1.7 | Spec: evidence split (headless or eyes, per rule) | DONE | §4.5 | none |
+ | 1.8 | Spec: budget (CPU per agent per frame at max agents) | DONE | §4.7: ≤0.02 ms per fork per tick, 8 forks | none |
+-| 1.9 | Exercise plan (provides / writes / asserts / failure message) | DONE (Kiran) | §5 | none |
+-| 1.10 | ≥3 predicted learner challenges | DONE (Kiran) | §6 (5 listed) | compare with the tryout (see 6.4) |
++| 1.9 | Exercise plan (provides / writes / asserts / failure message) | DONE (Kiran's decision; mixed wording, Revision 3) | §5 (original); current wording in Revision 4, failure messages unchanged | none |
++| 1.10 | ≥3 predicted learner challenges | DONE (Kiran's predictions; mixed wording, Revision 3) | §6 (5 listed) | compare with the tryout (see 6.4) |
+ | 1.11 | ≥3 predicted implementation failure cases, each with its check | DONE | §7 (6 listed) | none |
+ | 1.12 | Four short answers (built-in? clock and cost? determinism? headless or learner?) | DONE | §8 | none |
+-| 1.13 | Original kept; dated revisions below it | DONE | Revision 1, `a145d36`; Revision 2 committed by Kiran in `3954d08` ("Kiran's decision") | none |
++| 1.13 | Original kept; dated revisions below it | DONE | Revision 1, `a145d36`; Revision 2 committed by Kiran in `3954d08` ("Kiran's decision"); Revisions 3 (authorship correction) and 4 (current objectives and exercise plan) appended 2026-12-10 in session 14, dated after implementation, original text unchanged | none |
+ 
+ ## 2. Build it
+ 
+@@ -54,8 +54,8 @@ Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted
+ | 2.16 | Each check passes on the solution | DONE; S06 rerun | solution 8/0, 6/0, 7/0, exit 0, after the S06 labelling (`logs/solution_check_*_60fps.log`, unchanged bytes) | — |
+ | 2.17 | Identical check file in both projects | DONE; S06 re-checked | `cmp` identical for `check_base`, `check_detection`, `check_telegraph`, `check_recovery` after S06; check files not edited; the rig files `ex2_fork.gd` and `ex3_fork.gd` are also identical across the projects | — |
+ | 2.18 | No solution code in the starter | DONE (S05 fix; Kiran approved the rigs 2026-12-09) + labelled (S06) → AUDIT | S05 removed `common/provided.gd`; Ex2 and Ex3 use a fixed per-scene rig; control: the Ex2 rig in the Ex1 stub fails 3 / 5 (`logs/a9-rigcopy-ex1_check_detection_60fps.log`). S06 (decision 1): `SCRIPTED SCAFFOLDING - not part of the technique` header in `ex2_commit/ex2_fork.gd` and `ex3_recover/ex3_fork.gd` in both projects, explaining the Track timing and the aim display, plus an on-screen `scripted setup` tag (Ex2 and Ex3 only; seen in a rendered frame). `teach/REPORT.md` §2.5 | final audit re-checks |
+-| 2.19 | teach/TUTORIAL.md, **reviewed and approved by Kiran (substantial AI drafting assistance; correction 2026-12-10)**: theory at the learner's level, progression from the starter, one section per exercise with its objective and the exact check command, diagrams (image or Mermaid), a challenge beyond the exercises; the L key and opening Level 2 directly | DONE (Kiran) | `teach/TUTORIAL.md` reviewed and approved by Kiran (substantial AI drafting assistance; correction 2026-12-10) (`53db059`); the technical review's two factual corrections approved and applied (`3ce13e8`); setup step and Fn + F3 note after the walkthrough (`f335466`); first-tick worked example after the tryout (`b99abde`); SOURCES.md credits Claude (claude.ai chat) with substantial drafting assistance for the tutorial prose, explanations, structure, the Mermaid diagram and the worked example (authorship correction 2026-12-10). (Row normalised in S13: it had one cell too many.) | none |
+-| 2.20 | teach/DEBUGGING.md from **real** failures (symptom, check output or observation, fix) | DONE 2026-12-10 (Kiran reviewed: accurate; one stale tryout line corrected) | `teach/DEBUGGING.md`: A–E (sessions 02–06), T1–T2 (tryout, AN), F1 (session 12, the "Hallo" greeting); its header still reads "Kiran's review: PENDING" (`teach/DEBUGGING.md:3`) | none |
++| 2.19 | teach/TUTORIAL.md, **reviewed and approved by Kiran (substantial AI drafting assistance; correction 2026-12-10)**: theory at the learner's level, progression from the starter, one section per exercise with its objective and the exact check command, diagrams (image or Mermaid), a challenge beyond the exercises; the L key and opening Level 2 directly | DONE (Kiran) | `teach/TUTORIAL.md` reviewed and approved by Kiran (substantial AI drafting assistance; correction 2026-12-10) (`53db059`); the technical review's two factual corrections approved and applied (`3ce13e8`); setup step and Fn + F3 note after the walkthrough (`f335466`); first-tick worked example after the tryout (`b99abde`); SOURCES.md credits Claude (claude.ai chat) with substantial drafting assistance for the tutorial prose, explanations, structure, the Mermaid diagram and the worked example (authorship correction 2026-12-10). (Row normalised in S13: it had one cell too many.) S14: conceptual paragraphs, objectives, exercise descriptions and audience sentence replaced with wording Kiran supplied after ChatGPT reference drafts; applied, assistance disclosed in SOURCES.md; own-words compliance not certified here | none |
++| 2.20 | teach/DEBUGGING.md from **real** failures (symptom, check output or observation, fix) | DONE 2026-12-10 (Kiran reviewed: accurate; one stale tryout line corrected) | `teach/DEBUGGING.md`: A–E (sessions 02–06), T1–T2 (tryout, AN), F1 (session 12, the "Hallo" greeting); header updated to "Kiran's review: done 2026-12-10" (`teach/DEBUGGING.md:3`, `0304bda`) | none |
+ | 2.21 | Fresh clone, follow the tutorial exactly as written, record every break | DONE (assisted) 2026-12-10 | clone of `b925fd4`; Ex1 8/0, Ex2 6/0, Ex3 7/0 (`logs/a9-walkthrough-assisted_check_*_60fps.log`); TEST-REPORT A9; A9-HUMAN-RECORD "Assisted fresh-clone walkthrough"; setup finding fixed in TUTORIAL.md (`f335466`) | none |
+ | 2.22 | Real tryout: date, attempt, where stuck, what the check said, **actual words**, the tutorial change made | DONE 2026-12-10 (participant AN, Exercise 1, 8/0) | `sessions/a9/A9-TRYOUT-AN.md`; `evidence/a9-tryout-AN/`; tutorial revised (first-tick worked example, `b99abde`) | none |
+ 
+@@ -109,9 +109,9 @@ Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted
+ | 6.1 | Game with technique, tests and debug view; teach/ projects each open on their own; no .godot cache, no credentials | DONE (teach/*/.godot covered by `.godot/`) → AUDIT | .gitignore covers `teach/*/.godot/` | final audit: `git ls-files \| grep -E '\.godot/\|\.env\|key'` |
+ | 6.2 | README: name, starting point, engine and renderer, run instructions, controls, debug toggle, what A9 added, known limitations, **film link** | DONE | README A9 section: name, starting point, engine and renderer, run instructions, controls, F3, what A9 added, known limitations, film link (`4fadb96`); S13: "Revisions 1 and 2" | — |
+ | 6.3 | teach/TUTORIAL.md | DONE (Kiran) | `teach/TUTORIAL.md`; see 2.19 | — |
+-| 6.4 | teach/REPORT.md: learner, objectives, rationale; implementation analysis (architecture, measured cost, limits); **predicted challenges against the tryout and fresh-clone findings** | DONE except one KIRAN line | `teach/REPORT.md`: §1 learner, objectives and Kiran's rationale; §2 analysis (architecture, cost, limits); §3 predicted vs observed for the walkthrough and the tryout (AN), stale status lines updated in S13; §3 next step (Kiran, `7ab2ff5`) | §2.5's last line, "Rationale for this choice from Kiran's side: PENDING (Kiran)" (`teach/REPORT.md:99`): Kiran writes it or removes it |
++| 6.4 | teach/REPORT.md: learner, objectives, rationale; implementation analysis (architecture, measured cost, limits); **predicted challenges against the tryout and fresh-clone findings** | DONE except Kiran's final review of §2.5's rationale | `teach/REPORT.md`: §1 learner and progression and current objectives (S14, Kiran's supplied wording after ChatGPT reference drafts; assistance disclosed); §2 analysis (architecture, cost, limits); §3 predicted vs observed for the walkthrough and the tryout (AN), stale status lines updated in S13; §3 next step (Kiran, `7ab2ff5`); §2.5 placeholder replaced in S14 by Kiran's supplied scaffolding rationale plus a contribution note (Claude Code implemented the rigs; Kiran chose and approved them) | Kiran's final review of the §2.5 rationale |
+ | 6.5 | Licence for teach/ | DONE | `teach/LICENSE` (MIT) | — |
+-| 6.6 | CLAUDE.md, CHANGE-BRIEF.md, TEST-REPORT.md, FRICTIONAL.md, SOURCES.md | DONE except FRICTIONAL (KIRAN) | CLAUDE.md reviewed (`d32245d`); CHANGE-BRIEF.md with Revisions 1–2; TEST-REPORT.md A9; SOURCES.md A9 (S13 updates; its header still says "not yet reviewed by Kiran"); FRICTIONAL.md has two A9 entries (`f335466`, `b99abde`) | Kiran adds his A9 FRICTIONAL entries (see 7.x) and confirms or updates the SOURCES review status |
++| 6.6 | CLAUDE.md, CHANGE-BRIEF.md, TEST-REPORT.md, FRICTIONAL.md, SOURCES.md | DONE except Kiran's final review of the FRICTIONAL retrospective | CLAUDE.md reviewed (`d32245d`); CHANGE-BRIEF.md with Revisions 1–4; TEST-REPORT.md A9; SOURCES.md A9 (S13 updates; its header still says "not yet reviewed by Kiran"); FRICTIONAL.md has two A9 entries (`f335466`, `b99abde`; labels corrected in S14 from "transcribed" to Kiran's reported observations with Claude-drafted wording) and, since S14, four retrospective accounts supplied by Kiran after ChatGPT reference drafts | Kiran's final review of the retrospective accounts (see 7.x); Kiran confirms or updates the SOURCES review status |
+ | 6.7 | Tests, cost script, cited logs for **both** starter and solution, prompts | DONE | `godot/tests/cost_ai.gd`, starter and solution logs, `prompts/a9/` | — |
+ | 6.8 | claude -p transcripts < ~1 MB, otherwise a **labelled excerpt** | DONE through S12 (S13) | excerpts 03–08 and 10 as before; 01 and 02 committed raw. **S13:** `sessions/a9/11-final-render.excerpt.md`, 40,219 bytes; source 4,353,522 bytes, 812 lines, SHA-256 `b7043105bafd76cd87c70cbac64d6a6146386863c100f27decc2e1b94b38a558`; 94 tool calls, 1 tool error, 0 denial events; scan 4 hits (excerpt lines 379, 779, 910: a tool-call description "Inspect the sk- scan hit" and the word "task-notification"), 0 redactions. `sessions/a9/12-fix-greeting.excerpt.md`, 25,718 bytes; source 2,502,617 bytes, 448 lines, SHA-256 `133417e92f8cd1d28144cc434b382280295528b782b688552910083399e9b836`; 52 tool calls, 1 tool error, 0 denial events; scan 0 hits. Both raw `.jsonl` were already in `.gitignore` | session 13's own transcript (`13-pre-tag-pass.jsonl`, 277,887 bytes when this session read it): commit it raw if it stays under ~1 MB, otherwise excerpt it and add it to `.gitignore` |
+ | 6.9 | Commits in the order the work happened, messages saying what was checked | DONE so far | `60ec18a` → `8030230` | keep it up |
+@@ -121,17 +121,17 @@ Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted
+ 
+ | # | Requirement | Status | Remaining action |
+ |---|---|---|---|
+-| 7.1 | Specific, honest accounts of what was tried and what happened (3) | KIRAN (partly) | two A9 entries in Kiran's words, transcribed at his request: the walkthrough finding (`f335466`) and the tryout (`b99abde`); session 13's report lists further real A9 events, each with its source, for Kiran to choose from |
+-| 7.2 | What you checked, changed or learned, including unresolved questions (3) | KIRAN (partly) | the same two entries say what was checked, changed and left open |
+-| 7.3 | Explicit human/AI split: accepted, modified, rejected (2) | KIRAN | candidates: his corrections to the brief, R10 simplified, the 125 px band, option 1 for the prompt, the Hello greeting (session 13 list) |
+-| 7.4 | Traceable to commits, prompts, tests and observations (2) | KIRAN | cite SHAs and prompt files |
+-| 7.5 | Retrospective notes labelled honestly; nothing invented | KIRAN | — |
++| 7.1 | Specific, honest accounts of what was tried and what happened (3) | APPLIED (S14); Kiran's final review PENDING | two A9 entries (Kiran's reported observations, wording drafted by Claude at his request): the walkthrough finding (`f335466`) and the tryout (`b99abde`); four retrospective accounts (Terminal folder, plate rim, tryout, film greeting), supplied by Kiran after ChatGPT reference drafts, labelled as retrospective with sources |
++| 7.2 | What you checked, changed or learned, including unresolved questions (3) | APPLIED (S14); Kiran's final review PENDING | the two entries and the four retrospective accounts say what was checked and changed; the tryout account states its one-participant limit |
++| 7.3 | Explicit human/AI split: accepted, modified, rejected (2) | APPLIED (S14); Kiran's final review PENDING | each retrospective account names what Claude did and what Kiran did (Terminal step, 125 px band, worked example, greeting) |
++| 7.4 | Traceable to commits, prompts, tests and observations (2) | APPLIED (S14); Kiran's final review PENDING | sources: `f335466`, `a145d36`, gameplay pass 2, `sessions/a9/A9-TRYOUT-AN.md`, CAPTURE Session 12 |
++| 7.5 | Retrospective notes labelled honestly; nothing invented | APPLIED (S14); Kiran's final review PENDING | the retrospective section is labelled as written on 2026-12-10 after the events, with mixed wording; the old "tryout pending" line kept with a dated update |
+ 
+ ## 8. You must be able to explain it
+ 
+ | # | Requirement | Status | Remaining action |
+ |---|---|---|---|
+-| 8.1 | SOURCES.md credits the starting point, assets, commercial-game sources, collaborators and tools; what AI did; what you did | DRAFT → KIRAN review | SOURCES.md A9 (S13: film tools after the final render, Kokoro, faster-whisper; TUTORIAL.md and REPORT.md authorship; transcripts 01–13); header still "not yet reviewed by Kiran": review it |
++| 8.1 | SOURCES.md credits the starting point, assets, commercial-game sources, collaborators and tools; what AI did; what you did | DRAFT → KIRAN review | SOURCES.md A9 (S13: film tools after the final render, Kokoro, faster-whisper; TUTORIAL.md and REPORT.md authorship; transcripts 01–13; S14: ChatGPT reference drafts and packet, brief authorship correction 2, narration quotations' mixed wording); header still "not yet reviewed by Kiran": review it |
+ | 8.2 | Be able to explain any line of the implementation | KIRAN | read `fork.gd`'s REACTIVE path and `harmless_in` |
+ | 8.3 | Predict what a check prints for a wrong answer before running it | KIRAN | use the three wrong-answer runs from S04 |
+ | 8.4 | Show why a check fails on the starter | KIRAN | — |
+@@ -145,7 +145,7 @@ Last updated: 2026-12-10, session 13, the pre-tag pass (Claude Code; uncommitted
+ | 9.3 | Every solution check PASS; every starter check FAIL on an assertion | PENDING (final audit) | rehearsed on HEAD `9b56227` (S07): starter 4/4, 4/2, 2/5 (exit 1, assertion failures only); solution 8/0, 6/0, 7/0 (exit 0); needs the a9 tag |
+ | 9.4 | Follow the tutorial's first exercise from that clone | PENDING (final audit) | Exercise 1 was followed from fresh clones of `b925fd4` (assisted walkthrough) and `8ce8391` (AN's tryout), not yet from the a9 tag |
+ | 9.5 | Source ZIP of the same revision, with no caches, credentials or large media | PENDING (final audit) | rehearsed on HEAD `9b56227` (S07): `git archive` ZIP 241,752,544 bytes, 1,494 entries; no `.godot/`, no video or audio, largest file 21,249,991 bytes, no `.jsonl` over 1 MB, no credential-shaped value; needs the a9 tag |
+-| 9.6 | SUBMISSION.md, every field filled | PENDING (final audit) | S13: every A9 field of SUBMISSION.md filled from the evidence; "Summary of my work" and "Known limitations" sit under "DRAFT — Kiran approves or edits before tagging"; the final audit checks it on the tag |
++| 9.6 | SUBMISSION.md, every field filled | PENDING (final audit) | S13: every A9 field of SUBMISSION.md filled from the evidence; "Summary of my work" and "Known limitations" sit under "DRAFT — Kiran approves or edits before tagging"; S14 rewrote the A9 summary (still DRAFT, Kiran's approval pending); the final audit checks it on the tag |
+ | 9.7 | Film revision and final commit both identified; the final commit doesn't change the game source | PENDING (final audit) | Game source means godot/. Pre-check passed: git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui was empty (sessions 11 and 12). Disclosed: after 18a5abc, teach/ changed only by the scaffolding labels (b63b539) and documentation. Verification against the final a9 tag: PENDING (final audit). |
+ | 9.8 | Canvas note gives the final SHA; Canvas, GitHub and the film all refer to the same work | PENDING | Kiran: the Canvas note gives the final SHA, after tagging |
+ | 9.9 | Reviewer access to the repo and the media tested | DONE 2026-12-10 (Kiran): video plays logged out and the repo opens logged out | — (A9-HUMAN-RECORD section 8) |
+diff --git a/CHANGE-BRIEF.md b/CHANGE-BRIEF.md
+index 02a6f73..0c21d9c 100644
+--- a/CHANGE-BRIEF.md
++++ b/CHANGE-BRIEF.md
+@@ -217,3 +217,27 @@ Use separate exercise scenarios within the starter project so unfinished earlier
+ ### Revision 2 — 2026-12-09 (Kiran's clarification after session 04, sessions/a9/04-review-bundle.txt)
+ - Two kinds of starter failure. Each exercise's §5 "typical failure message" is printed when its check sees that specific typical wrong answer (Exercise 1: the count accumulates across separate visits; Exercise 2: the countdown is cancelled when the jelly leaves; Exercise 3: the fork reacts before its 48-tick cooldown). Evidence: logs/a9-wrong-ex1_check_detection_60fps.log, logs/a9-wrong-ex2_check_telegraph_60fps.log, logs/a9-wrong-ex3_check_recovery_60fps.log. An untouched starter stub makes none of those mistakes, so it fails on earlier assertions, each with its own teaching message. Evidence: logs/starter_check_detection_60fps.log, logs/starter_check_telegraph_60fps.log, logs/starter_check_recovery_60fps.log. Both kinds are failures on an assertion, not script errors. No unrelated message is forced onto a stub failure.
+ - Provided prerequisites. Exercises 2 and 3 provide the earlier steps working, as §5 says. That provided code must not hand the learner an earlier exercise's finished answer in a form they can copy.
++
++### Revision 3 — 2026-12-10 (authorship correction, recorded after implementation; session 14, prompts/a9/14-final-documentation-pass.md)
++- Correction to "Authorship" above. The original text says §2 (the learner), §3 (learning objectives), §5 (exercise plan), §6 (predicted learner challenges) and the last answer in §8 were written by Kiran and merged with no wording changes. That claim was inaccurate: the wording of those sections was mixed, with AI drafting assistance, and Kiran reviewed and approved it. The decisions behind them (the learner, the exercise split, the objectives' targets and the predicted challenges) are Kiran's, as recorded above.
++- This revision is dated 2026-12-10, after the implementation and the tutorial were built. It does not change the original text above, which stays as committed on 2026-12-09, and it does not pretend to predate the implementation.
++
++### Revision 4 — 2026-12-10 (current objectives and exercise plan; supplied by Kiran after assistant reference drafts, after implementation; session 14)
++Kiran supplied the wording below in ChatGPT after reading assistant-written reference drafts; ChatGPT assembled it into the session 14 prompt (prompts/a9/14-final-documentation-pass.md). These are assisted revisions. They replace §3 and §5 as the current objectives and exercise plan; the original §3 and §5 above stay unchanged as the historical version. The checks, values and learner stubs are unchanged.
++
++**Learning objectives (current)**
++1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, check_detection.gd.
++2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, check_telegraph.gd.
++3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, check_recovery.gd.
++4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting.
++
++**Exercise plan (current)**
++
++Exercise 1 (objective 1; check_detection.gd): The starter gives you the scene, movement controls, update loop, and state display. You fill in the detection boundaries and the consecutive-contact counter. The check verifies tracking at the detection boundary, going back to Idle outside it, resetting interrupted contact, and starting Telegraph on the sixth consecutive strike-band tick.
++- Typical failure message (unchanged check output): `Telegraph started after interrupted contact. Reset the counter when the jelly leaves the strike band.`
++
++Exercise 2 (objective 2; check_telegraph.gd): A labelled scripted rig gets the fork into Telegraph without needing Exercise 1 finished. You write the countdown and the transition to Stab. The check verifies that Stab starts exactly 72 physics ticks after Telegraph, both when the jelly stays nearby and when it leaves and comes back.
++- Typical failure message (unchanged check output): `Leaving range changed the attack time. Finish the committed countdown independently of detection.`
++
++Exercise 3 (objective 3; check_recovery.gd): Scripted scaffolding supplies the earlier stages. You write the descent/hold distinction, the transition to Retract, the return to Idle, and the cooldown gate. The check verifies seven ticks down, eighteen holding, seventeen retracting, and forty-eight Idle ticks before detection resumes.
++- Typical failure message (unchanged check output): `The fork reacted before its 48-tick cooldown finished. Keep it Idle until the cooldown expires.`
+diff --git a/FRICTIONAL.md b/FRICTIONAL.md
+index faf0e56..8dde56d 100644
+--- a/FRICTIONAL.md
++++ b/FRICTIONAL.md
+@@ -1063,15 +1063,44 @@ Kiran's r1 captures: 36 fixture frames, all checks passed. His r1 verdict in TUN
+ 
+ **Kiran:** I could barely tell the versions apart at normal speed, but r1 looked slightly flatter at frames 2 and 4 in Preview. I kept it because the squash was a little clearer in those frames, the seam stayed clean, and Jelly returned to IDLE in the same spot.
+ 
+-## A9: fresh-clone walkthrough finding and tutorial revision (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
++## A9: fresh-clone walkthrough finding and tutorial revision (Kiran, 2026-12-10; Kiran's reported observations, entry wording drafted by Claude at his request; label corrected 2026-12-10, session 14)
+ - **What I tried:** I followed teach/TUTORIAL.md exactly, from a fresh GitHub clone of b925fd4 in ~/Desktop/a9-fresh.
+ - **What happened:** I needed help working out which Terminal window and folder to run the tutorial's commands in, because the setup section didn't say. In gameplay pass 1, the debug toggle also needed Fn + F3 on my Mac laptop.
+ - **What I checked:** with that resolved, the imports worked; the untouched Exercise 1 starter failed 4/4 as the tutorial says; and with assistance, Exercises 1-3 passed (8/0, 6/0, 7/0). The walkthrough was assisted, so it is not the learner tryout.
+ - **What I changed:** I approved two tutorial fixes: a "go to the cloned folder first" step with cd and pwd at the start of Getting started, and an Fn + F3 note beside the debug shortcut. Claude proposed and applied the wording; I approved it.
+ - **Still open:** whether a real learner hits other setup problems. The tryout is pending.
++- **Update (2026-12-10, added in session 14):** the tryout has since happened (participant AN, Exercise 1; next entry and sessions/a9/A9-TRYOUT-AN.md). The line above is kept as written at the time.
+ 
+-## A9: real tryout with participant AN (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
++## A9: real tryout with participant AN (Kiran, 2026-12-10; Kiran's reported observations, entry wording drafted by Claude at his request; label corrected 2026-12-10, session 14)
+ - **What I tried:** AN worked Exercise 1 in person on my Mac, from a fresh clone at 8ce8391, using the tutorial. It took about 18 minutes.
+ - **What happened:** the check passed 8/0. AN asked whether exactly 220 px counts as inside detection. I gave one hint pointing at the `<=`, and AN got it. AN also had to think twice about the first aim tick, because `enter()` resets the counters. I helped AN find and open the tutorial and the exercise file.
+ - **What I changed:** following AN's suggestion, I added a worked example of the substeps inside one tick to Exercise 1. The example was drafted by Claude from my notes and approved by me. The rules, checks and starter are unchanged.
+ - **Limits:** one participant and one exercise. Exercises 2 and 3 weren't tried by a learner.
++
++## A9 retrospective accounts (supplied by Kiran on 2026-12-10, after reading assistant-written reference drafts; assembled by ChatGPT into the session 14 prompt, prompts/a9/14-final-documentation-pass.md; pending Kiran's final review)
++
++These four accounts were written after the events, on 2026-12-10, not during the original attempts. The wording is mixed: Kiran supplied it after reading reference drafts. The observations and decisions are his reported facts. Each keeps its source reference.
++
++### Reflection 1: finding the correct Terminal folder
++
++During the fresh-clone walkthrough, I needed help figuring out which Terminal window and folder to use. Once I ran the commands from the cloned repository, both imports went through fine. I updated the tutorial with a step to enter the cloned folder and verify it with pwd. I reported the setup difficulty; Claude proposed the documentation change, and I approved it.
++
++Source: assisted walkthrough record and commit f335466.
++
++### Reflection 2: checking the plate's rim
++
++The inspection found that the jelly could stand beyond the original 100-pixel strike band while still being on the plate. I went with the wider 125-pixel band, then checked the behavior in play. The fork still warned while I stood on the rim. Claude identified and implemented the boundary change; I made the decision and did the gameplay check.
++
++Source: Revision 1, commit a145d36, gameplay pass 2.
++
++### Reflection 3: the learner tryout
++
++AN worked on Exercise 1 in person for about eighteen minutes. I helped him locate the files and gave one hint when he asked whether exactly 220 pixels counted as inside detection. His final check passed all eight assertions. His question about counting the first aim tick led to a worked example showing the state and counter changes within a single tick. This was one participant and one exercise, so I can't generalize the result to all learners.
++
++Source: sessions/a9/A9-TRYOUT-AN.md and its evidence files.
++
++### Reflection 4: the film greeting
++
++During my final viewing, I noticed the opening used "Hallo" and asked for "Hello." We first treated it as a mistake, but the later inspection found that "Hallo" came from the course template's example. I kept the change as a presentation preference. Claude regenerated the opening and checked the revised film; I watched it and didn't spot any further issues.
++
++Source: CAPTURE Session 12 and the final-viewing record.
+diff --git a/README.md b/README.md
+index d8160ce..37cfaaa 100644
+--- a/README.md
++++ b/README.md
+@@ -336,7 +336,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
+ 
+ ## Assignment 9 — teach one game-AI technique (tag `a9`, not yet tagged)
+ 
+-**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revisions 1 and 2.
++**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer, physics at 60 ticks per second (stated in `godot/project.godot`). Starting point: tag `a8` (`0e349ea`). The contract is CHANGE-BRIEF.md, with Revisions 1 and 2; Revision 3 corrects its authorship note and Revision 4 gives the current objectives and exercise plan (both 2026-12-10, documentation only).
+ 
+ **What A9 added**
+ - **A reactive fork, a finite state machine:** Idle → Track → Telegraph → Stab → Retract → Idle, in `godot/features/fork/fork.gd` (`REACTIVE` mode; the fixed `CYCLE` mode is unchanged).
+@@ -356,7 +356,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
+ - **F3** shows or hides the AI debug view, in Level 2 only. It never skips, pauses or restarts. In Level 1, F3 is an ordinary key, as at a8.
+ - The other controls are unchanged: A / D or ← / → move; Space, ↑ or W hop; Esc pause; M mute all; N mute music.
+ 
+-**Teaching projects** (`teach/`; exercise plan in CHANGE-BRIEF.md §5)
++**Teaching projects** (`teach/`; exercise plan in CHANGE-BRIEF.md §5, current wording in Revision 4)
+ - Each is a standalone Godot 4.7 project. Open `teach/starter/project.godot` (or `teach/solution/project.godot`) in the editor.
+ - There is one scene per exercise: `ex1_detect/ex1_detect.tscn`, `ex2_commit/ex2_commit.tscn` and `ex3_recover/ex3_recover.tscn`. Use F6 on the open scene; A / D move the jelly and R restarts.
+ - The learner edits only `ex1_detect/ex1_your_code.gd`, `ex2_commit/ex2_your_code.gd` and `ex3_recover/ex3_your_code.gd`. The starter has stubs there; the solution has the answers.
+@@ -378,7 +378,7 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
+ - Kiran checked the game by eye in two gameplay passes (2026-12-10): the warning read clearly without the debug view, and the debug view matched the behaviour (TEST-REPORT.md, A9 human checks). These are one person's judgements, not a wider playtest.
+ - The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only.
+ - The automated checks prove the tick-level behaviour, not that a learner understood it. One real learner (AN) worked Exercise 1 (8/8, with one hint); Exercises 2 and 3 have not been tried by a learner (sessions/a9/A9-TRYOUT-AN.md).
+-- `teach/TUTORIAL.md` (reviewed and approved by Kiran; substantial AI drafting assistance) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it.
++- `teach/TUTORIAL.md` (reviewed and approved by Kiran; substantial AI drafting assistance) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; its explanatory wording was revised again later on 2026-12-10 (session 14, wording supplied by Kiran after ChatGPT reference drafts; SOURCES.md), and that revised text has not been tried by a learner; a wider group of learners has not used it.
+ - The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
+ 
+ **Film:** https://youtu.be/Pre605xu2Gk (YouTube, unlisted; plays in a logged-out private window, checked 2026-12-10). File `claude-liam-jelly-hop-a9.mp4` (final render, not in git), SHA-256 `c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873`; record in [youtube/claude-liam-jelly-hop-a9/CAPTURE.md](youtube/claude-liam-jelly-hop-a9/CAPTURE.md), "Session 12: greeting fix".
+diff --git a/SOURCES.md b/SOURCES.md
+index c67b69b..8b0c369 100644
+--- a/SOURCES.md
++++ b/SOURCES.md
+@@ -251,6 +251,7 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
+ - Godot 4.7.2.stable.official.ed1daf0bf, Compatibility renderer. Headless for every test, check and cost run.
+ - Claude Code, model `claude-opus-5-5`, `claude_code_version` `2.1.332`. Both values are recorded in every A9 transcript, `sessions/a9/01-*.jsonl` to `13-*.jsonl` (session 09 has none: prompt 09 was applied by session 10; rechecked in session 13). The prompts are in `prompts/a9/01-*.md` to `13-*.md`; transcripts over ~1 MB are kept out of git and committed as labelled excerpts (`sessions/a9/*.excerpt.md`).
+ - Claude (claude.ai chat): drafted CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8 from Kiran's decisions (CHANGE-BRIEF.md, "Authorship").
++- ChatGPT (chat; model not recorded in the repository): on 2026-12-10 it wrote reference drafts that Kiran read before supplying his revised wording, and it assembled the session 14 prompt packet (`prompts/a9/14-final-documentation-pass.md`).
+ 
+ **Assets**
+ - `teach/starter/` and `teach/solution/` use only code-drawn greybox shapes: `ColorRect` nodes and `_draw()` calls (`draw_rect`, `draw_circle`, `draw_line`, `draw_string` with Godot's built-in fallback font). They use no image, audio, font file or model, and no art from the game.
+@@ -267,10 +268,12 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
+   - both teaching projects, `teach/starter/` and `teach/solution/`, with their checks (04);
+   - drafts of `teach/DEBUGGING.md`, `sessions/a9/frictional-notes.md`, `sessions/a9/04-outstanding.md`, and these A9 sections of TEST-REPORT.md, README.md and SOURCES.md (04).
+ - **Claude (claude.ai chat):** CHANGE-BRIEF.md §1, §4, §7 and the first three answers in §8. It also pointed out three separate pieces of code a learner could write (CHANGE-BRIEF.md, "Authorship").
++- **ChatGPT (2026-12-10):** assistant-written reference drafts for the tutorial's conceptual paragraphs, the objectives, the exercise plan, the learner and progression text, the scaffolding rationale and four retrospective FRICTIONAL accounts; Kiran read them and supplied his own revised wording, and ChatGPT assembled that wording into the session 14 prompt. **Claude Code (session 14)** inserted the supplied passages into teach/TUTORIAL.md, teach/REPORT.md, FRICTIONAL.md and CHANGE-BRIEF.md Revisions 3 and 4, and updated these disclosures, SUBMISSION.md's draft summary and the checklist.
+ - teach/TUTORIAL.md: structure and Mermaid state diagram drafted by Claude (claude.ai) from the session-06 tutorial packet; Kiran reviewed and approved the tutorial, whose prose and explanations received substantial AI drafting assistance from Claude (claude.ai chat) (corrected 2026-12-10; see the authorship correction below).
+ 
+ **Written or decided by Kiran**
+-- CHANGE-BRIEF.md §2 (the learner), §3 (learning objectives), §5 (exercise plan, including the three failure messages the checks print word for word), §6 (predicted learner challenges) and the last answer in §8. These are merged with no wording changes (CHANGE-BRIEF.md, "Authorship").
++- CHANGE-BRIEF.md §2 (the learner), §3 (learning objectives), §5 (exercise plan, including the three failure messages the checks print word for word), §6 (predicted learner challenges) and the last answer in §8: Kiran's decisions, with mixed wording (AI drafting assistance, reviewed and approved by Kiran). The brief's original "merged with no wording changes" claim is corrected by CHANGE-BRIEF.md Revision 3 (2026-12-10).
++- The current objectives and exercise plan (CHANGE-BRIEF.md Revision 4, 2026-12-10) and the session 14 tutorial, report and FRICTIONAL passages: wording Kiran supplied after reading ChatGPT's reference drafts (assisted revisions, after implementation). Whether this material meets the course's own-words requirement is for the instructor to assess.
+ - The design decisions listed in CHANGE-BRIEF.md "Kiran's decisions" and "Kiran's review".
+ - Revision 1's decisions (`a145d36`, after the inspection session):
+   - strike band 125 px;
+@@ -280,13 +283,15 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
+   - a test-only fixture for the cost;
+   - the aim count includes the Idle → Track tick.
+ - Replacing `scripts/run-test.sh` with the A9 handout version (`565d257`).
+-- `teach/TUTORIAL.md`: reviewed and approved by Kiran, with substantial AI drafting assistance from Claude (claude.ai chat) (authorship correction 2026-12-10; `53db059`; revisions he approved in `3ce13e8`, `f335466` and `b99abde`). `teach/REPORT.md`: §1's learner, objectives and rationale and §3's next step are Kiran's; the §2 analysis and the §3 tables were drafted by Claude Code from the records.
++- `teach/TUTORIAL.md`: reviewed and approved by Kiran, with substantial AI drafting assistance from Claude (claude.ai chat) (authorship correction 2026-12-10; `53db059`; revisions he approved in `3ce13e8`, `f335466` and `b99abde`). `teach/REPORT.md`: §1's learner, progression and objectives, §2.5's scaffolding rationale (pending his final review) and §3's next step are wording Kiran supplied or confirmed, with mixed wording as described above; the §2 analysis and the §3 tables were drafted by Claude Code from the records. Claude Code implemented the Exercise 2–3 replacement rigs; Kiran chose and approved them.
+ 
+ **Commercial-game claims (A9 film)** (added in session 06, 2026-12-09, after Kiran's decision 4; details and quotes in `youtube/claude-liam-jelly-hop-a9/sources.md`):
+ - Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006. Read: pages 1–2 of https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (a course-handout copy). It supports one claim in the film: FSMs are common in commercial game AI, and F.E.A.R.'s characters use a three-state FSM with A* planning of action sequences on top (p. 1, p. 2).
+ - The committed telegraph is **our design choice** (CHANGE-BRIEF.md §1), not attributed to any game.
+ - Not used: the Dark Souls 3 blog analysis (dropped by Kiran's decision 4) and Isla's Halo 2 paper.
+ 
++**Film narration quotations (A9):** the narration's "in Kiran's words" lines (the next step, K4's contributions statement, and the quoted gameplay judgements) had mixed wording: they come from Kiran's short answers in `sessions/a9/A9-HUMAN-RECORD.md`, drafted with AI assistance and reviewed and approved by him. Kiran chose to keep the existing film (SHA-256 c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873) with this disclosure rather than re-render it. No record in the repository shows that the YouTube description was updated with this disclosure.
++
+ **Film tools (A9; final render 2026-12-10, re-rendered with the greeting fix):** Godot 4.7.2 Movie Maker for the scripted-input gameplay takes (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`); Manim Community 0.20.1 for the show-tell Explain drawings (`youtube/claude-liam-jelly-hop-a9/explain/`); the Brutalist `godot-waikthrough` (walker mode), `show-tell` and `your-turn` skill workflows; narration voiced locally with Kokoro `am_onyx` ($0.00); a local faster-whisper `base.en` transcript check (`youtube/claude-liam-jelly-hop-a9/tools/whisper_check.py`). Records: CAPTURE.md, "Session 11: final render" and "Session 12: greeting fix".
+ 
+ **Collaborators:** none. A9 is individual work, with AI assistance as recorded above.
+@@ -295,3 +300,6 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
+ 
+ ### Authorship correction (Kiran, 2026-12-10)
+ Earlier records described the explanations in teach/TUTORIAL.md as written by Kiran: the commit message of 53db059 ("teach/TUTORIAL.md (Kiran's explanations; ...)"), the earlier version of the TUTORIAL.md line above, checklist row 2.19, and a README limitation line. That was inaccurate. The tutorial prose and explanations received substantial AI drafting assistance from Claude (claude.ai chat); Kiran reviewed, corrected and approved them. The original logs and commit history are kept unchanged; this note and the corrected current lines supersede the earlier claims.
++
++### Authorship correction 2 (2026-12-10, session 14)
++The brief's "Authorship" section and earlier versions of this file said CHANGE-BRIEF.md §2, §3, §5, §6 and the last answer in §8 were written by Kiran and merged with no wording changes. Kiran confirmed their wording was mixed, with AI drafting assistance, and that he reviewed and approved it. CHANGE-BRIEF.md Revision 3 records this; the original brief text stays unchanged. The same applies to the narration answers, the gameplay records' wording and the next-step statement: the observations and decisions are Kiran's, the wording is mixed. Earlier credits stay as recorded: Claude Code for the implementation, tests, teaching projects, film and documentation drafts; Claude (claude.ai chat) for the brief sections, tutorial drafting, the worked example and other work listed above; ChatGPT for the 2026-12-10 reference drafts and the session 14 packet.
+diff --git a/SUBMISSION.md b/SUBMISSION.md
+index 3bc0b60..97ec643 100644
+--- a/SUBMISSION.md
++++ b/SUBMISSION.md
+@@ -48,12 +48,12 @@ Git tag and submitted commit SHA: a9 (the final submitted SHA is given in the Ca
+ Game-source revision shown in the film: 18a5abc (game source unchanged through the a9 tag; verified by git diff in the final audit)
+ Godot version, renderer, and operating system: Godot 4.7.2.stable.official.ed1daf0bf; Compatibility renderer (`gl_compatibility`); macOS 26.5.1 (build 25F80) on Apple M4
+ Technique, and where it works in the game: a finite state machine for a reactive fork, Idle → Track → Telegraph → Stab → Retract → Idle, with a committed 72-tick Telegraph (CHANGE-BRIEF.md §1, §4.3). It runs as the `REACTIVE` mode of godot/features/fork/fork.gd, and is the hazard of Level 2 (godot/game/level2.tscn: six plates, four reactive forks). Level 1 keeps its fixed-cycle (`CYCLE`) forks unchanged (R9, test_a9_level1 12/0).
+-Learner (target audience): "The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen." (CHANGE-BRIEF.md §2, Kiran's words)
++Learner (target audience): "The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen." (CHANGE-BRIEF.md §2: Kiran's description, mixed wording with AI drafting assistance, reviewed and approved by him; CHANGE-BRIEF.md Revision 3. The tutorial's current audience sentence is Kiran's 2026-12-10 revision.)
+ Exercises and their checks (starter: all FAIL; solution: all PASS): Exercise 1, detect the jelly (teach/*/ex1_detect/ex1_your_code.gd): check_detection.gd, starter FAIL 4 passed / 4 failed (exit 1), solution PASS 8 / 0. Exercise 2, commit the attack (ex2_commit/ex2_your_code.gd): check_telegraph.gd, starter FAIL 4 / 2, solution PASS 6 / 0. Exercise 3, recover before attacking again (ex3_recover/ex3_your_code.gd): check_recovery.gd, starter FAIL 2 / 5, solution PASS 7 / 0. Every starter failure is on an assertion (exit 1, no error pattern in the logs). Command: `GODOT_PROJECT=teach/<project> ./scripts/run-test.sh <check>.gd 60`. Evidence: logs/{starter,solution}_check_*_60fps.log; TEST-REPORT.md A9; the same counts in the session 07 fresh-clone rehearsal of 9b56227 and in the assisted fresh-clone walkthrough of b925fd4 (logs/a9-walkthrough-assisted_check_*_60fps.log). The final audit reruns them on tag a9.
+ Measured cost per agent, at how many agents, on what machine: 0.0074–0.0102 ms of CPU per fork per physics tick (runs: 0.0102, 0.0092, 0.0074 ms in three fresh processes), at 8 reactive forks all tracking, debug view off, headless at --fixed-fps 60, on an Apple M4; budget 0.02 ms per fork per tick (godot/tests/cost_ai.gd; logs/godot_cost_ai_60fps_run{1,2,3}.log; TEST-REPORT.md A9, "CPU cost"). Headless with a dummy renderer: CPU time only.
+ Tryout (who, date, which exercise; or "none, effectiveness labelled predicted"): AN (initials, consent given), 2026-12-10, Exercise 1, in person on my Mac from a fresh clone at 8ce8391, about 18 minutes; check_detection 8 checks, 8 passed (RESULT: PASS); assistance: one boundary hint (220 px and `<=`) plus help locating and opening the tutorial and exercise file. Tutorial change made in response: a first-tick worked example in Exercise 1. One participant and one exercise; Exercises 2 and 3 were not tried by a learner. Record: sessions/a9/A9-TRYOUT-AN.md; evidence/a9-tryout-AN/.
+ Final film URL and filename: https://youtu.be/Pre605xu2Gk (YouTube, unlisted; the video plays in a logged-out private window and the repository opens logged out, checked 2026-12-10) — claude-liam-jelly-hop-a9.mp4
+ Final film SHA-256: c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873 (the uploaded original file, 10:47.9, 3840 × 2160, 30 fps; re-rendered with the English greeting; record in youtube/claude-liam-jelly-hop-a9/CAPTURE.md, "Session 12: greeting fix")
+ DRAFT — Kiran approves or edits before tagging
+-Summary of my work: I made the design decisions for the technique (a reactive fork state machine, a committed attack once Telegraph starts, no horizontal sliding, reactive forks in Level 2 only, a simple route into Level 2) and committed the brief before the first Claude Code prompt. I wrote its learner, objectives, exercise plan (with the three failure messages), predicted learner challenges and the last short answer, and asked for corrections over four drafts, including R10 simplified to a conservative guarantee. After the inspection session I decided Revision 1 (strike band 125 px, L instead of N, Level 1's win text unchanged, F3 in Level 2 only) and Revision 2 (the two kinds of starter failure), approved the labelled Exercise 2–3 scaffolding rigs, reviewed CLAUDE.md (d32245d), and replaced the test wrapper with the A9 handout version. I reviewed and approved the tutorial explanations, which received substantial AI drafting assistance, and I approved the corrections from its technical review, the setup fix and the worked example. I checked the game in two gameplay passes, ran an assisted fresh-clone walkthrough of all three exercises, ran the tryout with AN, watched the final film, asked for the greeting fix, uploaded it, and checked reviewer access logged out. Claude Code built the reactive mode in fork.gd, Level 2, the F3 debug view, the rule tests R1–R11 and RR, the cost script, the starter and solution projects with their checks, the film captures, assembly and render, and drafted TEST-REPORT, README, SOURCES, teach/REPORT analysis and DEBUGGING; Claude in chat drafted brief §1, §4, §7 and three short answers, and provided substantial drafting assistance for tutorial prose, explanations, structure, the state diagram and the first-tick worked example. I reviewed and approved these materials, with corrections recorded in the repository. Details: SOURCES.md and FRICTIONAL.md (A9).
+-Known limitations: I checked the game by eye in two gameplay passes (the warning read clearly without the debug view, and the debug view matched the behaviour); these are one person's judgements, not a wider playtest. The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only. The automated checks prove the tick-level behaviour, not that a learner understood it; one learner (AN) worked Exercise 1 (8/8, with one hint), and Exercises 2 and 3 have not been tried by a learner. teach/TUTORIAL.md was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it. The L shortcut works only on Level 1's win screen; on Level 2's win screen, every key replays Level 2. (Matches README.md, Assignment 9, "Known limitations".)
++Summary of my work: I made the design decisions for the technique (a reactive fork state machine, a committed attack once Telegraph starts, no horizontal sliding, reactive forks in Level 2 only, a simple route into Level 2) and committed the brief before the first Claude Code prompt. Its learner, objectives, exercise plan, predicted learner challenges and last short answer are my decisions; their wording was mixed, with AI drafting assistance that I reviewed and approved (corrected in CHANGE-BRIEF.md Revision 3). I asked for corrections over four drafts, including R10 simplified to a conservative guarantee. After the inspection session I decided Revision 1 (strike band 125 px, L instead of N, Level 1's win text unchanged, F3 in Level 2 only) and Revision 2 (the two kinds of starter failure), chose and approved the labelled Exercise 2–3 scaffolding rigs, reviewed CLAUDE.md (d32245d), and replaced the test wrapper with the A9 handout version. I checked the game in two gameplay passes, ran an assisted fresh-clone walkthrough of all three exercises, ran the tryout with AN (Exercise 1, 8/8, one hint), approved the tutorial fixes that followed (the setup step and the first-tick worked example), reviewed DEBUGGING.md, watched the final film, asked for the greeting change, uploaded it and checked reviewer access logged out. On 2026-12-10, after reading assistant-written reference drafts from ChatGPT, I supplied revised wording for the tutorial's explanations, the current objectives and exercise plan (Revision 4), the report's learner, progression and scaffolding rationale, and four FRICTIONAL accounts; ChatGPT assembled that packet and Claude Code inserted it. Claude Code built the reactive mode in fork.gd, Level 2, the F3 debug view, the rule tests R1–R11 and RR, the cost script, the starter and solution projects with their checks and replacement rigs, the film captures, assembly and render, and drafted TEST-REPORT, README, SOURCES, the teach/REPORT analysis and DEBUGGING. Claude in chat drafted brief §1, §4, §7 and three short answers, and gave substantial drafting help for the tutorial's prose, structure, state diagram and worked example. The film's "in Kiran's words" quotations also had mixed wording, reviewed and approved by me; I kept the film with that disclosure. Details: SOURCES.md and FRICTIONAL.md (A9).
++Known limitations: I checked the game by eye in two gameplay passes (the warning read clearly without the debug view, and the debug view matched the behaviour); these are one person's judgements, not a wider playtest. The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only. The automated checks prove the tick-level behaviour, not that a learner understood it; one learner (AN) worked Exercise 1 (8/8, with one hint), and Exercises 2 and 3 have not been tried by a learner. teach/TUTORIAL.md was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; its explanatory wording was revised again later on 2026-12-10 (session 14), and that revised text has not been tried by a learner; a wider group of learners has not used it. The L shortcut works only on Level 1's win screen; on Level 2's win screen, every key replays Level 2. (Matches README.md, Assignment 9, "Known limitations".)
+diff --git a/teach/REPORT.md b/teach/REPORT.md
+index 2237a07..adf673f 100644
+--- a/teach/REPORT.md
++++ b/teach/REPORT.md
+@@ -1,25 +1,21 @@
+ # REPORT — Teaching a reactive fork state machine (A9)
+ 
+-Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Status lines updated in session 13 (2026-12-10) to the recorded human checks and tryout; the one item still pending is marked (§2.5, Kiran's rationale for the rig choice).
++Drafted by Claude Code (session 05; §2 updated in session 06, 2026-12-09). Kiran writes or approves every section before submission. Status lines updated in session 13 (2026-12-10) to the recorded human checks and tryout. Session 14 (2026-12-10, prompts/a9/14-final-documentation-pass.md) replaced §1's objectives, learner and progression text and filled §2.5's rationale with wording Kiran supplied after reading assistant-written reference drafts (ChatGPT assembled the packet); the §2.5 rationale is pending Kiran's final review.
+ 
+ ## 1. Learner, objectives and rationale
+ 
+-The two passages below are Kiran's, quoted word for word from CHANGE-BRIEF.md §2 and §3.
++Authorship: the wording below is mixed. Kiran supplied it on 2026-12-10 (session 14), after reading assistant-written reference drafts, and after the implementation was built. It is the current version; the original CHANGE-BRIEF.md §2 and §3, whose wording also had AI drafting assistance (CHANGE-BRIEF.md Revision 3), stay unchanged in the brief.
+ 
+-### The learner (CHANGE-BRIEF.md §2, Kiran)
++### Learner and progression (Kiran's supplied revision, 2026-12-10)
+ 
+-The learner knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. They can make objects move but need practice separating what an NPC senses, what it decides, and how that decision appears on screen.
++This tutorial is for someone who knows basic GDScript and how Godot updates a scene, but hasn't built an NPC state machine before. I split the work into detection, commitment, and recovery because each exercise adds one responsibility. The learner first decides when an attack should start, then makes the warning reliable, and finally stops the fork from attacking again too quickly.
+ 
+-### Learning objectives (CHANGE-BRIEF.md §3, Kiran)
++### Learning objectives (current: CHANGE-BRIEF.md Revision 4, 2026-12-10; replaces §3 as the current list)
+ 
+-1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1, `check_detection.gd`.
+-2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2, `check_telegraph.gd`.
+-3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3, `check_recovery.gd`.
+-4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → All three exercises, followed by a learner explanation.
+-
+-### Rationale
+-
+-Rationale for the progression (Kiran): Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
++1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, `check_detection.gd`.
++2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, `check_telegraph.gd`.
++3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, `check_recovery.gd`.
++4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting.
+ 
+ ## 2. Implementation analysis (Claude Code's draft)
+ 
+@@ -96,7 +92,11 @@ The state machine uses no randomness. Its transitions depend only on integer tic
+   - The aim display stays 0, because the rig never writes `b.aim`.
+ - **Control.** The Ex2 rig's logic in the Ex1 stub fails `check_detection` 3 passed / 5 failed (`logs/a9-rigcopy-ex1_check_detection_60fps.log:20`), so it can't serve as Exercise 1's answer.
+ - **Labelling** (Kiran's decision 1, 2026-12-09: the rigs are approved, labelled clearly). Session 06 added a `SCRIPTED SCAFFOLDING - not part of the technique` header to both rig files in both projects, giving the two reasons above. It also added a small `scripted setup` line under the on-screen state display while the rig drives the state: Ex2 in Idle and Track, Ex3 in Track and Telegraph. Exercise 1 and the check files are unchanged. After the change, the six checks give the same results as session 05, the check files still `cmp` identical, and the logs are byte-identical to the committed ones.
+-- Rationale for this choice from Kiran's side: PENDING (Kiran).
++- **Why I chose scripted scaffolding** (Kiran's supplied revision, 2026-12-10; pending Kiran's final review):
++
++  Exercises 2 and 3 need the fork to reach a particular starting state without making the learner finish every earlier exercise. The original shared helper gave away earlier answers, so I replaced it with labelled scripted rigs. That way each exercise runs on its own without spoiling the detection and countdown implementations.
++
++- **Contribution note:** Claude Code implemented the replacement rigs (session 05; labels in session 06); Kiran chose and approved that change (2026-12-09, decision 1).
+ 
+ ### 2.6 Film coverage (session 06)
+ 
+@@ -110,7 +110,7 @@ The state machine uses no randomness. Its transitions depend only on integer tic
+ 
+ ## 3. Predicted vs observed
+ 
+-The predictions are Kiran's (CHANGE-BRIEF.md §6). The observed columns are filled only from a recorded fresh-clone walkthrough and a recorded tryout.
++The predictions are from CHANGE-BRIEF.md §6: Kiran's predictions, with mixed wording (AI drafting assistance, reviewed and approved by Kiran; CHANGE-BRIEF.md Revision 3). The observed columns are filled only from a recorded fresh-clone walkthrough and a recorded tryout.
+ 
+ | # | Predicted learner challenge (§6) | Where a check would show it | Fresh-clone walkthrough (assisted, 2026-12-10) | Tryout (AN, 2026-12-10, Exercise 1) |
+ |---|---|---|---|---|
+diff --git a/teach/TUTORIAL.md b/teach/TUTORIAL.md
+index 6b63078..33accf5 100644
+--- a/teach/TUTORIAL.md
++++ b/teach/TUTORIAL.md
+@@ -1,30 +1,28 @@
+ # Teach a Fork to Think: a State Machine in Godot 4
+ 
+-<!-- Review draft. Personal walkthrough, playtesting and learner tryout remain pending. -->
++<!-- Status 2026-12-10: the assisted fresh-clone walkthrough, two gameplay passes and AN's Exercise-1 tryout are complete (sessions/a9/A9-HUMAN-RECORD.md, sessions/a9/A9-TRYOUT-AN.md). Provenance: the conceptual paragraphs, objectives, exercise descriptions and audience sentence were revised in session 14 (prompts/a9/14-final-documentation-pass.md) with wording Kiran supplied after reading assistant-written reference drafts (ChatGPT); earlier drafting assistance from Claude is kept on record. Details: SOURCES.md, Assignment 9. -->
+ 
+ ## Who this is for
+ 
+-This tutorial is for someone who knows basic GDScript, nodes, input handling, and `_physics_process`, but has never built an NPC state machine. We'll use a reactive fork to learn how a game character detects the player, chooses an action, and moves between states.
++This tutorial is for someone who knows basic GDScript and how Godot updates a scene, but hasn't built an NPC state machine before.
++
++I split the work into detection, commitment, and recovery because each exercise adds one responsibility. The learner first decides when an attack should start, then makes the warning reliable, and finally stops the fork from attacking again too quickly.
+ 
+ ## What you'll be able to do
+ 
+-1. After the tutorial, the learner can implement distance checks and consecutive-tick counting to decide when a fork prepares an attack. → Exercise 1
+-2. After the tutorial, the learner can implement a committed Telegraph lasting exactly 72 physics ticks, even when the jelly leaves. → Exercise 2
+-3. After the tutorial, the learner can implement strike, retract, and cooldown transitions without allowing an early attack. → Exercise 3
+-4. After the tutorial, the learner can use the debug view to explain a fork's decision and distinguish what automated checks prove from what requires playtesting. → all three exercises, then the questions at the end
++1. After the tutorial, the learner can set up detection boundaries and count consecutive contact ticks, resetting the count whenever contact breaks. → Exercise 1, `check_detection.gd`.
++2. After the tutorial, the learner can make the warning finish after 72 physics ticks, even if the player leaves and comes back. → Exercise 2, `check_telegraph.gd`.
++3. After the tutorial, the learner can implement the descent, hold, retraction, and cooldown stages without letting another attack start too early. → Exercise 3, `check_recovery.gd`.
++4. After the tutorial, the learner can explain the fork's decisions using its debug display and tell the difference between tested behavior, understanding, and fairness. → All exercises, followed by explanation and playtesting (the questions at the end).
+ 
+ ---
+ 
+ ## 1. The idea: a finite state machine
+ 
+-A finite state machine organizes a character's behavior into a small set of states. The character occupies one state at a time, and rules determine when it changes state. Our fork can be Idle, Track, Telegraph, Stab, or Retract. A transition is a change from one state to another, triggered by a condition such as distance or elapsed ticks.
++A state machine breaks a character's behavior down into a handful of states. The fork is only ever in one state at a time - Idle, Track, Telegraph, whatever - and it switches to another state when some condition gets met, like the jelly getting close or a timer running out. I used this to keep detecting the jelly, warning, attacking, and recovering all separate, so each stage has its own clear rules that are easier to test and check in the debug view.
+ 
+ Each physics tick follows three steps: sense, decide, and act. The fork senses `dx`, the absolute horizontal distance between its centre and the jelly's centre. Its decision code uses that distance and its counters to choose a state. The visual code then shows the result. In these exercises, `common/fork_base.gd` provides that update loop, so your work focuses on the decisions.
+ 
+-Separating behavior into states makes the rules easier to follow. For example, distance matters while the fork is tracking, but it does not decide when an attack finishes. When a decision looks wrong, the state display helps us identify which rule was active instead of searching through unrelated behavior.
+-
+-Once Telegraph begins, the fork attacks exactly 72 physics ticks later, even if the jelly moves away. This is our design choice for a predictable warning. The player can use the warning to decide when to dodge, and the cooldown creates an opportunity to cross afterward. Whether those timings feel fair still needs playtesting.
+-
+ ### The fork's five states
+ 
+ ```mermaid
+@@ -54,9 +52,7 @@ Facts:
+ - The jelly moves exactly **5 px per tick** while a key is held, and moves *before* the fork senses it in the same tick.
+ - `_physics_process(_delta)` ignores `delta`. Nothing in the exercises uses frames, seconds or `delta`.
+ 
+-Rendering speed can vary between machines, so counting rendered frames could change the warning's duration. We count physics ticks instead, with the physics rate configured to 60 ticks per second. Given the same starting conditions and tick-aligned input, this gives the checks a consistent timeline. Using elapsed seconds can also be valid in other designs; integer tick counts make the exact boundaries explicit here.
+-
+-Telegraph starts at tick 0 and occupies ticks 0 through 71. Stab begins at tick 72. Starting it at tick 71 would shorten the warning by one physics tick. Count the state-entry tick when reasoning about durations, and remember that the six-tick aim requirement uses `b.aim`, not the time spent in Track.
++I update the fork once per physics tick, and the project's set to 60 ticks per second. I count physics ticks rather than rendered frames, so a different display frame rate won't mess with the attack timing. A 72-tick warning works out to 1.2 seconds. When a state starts, its counter begins at zero, so Telegraph takes up ticks 0–71 and Stab kicks in on tick 72.
+ 
+ ---
+ 
+@@ -91,7 +87,7 @@ godot --headless --path teach/solution --import
+ - **Line 2:** `dx <dx>   aim <aim>/6   cooldown <cooldown>`. Here `cooldown` shows the length set after Retract (48); Idle's `tick` counts up against it.
+ - **Yellow line** to the jelly while tracking; a **shadow** that grows through the Telegraph; the jelly's thin centre line marks where `dx` is measured from.
+ 
+-Start with the state name, then check the values relevant to that state. If an Idle fork does not track, look at `dx` and whether its cooldown has finished. In Exercise 1, watch `aim` while the jelly is inside the orange band: it should count consecutive contact and reset when the jelly steps out. During Telegraph, watch `tick`, because distance no longer controls the attack time. This lets you connect a visible action to the rule that caused it.
++I use the debug display to tie the fork's behavior to whatever state it's in at the moment. While it's in Track, I watch distance and aim; while it's in Telegraph, I watch the state's tick counter. During recovery, the state and timing tell me whether the fork's making progress or stuck.
+ 
+ In Exercises 2 and 3, the `scripted setup` label identifies supplied scaffolding. Its Track timing and zero aim display are intentional, as explained in those exercises; they are not evidence that your Exercise 1 code has run.
+ 
+@@ -99,14 +95,15 @@ In Exercises 2 and 3, the `scripted setup` label identifies supplied scaffolding
+ 
+ - Each check drives the jelly with scripted key presses through the real game loop, prints one **PASS** or **FAIL** line per assertion, and prints a `MESSAGE:` after each FAIL that tells you what to fix.
+ - On the untouched starter, every check **fails on an assertion**. That's expected; your job is to make it pass.
+-A passing check shows that your code satisfies the assertions on the routes the check exercises. It does not prove every possible situation works, that you understand the code, or that the warning feels fair. Use the display, play the scene, and explain the decisions as well as running the checks.
+ 
+-A `SCRIPT ERROR` or resource-loading error is not the expected starter failure. The starter should run successfully and then fail assertions because the learner's functions are unfinished. Read the `MESSAGE:` line to identify the missing behavior.
++A passing check only confirms the assertions on the routes it actually tested - not every possible movement pattern, not whether the learner understands it, and not whether the warning feels fair. Those things need explanation and observation during play. The untouched starter should run and fail its assertions with helpful messages. A script error is a different kind of problem, since the intended behavior check never finished.
+ 
+ ---
+ 
+ ## 3. Exercise 1: Detect the jelly (objective 1)
+ 
++The starter gives you the scene, movement controls, update loop, and state display. You fill in the detection boundaries and the consecutive-contact counter. The check verifies tracking at the detection boundary, going back to Idle outside it, resetting interrupted contact, and starting Telegraph on the sixth consecutive strike-band tick.
++
+ - **Scene:** `res://ex1_detect/ex1_detect.tscn`
+ - **Your file:** `teach/starter/ex1_detect/ex1_your_code.gd`
+ - **Fill in:** `static func detect(b: Brain, dx: float) -> void`
+@@ -119,11 +116,9 @@ A `SCRIPT ERROR` or resource-loading error is not the expected starter failure.
+   - If the jelly is already in the strike band on the Idle → Track tick, that tick counts as 1.
+   - Track → Telegraph on the 6th consecutive strike-band tick.
+ 
+-The boundary belongs to the band: a jelly exactly 220 px away is inside detection, and one exactly 125 px away is inside the strike band. Using `<` would exclude those boundary positions. The check deliberately visits them, so the difference is observable.
++The fork starts tracking once the jelly's within 220 pixels, and it goes back to Idle when the distance goes past 220. While it's tracking, it counts consecutive ticks where the jelly's within 125 pixels - both boundaries count as inside. If the jelly leaves that smaller band, the count resets, so separate visits can't add up to an attack. On the sixth consecutive tick, Telegraph begins. And if the jelly's already inside the smaller band when tracking starts, that first tick counts too. Entering a state resets the counters, which is why I enter Track before counting contact. Entering Telegraph also resets aim - that's why its display reads zero when the warning starts.
+ 
+-The six contact ticks must be consecutive. If the jelly stays in the strike band for five ticks, leaves for one, and returns for five more, the fork should not begin Telegraph. Keeping the old count would let separate visits add up to an attack. Reset `b.aim` when the jelly leaves the strike band, then begin counting again on re-entry.
+-
+-Think through the order of your conditions. On the tick Idle becomes Track, a jelly already inside the strike band contributes the first aim tick. Also remember that `b.enter()` resets the counters. This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
++The check visits both boundaries (dx = 220 and dx = 125). This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
+ 
+ 
+ #### Worked example: the first tick in the strike band
+@@ -154,6 +149,8 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60
+ 
+ ## 4. Exercise 2: Commit the attack (objective 2)
+ 
++A labelled scripted rig gets the fork into Telegraph without needing Exercise 1 finished. You write the countdown and the transition to Stab. The check verifies that Stab starts exactly 72 physics ticks after Telegraph, both when the jelly stays nearby and when it leaves and comes back.
++
+ - **Scene:** `res://ex2_commit/ex2_commit.tscn`
+ - **Your file:** `teach/starter/ex2_commit/ex2_your_code.gd`
+ - **Fill in:** `static func step_telegraph(b: Brain, dx: float) -> void`
+@@ -167,9 +164,9 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60
+ - `aim` stays **0/6** on screen;
+ - a yellow `scripted setup` tag shows while the rig is in control.
+ 
+-`dx` is available to the function, but this decision deliberately ignores it. Detection has already done its job by starting Telegraph. From that point, the tick counter decides when Stab begins. If we kept checking range and cancelled the warning when the jelly left, moving away and returning could change the attack time.
++Once Telegraph kicks in, the fork finishes its warning and attacks on tick 72, no matter whether the jelly moves away or comes back. The countdown just uses the state's tick counter instead of rechecking distance. That keeps the warning predictable - backing off helps the player dodge, but it won't cancel or restart the attack. Exercise 2 gives you a labelled scripted setup that gets the fork into Telegraph, so the learner can focus on the countdown. Its check covers both staying nearby and leaving and coming back.
+ 
+-Keeping the warning committed gives the player a consistent signal: this attack will begin at tick 72. The check tests both staying in range and leaving and returning. This exercise ends at Stab; the fork stays down because recovery is the next exercise.
++`dx` is passed to the function, but the countdown does not use it. This exercise ends at Stab; the fork stays down because recovery is the next exercise.
+ 
+ **Run the check:**
+ 
+@@ -187,6 +184,8 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_telegraph.gd 60
+ 
+ ## 5. Exercise 3: Recover before attacking again (objective 3)
+ 
++Scripted scaffolding supplies the earlier stages. You write the descent/hold distinction, the transition to Retract, the return to Idle, and the cooldown gate. The check verifies seven ticks down, eighteen holding, seventeen retracting, and forty-eight Idle ticks before detection resumes.
++
+ - **Scene:** `res://ex3_recover/ex3_recover.tscn`
+ - **Your file:** `teach/starter/ex3_recover/ex3_your_code.gd`
+ - **Fill in four functions:**
+@@ -199,9 +198,7 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_telegraph.gd 60
+ - **Hint from the code:** `b.enter()` resets `b.cooldown` to 0, so set it **after** calling `b.enter(Brain.IDLE)`.
+ - **Setup:** the same kind of scripted scaffolding as Exercise 2, but it plays Track and Telegraph and starts the Stab for you.
+ 
+-Without a cooldown, a jelly still near the fork could trigger another warning as soon as the fork rises. The 48-tick rest creates a predictable opportunity to bait an attack and then cross. It is separate from Retract: the fork must finish rising before the rest begins.
+-
+-We measure the cooldown using ticks in Idle because that state marks the start of the rest. Idle ticks 0 through 47 ignore the jelly; detection can run again at tick 48. Set the cooldown after entering Idle, since `b.enter()` clears it. Watch both the state and tick display to distinguish a proper rest from a fork that has become stuck.
++The fork moves down for seven ticks, holds for eighteen, then retracts over seventeen ticks. Once it's back up, it stays Idle for forty-eight ticks before it can detect the jelly again. Retraction and cooldown are separate stages - finishing the upward movement doesn't immediately allow another attack. That rest gives the player a chance to cross. Idle ticks 0–47 ignore the jelly, and detection picks back up at tick 48. I set the cooldown after entering Idle because entering a state clears that value. Exercise 3 provides the earlier stages so the learner can focus on finishing the attack and recovery sequence.
+ 
+ **Run the check:**
+ 
+@@ -260,9 +257,7 @@ Keep the check's expected result intact while fixing your implementation. A smal
+ - **Check it by eye:** run the Exercise 1 scene (F6) and stand inside the blue band but outside the orange one. You should see `TRACK tick` count up to 119, then, on the next tick, `IDLE tick 0 … cooldown 30`, then TRACK again when `tick` reaches 30.
+ - **Check the old rules still hold:** rerun `check_detection.gd`. It should still pass, because the check's longest Track lasts 44 ticks before its Telegraph. With the timeout at 40 it would fail; with 120 it passes (we verified both).
+ 
+-A lost-track timeout lets a character stop watching a target that stays nearby without committing to an attack. Here it creates another timing decision: the player can wait outside the strike band until the fork gives up, then use the short rest to move. The 30-tick rest matters because otherwise a jelly still inside detection would be tracked again immediately.
+-
+-This is an extension to the original rules, so judge both its visible effect and whether the original exercise still passes. Passing the existing check confirms its tested routes still work; it does not verify the new 120/30 behavior. Observe that behavior separately and, as a further extension, design a dedicated check for it.
++The challenge adds a timeout for when the fork keeps tracking without ever starting an attack. After 120 Track ticks, it drops back to Idle and rests for 30 ticks before it can track again. I'd watch it while standing inside detection range but outside the strike band: Track should show ticks 0–119, then Idle starts back at zero. The existing detection check should still pass, but that doesn't verify the new timeout. I'd also need to watch the 120/30 timing on its own, or write a dedicated check for it.
+ 
+ ---
+ 
