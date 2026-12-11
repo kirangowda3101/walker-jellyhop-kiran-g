@@ -190,3 +190,12 @@ Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Termi
 - Assistance disclosed: Kiran helped locate and open the tutorial and exercise file; one boundary hint (220 px and `<=`). No other assistance is confirmed either way.
 - Result: check_detection 8 checks, 8 passed, RESULT: PASS. Evidence: evidence/a9-tryout-AN/check_detection_60fps.log, evidence/a9-tryout-AN/ex1_your_code.gd.txt (the participant's code, kept as evidence; not copied into the starter).
 - Tutorial change made in response: a first-tick worked example in Exercise 1.
+
+## Gameplay pass 2: Kiran, 2026-12-10 (the rows not observed in pass 1)
+- 2.1: Movement, jumping, and landing felt smooth.
+- 2.3: Fn + F3 skipped Level 1's intro without showing debug bands.
+- 3.3: Aim briefly increased, then returned to 0 when Telegraph appeared. It changed too quickly to read every number; I did not visually confirm a displayed 6. (Consistent with the design: aim reaches 6 on the transition tick and enter() resets it in the same tick; see the tutorial's first-tick worked example.)
+- 4.4: Plate 2's fork still warned while I stood on its rim.
+- 4.5: From plate 3's right rim, plate 4's fork showed Track, a yellow line, and aim 0 without starting Telegraph.
+- 4.9: Level 2 reached "SAFE!" with the replay prompt. L restarted it. The debug overlay remained available; pressing Fn + F3 toggled it off.
+All gameplay rows are now observed.
