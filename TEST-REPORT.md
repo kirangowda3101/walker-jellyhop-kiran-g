@@ -1020,3 +1020,4 @@ Evidence: logs/a9-walkthrough-assisted_check_*_60fps.log and sessions/a9/A9-HUMA
 
 Finding: identifying the correct Terminal and working directory required help. Independent learner tryout: PENDING.
 | Inspect-and-revise (observation-driven) | DONE 2026-12-10 | observation: the walkthrough's setup difficulty (which Terminal and folder) and Fn + F3 on the tested Mac; revision: TUTORIAL.md "Getting started" location step with cd and pwd, plus the Fn + F3 note (approved by Kiran) |
+| Tryout (HUMAN CHECK) | DONE 2026-12-10 | participant AN (initials, consent given), in person, fresh clone at 8ce8391, Exercise 1, about 18 min, one boundary hint plus help locating files; check_detection 8/0 PASS (evidence/a9-tryout-AN/); tutorial change: first-tick worked example. Full record: sessions/a9/A9-TRYOUT-AN.md |

@@ -125,6 +125,19 @@ The six contact ticks must be consecutive. If the jelly stays in the strike band
 
 Think through the order of your conditions. On the tick Idle becomes Track, a jelly already inside the strike band contributes the first aim tick. Also remember that `b.enter()` resets the counters. This exercise ends at Telegraph: the fork stays there, so no Stab is expected in this scene.
 
+
+#### Worked example: the first tick in the strike band
+
+Everything below happens inside **one** physics tick, in this order:
+
+| Substep in the same tick | State | Aim |
+|---|---|---:|
+| Before your decision code runs, with dx = 125 | Idle | 0 |
+| After `b.enter(Brain.TRACK)` | Track | 0 |
+| After counting this tick's contact | Track | 1 |
+
+These are substeps of one tick, not three separate ticks. Because `b.enter()` resets `aim` to 0, enter Track first, then count this tick's contact. On the 6th consecutive strike-band tick, `aim` reaches 6 and `b.enter(Brain.TELEGRAPH)` resets the displayed aim to 0, so the display shows Telegraph with aim 0/6.
+
 **Run the check:**
 
 ```sh

@@ -128,3 +128,16 @@ The "where a check would show it" column records only which check is designed to
 - None of the five predicted learner challenges could be tested properly, because the walkthrough was assisted. They stay to be compared against the real tryout (PENDING).
 - **Not predicted:** a setup problem. The tutorial didn't say which Terminal and folder to run the commands from. Fixed in TUTORIAL.md ("Getting started": cd to the cloned folder, then pwd). Also not predicted: Fn + F3 was needed on the tested Mac laptop (noted beside the shortcut).
 - The assisted run of all three exercises from the clone passed (8/0, 6/0, 7/0; logs/a9-walkthrough-assisted_*), so the tutorial's commands, paths and expected outputs are correct as written.
+
+### Real tryout: participant AN (2026-12-10, Exercise 1). One participant; findings are not generalized.
+| Predicted challenge | Evidence from this attempt |
+|---|---|
+| Counting rendered frames instead of physics ticks | No such error was reported. One passing check doesn't prove mastery of the two clocks. |
+| Cancelling Telegraph when the jelly leaves | Not tested (Exercise 1 only). |
+| Accumulating ticks across separate visits | No error; AN described resetting on leaving the band, and the check passed. |
+| Entering or leaving a state one tick early | First-tick and reset ordering caused uncertainty ("I had to think twice about counting the first aim tick…"). The final code passed. |
+| Assuming a passing check proves fairness | AN distinguished the tested scenarios from fairness in play in the debrief. |
+
+- Not predicted: whether exactly 220 px counts as inside detection. One hint was given, and AN then read `<=` correctly.
+- Assistance: help locating and opening files, plus one hint. The debrief used the trace, not the live debug view.
+- Tutorial change in response: a first-tick worked example in Exercise 1. The rules and checks are unchanged.

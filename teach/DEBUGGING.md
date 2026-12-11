@@ -1,6 +1,6 @@
 # DEBUGGING — what actually went wrong while building the reactive fork and its exercises
 
-Draft by Claude Code from session logs; Kiran's review: PENDING. Tryout entries: PENDING.
+Draft by Claude Code from session logs; Kiran's review: PENDING. Tryout entries: see T1 and T2 (participant AN, 2026-12-10).
 
 Each entry has the symptom, the output or observation that revealed it, the fix and a source. Sources are a session transcript in `sessions/a9/` with its line number (`file.jsonl:line`) or a log with its line number. Session lines carry UTC timestamps. Only failures that happened are listed; nothing here is predicted.
 
@@ -155,3 +155,16 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 
 ## Tryout entries
 PENDING. No learner tryout has happened yet.
+
+
+## Tryout findings (participant AN, 2026-12-10, Exercise 1; details in sessions/a9/A9-TRYOUT-AN.md)
+
+**T1: Is exactly 220 px inside detection?**
+- Symptom: the learner asked "Does exactly 220 pixels count as inside detection?"
+- Observation: one hint pointed to the `<=` in the Idle to Track rule; the learner then said `<=` includes 220.
+- Fix: none needed in the rules; the check's message already says "(<=, not <)".
+
+**T2: First-tick aim and `enter()` resets**
+- Symptom: the learner had to think twice about counting the first aim tick, because entering Track resets aim, and asked whether aim should read 0 on entering Telegraph.
+- Observation: debrief answer 3 ("A small example showing the state and counter before and after that tick would make it easier to follow.").
+- Fix: TUTORIAL.md Exercise 1 now has a worked example of the substeps inside one tick, and of aim reading 0 after Telegraph starts. The rules and checks are unchanged.

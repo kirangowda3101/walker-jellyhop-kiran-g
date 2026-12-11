@@ -1069,3 +1069,9 @@ Kiran's r1 captures: 36 fixture frames, all checks passed. His r1 verdict in TUN
 - **What I checked:** with that resolved, the imports worked; the untouched Exercise 1 starter failed 4/4 as the tutorial says; and with assistance, Exercises 1-3 passed (8/0, 6/0, 7/0). The walkthrough was assisted, so it is not the learner tryout.
 - **What I changed:** I approved two tutorial fixes: a "go to the cloned folder first" step with cd and pwd at the start of Getting started, and an Fn + F3 note beside the debug shortcut. Claude proposed and applied the wording; I approved it.
 - **Still open:** whether a real learner hits other setup problems. The tryout is pending.
+
+## A9: real tryout with participant AN (Kiran, 2026-12-10; entry transcribed by Claude at Kiran's request)
+- **What I tried:** AN worked Exercise 1 in person on my Mac, from a fresh clone at 8ce8391, using the tutorial. It took about 18 minutes.
+- **What happened:** the check passed 8/0. AN asked whether exactly 220 px counts as inside detection. I gave one hint pointing at the `<=`, and AN got it. AN also had to think twice about the first aim tick, because `enter()` resets the counters. I helped AN find and open the tutorial and the exercise file.
+- **What I changed:** following AN's suggestion, I added a worked example of the substeps inside one tick to Exercise 1. The example was drafted by Claude from my notes and approved by me. The rules, checks and starter are unchanged.
+- **Limits:** one participant and one exercise. Exercises 2 and 3 weren't tried by a learner.

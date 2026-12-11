@@ -183,3 +183,10 @@ Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Termi
 - (c) Next step (PROPOSED, pending Kiran's confirmation): Add difficulty presets, then evaluate how different warning and cooldown durations affect playability.
 - (d) Contributions: I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, teaching projects, and film tooling. Documentation drafts also received assistance and were reviewed by me.
 - (e) Order: Detection establishes when the jelly is close enough to trigger an attack. Commitment makes the warning predictable, and recovery gives the player an opportunity to cross before another attack.
+
+## Section 7: real tryout, participant AN (2026-12-10). Full record: sessions/a9/A9-TRYOUT-AN.md
+- In person, on Kiran's Mac; fresh clone ~/Desktop/a9-tryout-AN at 8ce8391; Godot 4.7.2; Exercise 1; about 18 minutes in total (exact start and end times not recorded).
+- Consent: notes and exact quotations, initials AN only.
+- Assistance disclosed: Kiran helped locate and open the tutorial and exercise file; one boundary hint (220 px and `<=`). No other assistance is confirmed either way.
+- Result: check_detection 8 checks, 8 passed, RESULT: PASS. Evidence: evidence/a9-tryout-AN/check_detection_60fps.log, evidence/a9-tryout-AN/ex1_your_code.gd.txt (the participant's code, kept as evidence; not copied into the starter).
+- Tutorial change made in response: a first-tick worked example in Exercise 1.

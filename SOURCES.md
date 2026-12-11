@@ -290,3 +290,4 @@ Drafted by Claude Code (session 04, `sessions/a9/04-review-cost-teach-evidence.j
 **Film tools (A9, planned; nothing rendered or voiced yet):** Godot 4.7.2 Movie Maker for the scripted-input gameplay takes (`youtube/claude-liam-jelly-hop-a9/CAPTURE.md`); Manim Community 0.20.1 for the show-tell Explain drawings (`youtube/claude-liam-jelly-hop-a9/explain/`); the Brutalist `godot-waikthrough` (walker mode), `show-tell` and `your-turn` skill workflows. Narration (Kokoro `am_onyx`) and the render come after Kiran's observations.
 
 **Collaborators:** none. A9 is individual work, with AI assistance as recorded above.
+- teach/TUTORIAL.md, Exercise 1 "Worked example: the first tick in the strike band": drafted by Claude (claude.ai) from Kiran's tryout notes (participant AN); approved by Kiran. Tryout notes consolidated from Kiran's reports and confirmed by him (sessions/a9/A9-TRYOUT-AN.md).
