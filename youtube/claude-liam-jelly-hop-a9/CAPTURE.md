@@ -243,3 +243,74 @@ Try comes before Close.
 **For Kiran's viewing:**
 - Kokoro says "Kiran" as /kɜːɹən/ ("KUR-en") in every beat, including the unchanged draft beats E4 and K4. It was kept consistent; changing it means re-voicing every beat that says the name.
 - Whisper also hears "A.N." as "An", although Kokoro's phonemes are the two letters.
+
+## Session 12: greeting fix (2026-12-10)
+
+**Reason:** Kiran's final viewing found "Hallo". The opening card said "Hallo, Liam" and the voice said "Hallo." Kiran asked for "Hello" and a re-render, with nothing else changed. **The re-render needs Kiran's viewing of the changed opening (checklist 5.10, PENDING). Not uploaded.**
+
+**The string came from:** `tools/make_reel.py` lines 124, 131, 135 and 556. It's also the example in the course skill's show-tell rule 6 ("BIDEA opens with a world-language greeting (`Hallo. This is Liam, in for Bear.`)"). No gate checks the greeting.
+
+**Changes:**
+- `tools/make_reel.py`: those four lines now say "Hello" (narration, the show event, the card's prop, and the metadata).
+- SCRIPT.md: line 17 now says "Hello."
+- `draft/` and `final/` are unchanged, as the records of the earlier renders. This render's text records are in **`final-s12/`**.
+
+**Only B00 was regenerated.**
+- `make_reel.py` was run into a scratch folder. Its beat sheet differed from the reel's in the greeting fields, and also in K5's narration and BVDT's SOURCE line, because those name HEAD (now `e14414a`). To keep K5 and BVDT unchanged, the reel's beat sheet was patched in exactly the four greeting fields (`metadata.greeting`, B00 `narration_text`, `show[0].event`, `props.greeting`). K5 and BVDT still say "unchanged through 83b9bab". That's still true: the revision diff is empty at `e14414a` (below).
+- **B00 audio:** Kokoro `am_onyx`, `--only B00`, 18.30 s, $0.00.
+  - New mp3 SHA-256 `1f3c510e52e0465fc83a330f1fb564b7f6bced86d2f1be58356c909f59201a96`.
+  - The old one, `6edcee57…2f2`, is kept in the reel's `_superseded/hallo/`.
+- **B00 timing:** re-timed with `make_timeline.py`'s own rules (0.4 s lead + voice + 1.2 s tail, rounded up to a frame), 19.967 → **19.933 s** (one frame shorter). `seg-B00.wav` was rebuilt, and `audio/master.wav` re-concatenated from the unchanged `segments.txt`. The helper is in `final-s12/qc/retime_b00.py.txt`.
+  - `make_timeline.py` was **not** rerun, because it would redraw K5 with the new HEAD.
+- **B00 card:** `remotion_scenes.py --only B00 --force`, 598 frames at 3840 × 2160. It shows "Hello, Liam".
+- **Reused, verified by SHA-256 before and after:**
+  - the 27 non-B00 entries of `final/qc/reused-mp3.sha256` (27 OK);
+  - all 37 other mp3s (37 OK);
+  - the 31 other `media/*.mp4` (31 OK);
+  - the 39 other segment wavs (39 OK).
+- **Superseded files** are kept in the reel's `_superseded/hallo/`: beat_sheet.json, SHOTLIST.md, B00.mp4, beat-B00.mp3, seg-B00.wav, master.wav, timings.json, WHISPER.md and the contact sheet.
+
+**The file:** `/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4`
+
+| Field | Value |
+|---|---|
+| Filename | `claude-liam-jelly-hop-a9.mp4` |
+| Size | 212,434,562 bytes |
+| Duration | **647.900 s (10:47.9)** |
+| Video | 3840 × 2160, 30 fps, h264, yuv420p |
+| Audio | AAC 48 kHz stereo |
+| SHA-256 | `c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873` |
+
+**Superseded file**, copied with `cp` before the render (never deleted), in the same folder:
+- `claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4`: 212,432,820 bytes, SHA-256 `08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c` (the session 11 file);
+- its receipt, `claude-liam-jelly-hop-a9.SUPERSEDED-hallo.verified.json`.
+
+**Segments:**
+
+| Segment | Length |
+|---|---|
+| opening | 0:48.20 |
+| Explain | 1:17.90 |
+| **Show** (longest) | **4:04.10** |
+| Try | 1:30.63 |
+| Close | 2:17.17 |
+| closing block | 0:49.90 |
+| **Total** | **10:47.90** (limit 15:00) |
+
+**Revision check:** `git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui` is empty at HEAD `e14414a`.
+
+**QC on the new master:**
+
+| Check | Result |
+|---|---|
+| Gate V (strict), review cut (`compile.py --review --fps 30 --audio audio/master.wav`) | 76 frames, **0 BLOCKER, 0 MAJOR** (`final-s12/qc/gate-v-REPORT.md`) |
+| GATE T (inside `./art final`) | **PASS** (`final-s12/qc/TYPECHECK.md`) |
+| `./art final` | written, `…verified.json` receipt (`final-s12/qc/`) |
+| master_check | **PASS** 3840×2160, 30 fps, yuv420p, h264, 647.9 s |
+| loudness_check | **PASS** −24.52 LUFS integrated, −2.97 dBTP; 38 beats checked for silence |
+| bookend_check | **PASS**, four bookends |
+| `./art godot-waikthrough --check` | **PASS**, 10 implemented features, 14 evidence intervals |
+| Whisper, B00 alone | **0.976 ok**, transcript "Hello, this is Liam in For Bear. …". Only difference: `godot` → `go dough`. Session 11's B00: 0.959, `hallo` → `hello` |
+| Whisper, master audio 0–20 s | "Hello, this is Liam in For Bear. Here's the kind of request …" |
+| Whisper, all 38 beats | 36 ok, 2 REVIEW. **S5 0.865**: as in session 11 (reused audio, "Esc" → "esque"). **C1 0.577**: a hallucinated "… bye bye bye" tail in this batch run. C1's mp3 is unchanged (SHA OK) and scored 0.966 in session 11; rerun alone twice, it scored **0.966 ok** both times. Threshold unchanged (`final-s12/qc/WHISPER.md`) |
+| Contact sheet | `_qc/contact_sheet_master.png` (one frame per beat at mid-beat), inspected: B00 shows "Hello, Liam"; K5 and BVDT show "unchanged through 83b9bab", as in session 11; no PENDING card |

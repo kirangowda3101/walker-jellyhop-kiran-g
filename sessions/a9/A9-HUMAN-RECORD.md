@@ -199,3 +199,8 @@ Tutorial revision from this walkthrough (approved by Kiran, 2026-12-10): a Termi
 - 4.5: From plate 3's right rim, plate 4's fork showed Track, a yellow line, and aim 0 without starting Telegraph.
 - 4.9: Level 2 reached "SAFE!" with the replay prompt. L restarted it. The debug overlay remained available; pressing Fn + F3 toggled it off.
 All gameplay rows are now observed.
+
+## Section 8: final film viewing (Kiran, 2026-12-10)
+- First final render (SHA-256 08eec095...5a7c): watched; one change requested: the opening said "Hallo" instead of "Hello". This was the course show-tell skill's example world-language greeting, not a bug; Kiran chose an English greeting.
+- Re-render claude-liam-jelly-hop-a9.mp4, 10:47.9, 3840x2160, 30 fps, SHA-256 c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873: watched; it looks good and no issues were found. Length under 15:00; audio, text, claims and labels OK.
+- Upload and reviewer access: PENDING.

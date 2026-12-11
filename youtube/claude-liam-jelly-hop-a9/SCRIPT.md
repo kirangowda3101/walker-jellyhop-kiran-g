@@ -14,7 +14,7 @@ Title: **"Teach a Fork to Think: a State Machine in Godot 4"** (Kiran's decision
 ## Walker opening and summary
 
 **B00** (`ClaudeComposerAsk`; on screen: "Illustrative reconstruction")
-> Hallo. This is Liam, in for Bear. Here's the kind of request this project started from: "Please use Walker to convert my game design document about a jelly hopping across plates, where forks watch the jelly and always give a fixed warning before they strike, into a playable Godot level." That prompt is a reconstruction for this film, not a transcript.
+> Hello. This is Liam, in for Bear. Here's the kind of request this project started from: "Please use Walker to convert my game design document about a jelly hopping across plates, where forks watch the jelly and always give a fixed warning before they strike, into a playable Godot level." That prompt is a reconstruction for this film, not a transcript.
 
 **B01** (hesitant-writer overview; correction: "smart forks" → "forks that follow rules")
 > What got built is Level 2 of Jelly Hop: six plates and four forks. Each fork watches the jelly, warns, then strikes. Not smart forks: forks that follow a few rules you can read. Level 1 still has its old fixed rhythm. Every rule is checked by automated tests.

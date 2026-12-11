@@ -1,0 +1,40 @@
+[typecheck] §8.10 E1: SKIP
+[typecheck] §8.10 E2: SKIP
+[typecheck] §8.10 E3: SKIP
+[typecheck] §8.10 E4: SKIP
+[typecheck] §8.10 S1: SKIP
+[typecheck] §8.10 S2: SKIP
+[typecheck] §8.10 S3: SKIP
+[typecheck] §8.10 S4: SKIP
+[typecheck] §8.10 S5: SKIP
+[typecheck] §8.10 S6: SKIP
+[typecheck] §8.10 C1: SKIP
+[typecheck] §8.10 C1R: SKIP
+[typecheck] §8.10 C2: SKIP
+[typecheck] §8.10 C2R: SKIP
+[typecheck] §8.10 C3: SKIP
+[typecheck] §8.10 C3R: SKIP
+[typecheck] §8.10 C4: SKIP
+[typecheck] §8.10 C4R: SKIP
+[typecheck] §8.10 C5: SKIP
+[typecheck] §8.10 C6: SKIP
+[typecheck] §8.10 T1: SKIP
+[typecheck] §8.10 T2: SKIP
+[typecheck] §8.10 T2W: SKIP
+[typecheck] §8.10 T3: SKIP
+[typecheck] §8.10 T4: SKIP
+[typecheck] §8.10 K1: SKIP
+[typecheck] §8.10 K1B: SKIP
+[typecheck] §8.10 K2: SKIP
+[typecheck] §8.10 K3: SKIP
+[typecheck] §8.10 K4: SKIP
+[typecheck] §8.10 K4K: SKIP
+[typecheck] §8.10 K5: SKIP
+[typecheck] §8.10 BVDT: 0.49
+[typecheck] §8.10 BHTF: SKIP
+[typecheck] §8.10 BOUT: SKIP
+[typecheck] GATE T: PASS
+[art] motion histogram: video:21  remotion:11  manim:6
+[art] build stamp → beat_sheet.json (38/38 filled)
+[art] wrote /Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4  (647.9s, audio: explicit master track, drawtext: no — PIL overlays)
+[art] slots: 38/38 filled — B00:VIDEO B01:VIDEO B01K:VIDEO E1:MANIM E2:MANIM E3:MANIM E4:MANIM S1:VIDEO S2:VIDEO S3:VIDEO S4:VIDEO S5:VIDEO S6:VIDEO C1:VIDEO C1R:VIDEO C2:VIDEO C2R:VIDEO C3:VIDEO C3R:VIDEO C4:VIDEO C4R:VIDEO C5:VIDEO C6:VIDEO T1:VIDEO T2:VIDEO T2W:VIDEO T3:VIDEO T4:VIDEO K1:MANIM K1B:VIDEO K2:VIDEO K3:VIDEO K4:MANIM K4K:VIDEO K5:VIDEO BVDT:VIDEO BHTF:VIDEO BOUT:VIDEO

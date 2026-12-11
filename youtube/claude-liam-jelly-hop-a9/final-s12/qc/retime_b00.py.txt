@@ -1,0 +1,33 @@
+"""Session 12 (Claude Code): re-times B00 only, with make_timeline.py's own rules, and rebuilds the master audio
+from the existing segment list. Every other beat, segment and medium is left as it is."""
+import json, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import make_timeline as mt
+REEL = mt.REEL
+p = REEL / 'beat_sheet.json'; s = json.loads(p.read_text())
+b = next(x for x in s['beats'] if x['beat_id'] == 'B00')
+assert b['narration_text'].startswith('Hello. ') and not b.get('cue_phrases')
+voice = mt.probe(REEL / b['audio_file']); lead = mt.LEAD
+dur = mt.frames_up(lead + voice + mt.TRAIL)
+old = b['render_duration_s']
+b['actual_duration_s'] = dur; b['render_duration_s'] = dur
+b['narration_window_s'] = {'lead_silence': lead, 'voice': round(voice, 3), 'trailing_silence': round(dur - lead - voice, 3)}
+b['shot']['remotion']['props']['durationSeconds'] = dur
+wav = REEL / 'audio/seg-B00.wav'; ms = int(round(lead * 1000))
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(REEL / b['audio_file']), '-map', '0:a:0', '-vn',
+                '-af', f'adelay={ms}|{ms},apad', '-t', f'{dur:.6f}', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', str(wav)], check=True)
+lst = REEL / 'audio/segments.txt'
+want = ''.join(f"file '{(REEL / 'audio' / ('seg-' + x['beat_id'] + '.wav')).resolve()}'\n" for x in s['beats'])
+if lst.read_text() != want:
+    sys.exit('STOPPED: segments.txt does not list the 38 beats in order')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:a', 'pcm_s16le',
+                str(REEL / 'audio/master.wav')], check=True)
+total = sum(x['render_duration_s'] for x in s['beats']); got = mt.probe(REEL / 'audio/master.wav')
+if abs(got - total) > 0.05:
+    sys.exit(f'STOPPED: master {got:.3f}s vs timeline {total:.3f}s')
+p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + '\n')
+seg = {k: sum(next(x for x in s['beats'] if x['beat_id'] == i)['render_duration_s'] for i in ids) for k, ids in s['segments'].items()}
+print(f'B00 voice {voice:.3f} dur {old:.4f} -> {dur:.4f}')
+for k, v in seg.items(): print(f'SEGMENT {k:14} {v:8.3f}s {int(v//60)}:{v%60:05.2f}')
+print(f'TOTAL {total:.3f}s ({int(total//60)}:{total%60:05.2f}) master {got:.3f}s')

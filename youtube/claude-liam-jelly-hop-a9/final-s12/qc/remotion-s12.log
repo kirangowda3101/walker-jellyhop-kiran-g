@@ -1,0 +1,4 @@
+[remotion] BEHIND: 4.0.535 installed, 4.0.549 is latest. Bear's rule: use the latest Remotion. Run `./art remotion-upgrade`, then re-render and re-gate.
+[remotion] B00: ok: ClaudeComposerAsk -> media/B00.mp4
+[remotion] stamped provenance in beat_sheet.json + updated consumers.json
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut

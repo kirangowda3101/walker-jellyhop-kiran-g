@@ -149,6 +149,13 @@ Each wrong answer is the teach/solution project with one typical mistake from CH
 - **Revealed by:** the hit list. All 8 hits are on excerpt line 239: session 05's own `grep` command that searched the earlier excerpts for `sk-`, `api_key`, `token=` and `Authorization`. The 2 redactions changed that grep pattern's text (`token=…` became `token=[REDACTED]`). No credential was found.
 - **Fix:** none made. The excerpt keeps the redacted command, and its hit list says what happened. I'm reporting it so nobody reads it as a leaked key.
 
+## F. Session 12 (2026-12-10)
+
+### F1. Session 12: the film's opening said "Hallo" instead of "Hello"
+- **Symptom:** the opening card read "Hallo, Liam" and the voice said "Hallo." in B00 of the final film (`claude-liam-jelly-hop-a9.mp4`, SHA-256 `08eec095…5a7c`).
+- **Revealed by:** Kiran's final viewing of the film.
+- **Fix:** I changed the greeting string in `youtube/claude-liam-jelly-hop-a9/tools/make_reel.py` (lines 124, 131, 135, 556) and SCRIPT.md to "Hello". Only B00 was regenerated (card, Kokoro voice, timing), and the film was re-rendered (new SHA-256 `c698b365…6873`). Whisper now hears "Hello, this is Liam". The old file is kept as `claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4`. Source: `youtube/claude-liam-jelly-hop-a9/CAPTURE.md`, "Session 12: greeting fix".
+
 ## Considered, not included (no failure recorded)
 - **R1 "within 1 tick":** session 03 chose to assert each position crossing on the crossing tick itself, because "within 1 tick" would let a one-tick-late fork pass (`sessions/a9/03-build-resume.jsonl:838`). That was a design decision made before running; no run failed because of it.
 - **Meaning of the cooldown count:** session 03 defined the Idle entry tick as cooldown tick 0, with `cooldown_left()` reading 47 on entry (`sessions/a9/03-build-resume.jsonl:838`). That was a definition, not a failure. The teach projects count Idle ticks instead (`b.ticks >= b.cooldown`, so the jelly is ignored on Idle ticks 0–47), and their checks assert the same tick, Idle tick 48, as R5.
@@ -168,3 +175,5 @@ PENDING. No learner tryout has happened yet.
 - Symptom: the learner had to think twice about counting the first aim tick, because entering Track resets aim, and asked whether aim should read 0 on entering Telegraph.
 - Observation: debrief answer 3 ("A small example showing the state and counter before and after that tick would make it easier to follow.").
 - Fix: TUTORIAL.md Exercise 1 now has a worked example of the substeps inside one tick, and of aim reading 0 after Telegraph starts. The rules and checks are unchanged.
+
+- Note on F1 (Kiran, 2026-12-10): "Hallo" was the course show-tell skill's example world-language greeting, not a code error; Kiran chose an English greeting and approved the re-render.

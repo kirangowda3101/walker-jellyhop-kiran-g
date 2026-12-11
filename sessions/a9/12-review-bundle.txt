@@ -1,0 +1,121 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 53,
+  "duration_ms": 1007453,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== RAW LOG SIZE ===
+-rw-r--r--  1 kiran  staff   2.4M Dec 10 21:52 sessions/a9/12-fix-greeting.jsonl
+
+=== TRACKED CHANGES ===
+ M A9-CHECKLIST.md
+ M README.md
+ M SUBMISSION.md
+ M teach/DEBUGGING.md
+ M youtube/claude-liam-jelly-hop-a9/CAPTURE.md
+ M youtube/claude-liam-jelly-hop-a9/SCRIPT.md
+ M youtube/claude-liam-jelly-hop-a9/tools/make_reel.py
+
+=== NEW FILES ===
+?? sessions/a9/12-fix-greeting.jsonl
+?? sessions/a9/12-review-bundle.txt
+?? youtube/claude-liam-jelly-hop-a9/final-s12/
+
+=== TRACKED MEDIA OR PYC (must be empty) ===
+
+=== FILM FILES ===
+total 840952
+-rw-r--r--@ 1 kiran  staff   203M Dec 10 21:49 claude-liam-jelly-hop-a9.mp4
+-rw-r--r--@ 1 kiran  staff   203M Dec 10 21:02 claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4
+-rw-------@ 1 kiran  staff    12K Dec 10 21:03 claude-liam-jelly-hop-a9.SUPERSEDED-hallo.verified.json
+-rw-------@ 1 kiran  staff    12K Dec 10 21:50 claude-liam-jelly-hop-a9.verified.json
+/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4
+stream|width=3840|height=2160|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=647.900000
+c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873  /Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4
+/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4
+stream|width=3840|height=2160|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=647.933000
+08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c  /Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4
+
+=== HALLO LEFT IN TOOLS/SCRIPT ===
+
+=== DIFF STAT ===
+ A9-CHECKLIST.md                                    |  2 +-
+ README.md                                          |  2 +-
+ SUBMISSION.md                                      |  2 +-
+ teach/DEBUGGING.md                                 |  7 +++
+ youtube/claude-liam-jelly-hop-a9/CAPTURE.md        | 71 ++++++++++++++++++++++
+ youtube/claude-liam-jelly-hop-a9/SCRIPT.md         |  2 +-
+ .../claude-liam-jelly-hop-a9/tools/make_reel.py    |  8 +--
+ 7 files changed, 86 insertions(+), 8 deletions(-)
+
+=== FINAL REPORT ===
+I've fixed the greeting and re-rendered the final at 4K. Every gate passes, and the new opening card reads "Hello, Liam" and the voice says "Hello." Nothing was committed, added or uploaded, and the re-render still needs your viewing of the changed opening.
+
+**One thing to know first:** "Hallo" wasn't a typo. The course skill's show-tell rule 6 tells the film to open with "a world-language greeting" and gives `Hallo. This is Liam, in for Bear.` as its example. No gate checks the greeting, so "Hello" passes everything. If you'd rather keep a foreign greeting, the old file is still there (below).
+
+## 1. Lines changed
+- **`tools/make_reel.py`**, lines 124 (narration "Hello."), 131 (shot note), 135 (card prop "Hello, Liam") and 556 (metadata).
+- **`SCRIPT.md`**, line 17: "Hello."
+- `draft/` and `final/` are unchanged. This render's text records are in a new folder, `youtube/claude-liam-jelly-hop-a9/final-s12/` (about 180 KB, no media).
+
+## 2. Beats regenerated
+- **Only B00:** the Kokoro voice (18.30 s), its timing (one frame shorter, 19.933 s), its audio segment and the opening card. No other beat shows the greeting; BHTF's composer says "Your turn."
+- **Reused files are unchanged by SHA-256:** the 27 non-B00 entries in `reused-mp3.sha256`, all 37 other mp3s, the 31 other clips and the 39 other audio segments.
+- **I did not rerun `make_timeline.py`.** Since the last render HEAD moved to `e14414a`, so it would have redrawn K5 and changed its narration text away from the existing audio. I patched only the four greeting fields in the reel's beat sheet and rebuilt B00's timing with the same rules.
+- **K5 and the verdict card still say "unchanged through 83b9bab".** That is still true, because the revision check below is empty.
+- Old B00 files are kept in the reel's `_superseded/hallo/`.
+
+## 3. The new film
+| Field | Value |
+|---|---|
+| Path | `~/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4` |
+| Size | 212,434,562 bytes |
+| Duration | 647.900 s (10:47.9); Show is the longest part at 4:04.1 |
+| Resolution | 3840 × 2160 |
+| Video / audio | 30 fps h264 yuv420p; AAC 48 kHz stereo |
+| SHA-256 | `c698b365140c1569a9c3569432dec2e7c1beabeee13fe1caeab8f9550eae6873` |
+
+The old file was copied with `cp` before the render and is in the same folder as `claude-liam-jelly-hop-a9.SUPERSEDED-hallo.mp4` (SHA `08eec095…5a7c`), with its `.verified.json`.
+
+## 4. Gates
+| Gate | Result |
+|---|---|
+| Gate V strict | 0 BLOCKER, 0 MAJOR (76 frames) |
+| GATE T | PASS |
+| master_check | PASS |
+| loudness | PASS, −24.52 LUFS, −2.97 dBTP |
+| bookends | PASS |
+| coverage | PASS (10 features, 14 intervals) |
+| contact sheet | checked by eye: B00 reads "Hello, Liam", no PENDING card |
+
+- **Whisper on the opening beat:** 0.976, transcribed as "**Hello**, this is Liam in For Bear…". A transcription of the master's own first 20 s also starts "Hello".
+- **Whisper on all 38 beats:** S5 was flagged at 0.865, the same as last time ("Esc" heard as "esque"). C1 was also flagged at 0.577 in this full run: Whisper invented a "…bye bye bye" ending that isn't in the audio. C1's audio is the unchanged file that scored 0.966 last time, and run alone twice it scored 0.966 both times. It's recorded in WHISPER.md.
+
+## 5. Revision check
+`git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui` is empty at HEAD `e14414a`.
+
+## 6. Git
+- **Records updated:** CAPTURE.md (new "Session 12: greeting fix" section), SUBMISSION.md and README.md (new SHA), A9-CHECKLIST.md row 5.10 (one defect found, fixed and re-rendered; your viewing of the opening PENDING) and teach/DEBUGGING.md (new entry F1).
+- **`.pyc`:** `__pycache__/` and `*.pyc` were already in `.gitignore` (lines 15–16), and `git ls-files | grep pyc` prints nothing.
+- **Untracked transcript:** `sessions/a9/12-fix-greeting.jsonl` shows as untracked and isn't in `.gitignore`. Session 11's raw transcript was added there, so you may want the same for this one.
+
+`git diff --stat`:
+```
+ A9-CHECKLIST.md                                    |  2 +-
+ README.md                                          |  2 +-
+ SUBMISSION.md                                      |  2 +-
+ teach/DEBUGGING.md                                 |  7 +++
+ youtube/claude-liam-jelly-hop-a9/CAPTURE.md        | 71 ++++++++++++++++++++++
+ youtube/claude-liam-jelly-hop-a9/SCRIPT.md         |  2 +-
+ .../claude-liam-jelly-hop-a9/tools/make_reel.py    |  8 +--
+ 7 files changed, 86 insertions(+), 8 deletions(-)
+```
+`git status --short` shows those 7 files as modified. The new untracked items are `youtube/claude-liam-jelly-hop-a9/final-s12/` and `sessions/a9/12-fix-greeting.jsonl`. The other untracked items were there before this session: 151 `evidence/*.json`, the `godot/**/*.uid` files, `sessions/a6/*.jsonl` and `youtube/claude-liam-jelly-hop-gamedev/_qc/*`. No media file in the film folder is untracked.

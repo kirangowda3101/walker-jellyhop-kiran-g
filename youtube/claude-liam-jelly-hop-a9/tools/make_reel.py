@@ -121,18 +121,18 @@ def beats():
     b = []
     command = ('Please use Walker to convert my game design document about a jelly hopping across plates, where forks '
                'watch the jelly and always give a fixed warning before they strike, into a playable Godot level.')
-    n = ('Hallo. This is Liam, in for Bear. Here\'s the kind of request this project started from: "Please use Walker to '
+    n = ('Hello. This is Liam, in for Bear. Here\'s the kind of request this project started from: "Please use Walker to '
          'convert my game design document about a jelly hopping across plates, where forks watch the jelly and always '
          'give a fixed warning before they strike, into a playable Godot level." That prompt is a reconstruction for '
          'this film, not a transcript.')
     b.append({'beat_id': 'B00', 'act': 'Walker opening (illustrative reconstruction)', 'narration_text': n,
               'estimated_duration_s': est(n),
               'shot': {'type': 'REMOTION', 'lane': 'ask', 'show': [
-                  {'at': '0.0', 'event': "composer, greeting 'Hallo, Liam'"},
+                  {'at': '0.0', 'event': "composer, greeting 'Hello, Liam'"},
                   {'at': '0.2', 'event': 'the Walker prompt types itself'},
                   {'at': '0.75', 'event': 'output lines; the first labels the prompt an illustrative reconstruction'}],
                   'remotion': {'pattern': 'ClaudeComposerAsk', 'props': {
-                      'greeting': 'Hallo, Liam', 'topic': TOPIC, 'segment': TITLE, 'command': command,
+                      'greeting': 'Hello, Liam', 'topic': TOPIC, 'segment': TITLE, 'command': command,
                       'runningText': 'reading CHANGE-BRIEF.md…',
                       'output': ['Illustrative reconstruction of the ask, worded from CHANGE-BRIEF.md §1 (A9). Not a saved transcript.',
                                  'Built: REACTIVE forks in Level 2 · rule tests R1–R11, RR · teach/starter and teach/solution',
@@ -553,7 +553,7 @@ def main():
         'title': TITLE, 'slug': SLUG, 'topic': TOPIC, 'register': 'Teardown', 'audience': 'Claude',
         'brand': 'claude-liam', 'channel': 'claude-liam', 'persona': 'Liam (in for Bear)', 'voice': 'am_onyx',
         'engine': 'kokoro', 'voice_kokoro': 'am_onyx', 'palette': 'claude', 'style_preset': 'claude',
-        'ground': '#FAF9F5', 'greeting': 'Hallo, Liam', 'folderLabel': '@NikBearBrown', 'in_for_bear': True,
+        'ground': '#FAF9F5', 'greeting': 'Hello, Liam', 'folderLabel': '@NikBearBrown', 'in_for_bear': True,
         'aspect_ratio': '16:9', 'fps': 30, 'fit': 'crop', 'skill': 'godot-waikthrough', 'modifier': 'walker',
         'explain_skill': 'show-tell', 'closing_skill': 'your-turn',
         'game': 'walker-jellyhop-kiran-g', 'game_revision': REV_FULL,
