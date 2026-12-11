@@ -375,10 +375,10 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 **Tests**: the commands are in CLAUDE.md, "Project context (A9)"; the results are in TEST-REPORT.md, "A9".
 
 **Known limitations**
-- Nobody has yet checked by eye, in play, whether the Telegraph reads well and the debug view shows the decision (TEST-REPORT.md, A9, "Human checks": PENDING).
+- Kiran checked the game by eye in two gameplay passes (2026-12-10): the warning read clearly without the debug view, and the debug view matched the behaviour (TEST-REPORT.md, A9 human checks). These are one person's judgements, not a wider playtest.
 - The cost result (≤ 0.0102 ms per fork per tick, budget 0.02 ms) is from headless runs on one machine (Apple M4) with a dummy renderer, so it covers CPU time only.
-- The automated checks prove the tick-level behaviour, not that a learner understood it. No learner tryout has happened yet.
-- `teach/TUTORIAL.md` (Kiran's) is not written yet. The exercise headers and this section are the only instructions so far.
+- The automated checks prove the tick-level behaviour, not that a learner understood it. One real learner (AN) worked Exercise 1 (8/8, with one hint); Exercises 2 and 3 have not been tried by a learner (sessions/a9/A9-TRYOUT-AN.md).
+- `teach/TUTORIAL.md` (Kiran's) was tested by one assisted fresh-clone walkthrough and one learner tryout, and revised after both; a wider group of learners has not used it.
 - The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
 
 **Film:** link PENDING. File `claude-liam-jelly-hop-a9.mp4` (final render, not in git), SHA-256 `08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c`; record in [youtube/claude-liam-jelly-hop-a9/CAPTURE.md](youtube/claude-liam-jelly-hop-a9/CAPTURE.md), "Session 11: final render".
