@@ -1,0 +1,100 @@
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+/Users/kiran/Documents/walker-jellyhop-kiran-g/youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py:183: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  luma = sum(im.resize((64, 36)).convert('L').getdata()) / (64 * 36)
+S1 1168 frames replay x3
+S2 816 frames replay x1
+S3 708 frames replay x2
+S4 626 frames replay x5
+S5 534 frames replay x1
+S6 539 frames replay x2
+C1R 157 frames replay x0
+C2R 162 frames replay x8
+C3R 194 frames replay x7
+C4R 162 frames replay x4
+B00     19.967s  lead 0.4  voice  18.35
+B01     16.467s  lead 0.8  voice  15.04
+B01K    11.800s  lead 0.4  voice  10.18
+E1      19.267s  lead 0.4  voice  17.66
+E2      21.533s  lead 0.4  voice  19.93
+E3      17.367s  lead 0.4  voice  15.74
+E4      19.733s  lead 0.4  voice  18.11
+S1      38.933s  lead 0.4  voice  37.31
+S2      27.200s  lead 0.4  voice  25.59
+S3      23.600s  lead 0.4  voice  21.97
+S4      20.867s  lead 0.4  voice  19.26
+S5      17.800s  lead 0.4  voice  16.17
+S6      17.967s  lead 0.4  voice  16.34
+C1      10.633s  lead 0.4  voice   9.00
+C1R      5.233s  lead 0.4  voice   3.61
+C2      12.533s  lead 0.4  voice  10.92
+C2R      5.400s  lead 0.4  voice   3.80
+C3       9.467s  lead 0.4  voice   7.85
+C3R      6.467s  lead 0.4  voice   4.84
+C4      11.167s  lead 0.4  voice   9.54
+C4R      5.400s  lead 0.4  voice   3.78
+C5      18.700s  lead 0.4  voice  17.09
+C6      12.733s  lead 0.4  voice  11.11
+T1      19.667s  lead 0.4  voice  18.05
+T2      13.900s  lead 0.4  voice  12.27
+T2W     22.933s  lead 0.4  voice  21.33
+T3       6.167s  lead 0.4  voice   4.57
+T4      27.967s  lead 0.4  voice  26.36
+K1      17.733s  lead 0.4  voice  16.11
+K1B     14.233s  lead 0.4  voice  12.63
+K2      31.467s  lead 0.4  voice  29.86
+K3      15.667s  lead 0.4  voice  14.06
+K4      17.200s  lead 0.4  voice  15.59
+K4K     19.167s  lead 0.4  voice  17.56
+K5      21.700s  lead 0.4  voice  20.10
+BVDT    21.100s  lead 0.5  voice  19.39
+BHTF    22.933s  lead 0.4  voice  21.31
+BOUT     5.867s  lead 0.0  voice   4.84
+SEGMENT opening          48.233s  0:48.23
+SEGMENT explain          77.900s  1:17.90
+SEGMENT show            244.100s  4:04.10
+SEGMENT try              90.633s  1:30.63
+SEGMENT close           137.167s  2:17.17
+SEGMENT closing block    49.900s  0:49.90
+TOTAL 647.933s (10:47.93) · master 647.933s
+timeline exit 0

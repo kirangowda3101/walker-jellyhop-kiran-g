@@ -18,6 +18,10 @@ extended):
   This tool adds one excerpt label (bottom right), and on S4 the editorial "Level 2" film caption.
 - Cue times inside Remotion beats are placed by each phrase's character position in the measured voice (an estimate).
 Writes: media/*.mp4, mp3/silence-*.wav, audio/master.wav, media/clips.json, coverage.json, beat_sheet.json timings.
+
+Session 11 (2026-12-10), the FINAL render: voiced typeset cards (shot.card: B01K, T2W, T4, K1B, K2, K3, K4K) are drawn
+here; BVDT has no PENDING silence; K5 shows "Game source as captured: 18a5abc (unchanged through <HEAD>)" and stops
+unless `git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui` is empty.
 """
 import hashlib
 import json
@@ -327,7 +331,7 @@ def main():
                 dur = frames_up(voice + float(b.get('tail_hold_s', 1.0)))
             elif bid == 'BVDT':
                 lead = float(b['lead_silence_s'])
-                dur = frames_up(lead + voice + float(b['pending_silence_s']) + TRAIL)
+                dur = frames_up(lead + voice + float(b.get('pending_silence_s', 0.0)) + TRAIL)
             else:
                 lead = LEAD
                 dur = frames_up(lead + voice + TRAIL)
@@ -371,29 +375,39 @@ def main():
             sys.exit(f'STOPPED: {png.name} does not match CAPTURE.md')
         still_to_mp4(title_safe(png, REEL / f'_work/cards/{bid}-safe.png'), REEL / f'media/{bid}.mp4',
                      round(by[bid]['actual_duration_s'] * FPS))
-    t4 = card(REEL / '_work/cards/T4.png', 'Challenge: a lost-track timeout (Option A)', [
-        'If the fork has been in Track for LOST_TICKS ticks without starting a Telegraph,',
-        'it gives up: back to Idle, and it ignores the jelly for REST_TICKS Idle ticks',
-        'before it can track again.',
-        '',
-        'LOST_TICKS = 120  ·  REST_TICKS = 30   (chosen by Kiran, 2026-12-09)',
-        'In the learner\'s own file: ex1_detect/ex1_your_code.gd',
-        'Then rerun check_detection.gd: 8 checks, 8 passed with these values',
-        '(logs/a9-ext-lost120_check_detection_60fps.log:34)'],
-        'Typeset from sessions/a9/TUTORIAL-PACKET.md §8 — not a screenshot', line_size=58)
-    still_to_mp4(REEL / '_work/cards/T4.png', REEL / 'media/T4.mp4', round(by['T4']['actual_duration_s'] * FPS))
+    for b in sheet['beats']:   # session 11: voiced typeset cards (quotes from the record, tutorial text)
+        c = b['shot'].get('card')
+        if not c:
+            continue
+        bid = b['beat_id']
+        card(REEL / f'_work/cards/{bid}.png', c['heading'], c['lines'], c['foot'], heading_size=104,
+             line_font=MONO if c.get('mono') else SANS, line_size=54 if c.get('mono') else 60)
+        still_to_mp4(REEL / f'_work/cards/{bid}.png', REEL / f'media/{bid}.mp4', round(b['actual_duration_s'] * FPS))
+        b['qc'] = {'sparse_by_design': True, 'sparse_reason': 'typeset card: a human\'s recorded words, recorded facts '
+                   'or the tutorial\'s text on a plain ground by design'}
     run = (REEL / 'capture/take-run.txt').read_text()
     rev = re.search(r'rev: (\w+)', run).group(1)
     bid_ = re.search(r'build_id: (\w+)', run).group(1)
     eng = re.search(r'godot: (\S+)', run).group(1)
     if bid_ != BUILD_ID or not rev.startswith('18a5abc'):
         sys.exit('STOPPED: take-run.txt does not name the filmed revision')
+    head = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], check=True, capture_output=True,
+                          text=True).stdout.strip()
+    diff = subprocess.run(['git', '-C', str(REPO), 'diff', '--stat', rev, 'HEAD', '--', 'godot/game', 'godot/features',
+                           'godot/project.godot', 'godot/ui'], check=True, capture_output=True, text=True).stdout
+    if diff.strip():
+        sys.exit(f'STOPPED: game source changed since the captures:\n{diff}')
+    if sheet['metadata'].get('game_source_as_captured') != f'{rev[:7]} (unchanged through {head})':
+        sys.exit('STOPPED: beat_sheet.json was written at another HEAD; rerun make_reel.py (K5 narration names HEAD)')
     card(REEL / '_work/cards/K5.png', 'The revision shown', [
-        f'Game revision: {rev[:20]}', f'                {rev[20:]}',
+        f'Game source as captured: {rev[:7]} (unchanged through {head})',
+        f'Full revision: {rev}',
         f'Source fingerprint (build_id): {bid_[:32]}', f'                              {bid_[32:]}',
-        f'Godot {eng} · Compatibility renderer · Apple M4',
-        'Six scripted-input Movie Maker takes, 2026-12-09 23:43 EST'],
-        'Revision slate · from youtube/claude-liam-jelly-hop-a9/capture/take-run.txt', line_font=MONO, line_size=58)
+        f'Godot {eng} · Compatibility · Apple M4',
+        'Six scripted-input Movie Maker takes, 2026-12-09 23:43 EST',
+        'Narration: an AI voice (Kokoro am_onyx, "Liam, in for Bear")',
+        'The repository and this film\'s details are linked in the description.'],
+        'Revision slate · from youtube/claude-liam-jelly-hop-a9/capture/take-run.txt', line_font=MONO, line_size=52)
     still_to_mp4(REEL / '_work/cards/K5.png', REEL / 'media/K5.mp4', round(by['K5']['actual_duration_s'] * FPS))
     for b in sheet['beats']:
         if b.get('pending_human'):
@@ -406,7 +420,7 @@ def main():
             still_to_mp4(REEL / f'_work/cards/{bid}.png', REEL / f'media/{bid}.mp4', round(b['actual_duration_s'] * FPS))
             b['qc'] = {'sparse_by_design': True, 'sparse_reason': 'PENDING placeholder card: a deliberate notice on '
                        'cream, standing in for a human line that does not exist yet.'}
-    for bid in ('T1', 'T2', 'T3', 'T4', 'K5'):
+    for bid in ('T1', 'T2', 'T3', 'K5'):
         by[bid].setdefault('qc', {})['sparse_by_design'] = True
         by[bid]['qc']['sparse_reason'] = ('typeset card or terminal reconstruction still; text on a plain ground by design')
 
@@ -463,8 +477,8 @@ def write_coverage(sheet, sums):
                               '.godot/ excluded); see youtube/claude-liam-jelly-hop-a9/CAPTURE.md',
            'captures': caps,
            'features': [{'id': f, 'status': 'implemented', 'evidence': e} for f, e in features],
-           'not_shown_as_play': 'No take is human play; human playtesting is a separate, PENDING requirement '
-                                '(sessions/a9/A9-HUMAN-RECORD.md).'}
+           'not_shown_as_play': 'No take is human play. Kiran\'s own play (gameplay passes 1 and 2) is recorded '
+                                'separately in sessions/a9/A9-HUMAN-RECORD.md and quoted, not shown, in the film.'}
     (REEL / 'coverage.json').write_text(json.dumps(cov, indent=1, ensure_ascii=False) + '\n')
 
 

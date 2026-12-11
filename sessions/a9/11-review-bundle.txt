@@ -1,0 +1,159 @@
+=== RESULT EVENT ===
+{
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 12,
+  "duration_ms": 242797,
+  "terminal_reason": "completed",
+  "permission_denials": []
+}
+
+=== RAW LOG SIZE ===
+-rw-r--r--  1 kiran  staff   4.2M Dec 10 21:07 sessions/a9/11-final-render.jsonl
+
+=== TRACKED CHANGES ===
+ M .gitignore
+ M A9-CHECKLIST.md
+ M README.md
+ M SUBMISSION.md
+ M godot/project.godot
+ M youtube/claude-liam-jelly-hop-a9/BEAT-SHEET.md
+ M youtube/claude-liam-jelly-hop-a9/CAPTURE.md
+ M youtube/claude-liam-jelly-hop-a9/COVERAGE-PLAN.md
+ M youtube/claude-liam-jelly-hop-a9/SCRIPT.md
+ M youtube/claude-liam-jelly-hop-a9/tools/make_reel.py
+ M youtube/claude-liam-jelly-hop-a9/tools/make_timeline.py
+
+=== NEW FILES ===
+?? prompts/a9/README.md
+?? sessions/a9/10-claude-md-tutorial-review-excerpts.excerpt.md
+?? sessions/a9/10-report.txt
+?? sessions/a9/11-review-bundle.txt
+?? youtube/claude-liam-jelly-hop-a9/final/
+?? youtube/claude-liam-jelly-hop-a9/tools/whisper_check.py
+
+=== TRACKED MEDIA (must be empty) ===
+
+=== FINAL FILM ===
+-rw-r--r--@ 1 kiran  staff   203M Dec 10 21:02 /Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4
+stream|width=3840|height=2160|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=647.933000
+08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c  /Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4
+
+=== DIFF STAT ===
+ .gitignore                                         |   2 +
+ A9-CHECKLIST.md                                    |  16 +-
+ README.md                                          |   2 +-
+ SUBMISSION.md                                      |   6 +-
+ godot/project.godot                                |   4 -
+ youtube/claude-liam-jelly-hop-a9/BEAT-SHEET.md     |  16 ++
+ youtube/claude-liam-jelly-hop-a9/CAPTURE.md        |  79 +++++++
+ youtube/claude-liam-jelly-hop-a9/COVERAGE-PLAN.md  |   6 +
+ youtube/claude-liam-jelly-hop-a9/SCRIPT.md         |  44 ++--
+ .../claude-liam-jelly-hop-a9/tools/make_reel.py    | 239 +++++++++++++++++----
+ .../tools/make_timeline.py                         |  52 +++--
+ 11 files changed, 376 insertions(+), 90 deletions(-)
+
+=== FINAL REPORT ===
+The final film is rendered and passed every QC gate, with one whisper flag inspected and kept. It's a final candidate: you still need to watch it, and nothing was committed or uploaded.
+
+## 1. Narration lines changed
+
+All quotations are word for word. `tools/make_reel.py` now stops the build if a quote isn't found verbatim in its record file.
+
+| Beat | Before (draft) | After | Source |
+|---|---|---|---|
+| **B01P → B01K** | 5 s PENDING card | "Does the warning feel fair in play? Only a person can judge that, so Kiran played Level 2 himself. In his words: "The warning was clear without debug and allowed enough time to dodge."" | HUMAN-RECORD, Short answers (a) |
+| **K1B** (new) | — | "Kiran also compared the debug view with what he saw in play. In his words: "The display matched the behavior I observed: tracking appeared in range, warnings preceded attacks, and state/tick counters froze during pause."" | Short answers (b) |
+| **K2** | 20 s PENDING card | One participant, A.N., worked Exercise 1 in person, from a fresh clone, in about 18 minutes. Kiran helped locate the files and gave one boundary hint (220 pixels, less-than-or-equal). 8 of 8 checks passed. A.N.'s uncertainty about the first aim tick (enter resets the counters) led to a worked example in the tutorial. "That's one person and one exercise, not evidence about all learners. Exercises 2 and 3 haven't been tried by a learner." | TRYOUT-AN; HUMAN-RECORD §7 |
+| **K3** | 15 s PENDING card | "One next step, and it's future work, not part of this assignment. In Kiran's words: "Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike pattern would change when the player jumps, while a moving landing spot would change where they aim."" | Short answers (c) |
+| **K4P → K4K** | 8 s PENDING card | "And in Kiran's own words:" followed by answer (d), word for word | Short answers (d) |
+| **K5** | "…the game at revision one-eight-a-five-a-b-c, with the source fingerprint shown on screen." | Game source as captured at 18a5abc, unchanged through 83b9bab; fingerprint on screen; "The repository and this film's details are linked in the description"; "the narration you've been hearing is an AI voice, made with Kokoro text to speech." | revision check; Part 1 |
+| **BVDT** | "Working, by the checks and in scripted runs…" plus an 8 s PENDING slot | "The checks prove the rules hold in the scenarios they test: [the rules]… Kiran's own play found the warning readable and dodgeable. And one learner passed Exercise 1. That's the verdict, and it claims nothing beyond that." The card has no PENDING line. | Part 1 wording |
+| **T4** | typeset from TUTORIAL-PACKET; "Watch it on the state display…" | typeset from `teach/TUTORIAL.md` §8; adds "Track tick count climbs to 119, … Idle, tick zero, cooldown 30" and says the check doesn't test the timeout | TUTORIAL.md §8 |
+| **T2W** (new) | — | the first-tick worked example: Idle 0 → enter Track 0 → count 1, all in one tick; on the 6th tick, entering Telegraph resets the shown aim to 0 | TUTORIAL.md §3 |
+| **BOUT** | the old working title | "Teach a Fork to Think: a State Machine in Godot 4. At Nik Bear Brown." | make_reel `TITLE` |
+
+The full text of every line is in SCRIPT.md.
+
+All PENDING cards and silences are gone. The "Scripted input — real game, not human play" labels are part of the takes' own frames, so they're unchanged. The T1–T3 "Reconstruction of a real run (log: …)" labels are also unchanged. B00 and BHTF were re-rendered only because the title appears on their cards; their audio is the same.
+
+## 2. Revision check
+
+`git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui` printed nothing (HEAD is `83b9bab`). `make_timeline.py` now runs that check itself and stops if it prints anything.
+
+**On screen (K5 slate and verdict card):** "Game source as captured: 18a5abc (unchanged through 83b9bab)".
+
+**You should know:** `godot/project.godot` has an uncommitted change that removes the explicit `common/physics_ticks_per_second=60` block. The file was last modified today at 19:53, which looks like a Godot editor re-save. It isn't in any commit, so it doesn't affect the film. I didn't touch it; please restore it before the a9 tag, because the brief requires that line written out.
+
+## 3. Final film and QC
+
+- **Path:** `/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4`
+- **File:** 212,432,820 bytes; **647.933 s (10:47.9)**; 3840 × 2160; 30 fps; h264; AAC 48 kHz.
+- **SHA-256:** `08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c`
+
+| Segment | Length |
+|---|---|
+| Opening (B00, B01, B01K) | 0:48.2 |
+| Explain | 1:17.9 |
+| **Show (longest)** | **4:04.1** |
+| Try (comes before Close) | 1:30.6 |
+| Close | 2:17.2 |
+| Verdict → Your Turn → outro | 0:49.9 |
+
+| Gate | Result |
+|---|---|
+| Gate V (strict) | 76 frames, 0 BLOCKER, 0 MAJOR, on the first run |
+| GATE T | PASS |
+| master_check | PASS |
+| Loudness | PASS, −24.52 LUFS, −2.89 dBTP |
+| Bookends | PASS |
+| Coverage | PASS (10 features, 14 intervals) |
+| Contact sheet | inspected |
+| Whisper transcript | 38 beats; 1 flagged and inspected, details below |
+
+- **Whisper:** the toolkit had no transcript gate, so I added `tools/whisper_check.py`, using the locally cached faster-whisper model. One beat was flagged: S5 scored 0.865, below the 0.90 threshold. It's unchanged draft audio, and Kokoro's phonemes for "Esc" are "esk"; whisper wrote "esque". I treated it as a transcription error, kept the audio and left the threshold alone.
+- **One fix made:** K5's commit IDs were respelled with commas, because Kokoro read a hyphenated "a" as "uh".
+- **For your viewing:** Kokoro says your name as "KUR-en" everywhere, including the unchanged E4 and K4 audio. I kept it consistent; changing it means re-voicing every beat that says your name.
+- **Audio:** Kokoro generated only the 10 new or changed beats. The other 28 mp3s match their recorded hashes and their narration text is identical to the draft's.
+- **Draft untouched:** the draft reel, its `draft/` records and its CAPTURE.md section are unchanged. The final work is in a new reel folder.
+
+## 4. Excerpts and prompts note
+
+- `sessions/a9/10-claude-md-tutorial-review-excerpts.excerpt.md`: source 1,031,651 bytes, SHA-256 `8cb0a3b9…fa`. Its label says the session also applied prompt 09's CLAUDE.md edits. The scan's one `sk-` hit is the word "task-notification" in its report, not a credential.
+- `prompts/a9/README.md` is the one-line note that prompt 09 never ran on its own.
+- `.gitignore` now lists `10-…jsonl` (1.03 MB) and `11-final-render.jsonl`.
+- This session's own transcript was still being written, so its excerpt is left for the audit session.
+
+## 5. Git state
+
+```
+ M .gitignore
+ M A9-CHECKLIST.md
+ M README.md
+ M SUBMISSION.md
+ M godot/project.godot        ← not mine; see section 2
+ M youtube/claude-liam-jelly-hop-a9/{BEAT-SHEET,CAPTURE,COVERAGE-PLAN,SCRIPT}.md
+ M youtube/claude-liam-jelly-hop-a9/tools/{make_reel,make_timeline}.py
+?? prompts/a9/README.md
+?? sessions/a9/10-claude-md-tutorial-review-excerpts.excerpt.md
+?? sessions/a9/10-report.txt   (already there)
+?? youtube/claude-liam-jelly-hop-a9/final/
+?? youtube/claude-liam-jelly-hop-a9/tools/whisper_check.py
+```
+
+`git diff --stat`: 11 files, +376 / −90. No mp4, mp3, avi, wav or mov file is tracked, and no media is untracked in the film folder.
+
+## 6. Checklist
+
+- **Updated:**
+  - 5.1, 5.6, 5.7 and 5.8: done, waiting on your viewing;
+  - 5.3: measured on the final master;
+  - 5.10: final render and QC done;
+  - 5.11: records written, for you to commit;
+  - 6.8: the session 10 excerpt added.
+- **Still PENDING:** 5.10 (your viewing), 5.12, 9.8 and 9.9 (upload and access), 9.1–9.7 (the final a9 audit).
+- **SUBMISSION.md:** the film revision, filename and SHA-256 are filled; the URL stays PENDING.
+- **README:** the link stays PENDING, with the filename and SHA-256 added.
+- **Outside this session's scope:** README.md line 378 still says nobody has checked the game in play, which is now out of date. I left it for you to update.

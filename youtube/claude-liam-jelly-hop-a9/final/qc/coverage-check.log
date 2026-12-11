@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "game": "Jelly Hop: Fork From Above (A9, Level 2 reactive forks)",
+  "implemented_features": 10,
+  "planned_features": 0,
+  "evidence_intervals": 14,
+  "captures": {
+    "take-s1": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 5.966667
+    },
+    "take-s2": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 7.8
+    },
+    "take-s3": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 6.116667
+    },
+    "take-s4": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 14.183333
+    },
+    "take-s5": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 5.85
+    },
+    "take-s6": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 11.066667
+    }
+  },
+  "scope": "Structural/media evidence only; visual truth, inventory completeness, native render provenance and final-film QC still require review."
+}

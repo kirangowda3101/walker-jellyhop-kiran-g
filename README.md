@@ -381,4 +381,4 @@ The 14 earlier counted runs are listed in CLAUDE.md, "Test commands". Their coun
 - `teach/TUTORIAL.md` (Kiran's) is not written yet. The exercise headers and this section are the only instructions so far.
 - The L shortcut works only on Level 1's win screen. On Level 2's win screen, every key replays Level 2.
 
-**Film:** PENDING.
+**Film:** link PENDING. File `claude-liam-jelly-hop-a9.mp4` (final render, not in git), SHA-256 `08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c`; record in [youtube/claude-liam-jelly-hop-a9/CAPTURE.md](youtube/claude-liam-jelly-hop-a9/CAPTURE.md), "Session 11: final render".

@@ -1,0 +1,1 @@
+Prompt 09 (`09-claude-md-review-edits.md`) was not run on its own; its CLAUDE.md edits ran inside session 10 (`10-claude-md-tutorial-review-excerpts.md`, Part 1; transcript excerpt `sessions/a9/10-claude-md-tutorial-review-excerpts.excerpt.md`).

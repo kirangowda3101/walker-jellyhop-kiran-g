@@ -1,4 +1,4 @@
-"""Writes the A9 DRAFT film's beat_sheet.json and its paperwork (FACTCHECK.md, SHOTLIST.md, PROMPTS.md) into the reel.
+"""Writes the A9 film's beat_sheet.json and its paperwork (FACTCHECK.md, SHOTLIST.md, PROMPTS.md) into the reel.
 
     A9_REEL=/path/to/reel python3 -I tools/make_reel.py
 
@@ -11,6 +11,14 @@ for a DRAFT cut that waits for Kiran's human observations:
   No words are invented for them.
 - Code on screen is read from git revision 18a5abc (the revision the takes show) by line range, never retyped.
 - Footage, stills and cards are made after Kokoro by tools/make_timeline.py, which also sets every duration.
+
+Session 11 (2026-12-10), the FINAL render: every PENDING (human) slot is filled from the record, and nothing else:
+- B01K, K1B, K3, K4K quote Kiran's "Short answers" (a)-(d) word for word (sessions/a9/A9-HUMAN-RECORD.md); K2 states
+  the tryout's bounded facts (sessions/a9/A9-TRYOUT-AN.md); BVDT carries only the bounded verdict. quoted() stops the
+  build if a quotation is not found verbatim in its record file.
+- T2W (new) typesets the tutorial's first-tick worked example; T4 is typeset from teach/TUTORIAL.md section 8.
+- K5 states "Game source as captured: 18a5abc (unchanged through <HEAD>)", that the narration is an AI voice, and that
+  the repository and film details are linked in the description. No PENDING card or planned silence remains.
 """
 import json
 import os
@@ -25,11 +33,25 @@ if not REEL.is_absolute() or not REEL.is_dir():
 REV = '18a5abc'
 REV_FULL = '18a5abc1eed338cb59aa532826ba8ab68c27a346'
 TITLE = 'Teach a Fork to Think: a State Machine in Godot 4'   # Kiran's decision, 2026-12-10 (the session 07/08 draft used the working title 'Teach one game-AI technique: the reactive fork')
-SLUG = 'claude-liam-jelly-hop-a9-DRAFT-pending-human'
+SLUG = 'claude-liam-jelly-hop-a9'   # session 11: final render (the draft was 'claude-liam-jelly-hop-a9-DRAFT-pending-human')
 TOPIC = 'JELLY HOP · GAME AI'
 PENDING_CARD = "PENDING: narration after Kiran's checks"
 WPS = 2.6
 REC = 'Godot editor reconstruction, not a screenshot'
+
+
+RECORD = REPO / 'sessions/a9/A9-HUMAN-RECORD.md'
+TRYOUT = REPO / 'sessions/a9/A9-TRYOUT-AN.md'
+TUTORIAL = REPO / 'teach/TUTORIAL.md'
+HEAD = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], check=True, capture_output=True,
+                      text=True).stdout.strip()
+
+
+def quoted(path, text):
+    """Stops the build unless `text` appears word for word in the record file (no invented or edited quotations)."""
+    if text not in path.read_text():
+        sys.exit(f'STOPPED: not found verbatim in {path.name}: {text!r}')
+    return text
 
 
 def git_lines(rel, a, z):
@@ -78,6 +100,15 @@ def drawing(bid, act, n, cls, show):
             'shot': {'type': 'MANIM', 'lane': 'manim', 'manim': {'class': cls}, 'show': show}}
 
 
+def qcard(bid, act, n, heading, lines, foot, what, mono=False):
+    """A voiced typeset card (Pillow, drawn by make_timeline.py from shot.card). Session 11."""
+    return {'beat_id': bid, 'act': act, 'narration_text': n, 'estimated_duration_s': est(n),
+            'shot': {'type': 'VIDEO', 'lane': 'card', 'source': 'own', 'treatment': 'none',
+                     'evidence_media': f'media/{bid}.mp4', 'label': foot,
+                     'card': {'heading': heading, 'lines': lines, 'foot': foot, 'mono': mono},
+                     'show': [{'at': '0.0', 'event': what}]}}
+
+
 def pending(bid, act, planned_s, what):
     return {'beat_id': bid, 'act': act, 'narration_text': '', 'audio_policy': 'silence', 'pending_human': True,
             'planned_silence_s': planned_s, 'estimated_duration_s': planned_s,
@@ -124,7 +155,15 @@ def beats():
                       'face': 'serif', 'fontSize': 96, 'lineSpacing': 1.25, 'align': 'center',
                       'seed': 'jelly-hop-a9-2026', 'mistakeRate': 0, 'hesitateWithin': 0,
                       'hesitateBetween': 3, 'charMs': 26, 'jitter': 15}}}})
-    b.append(pending('B01P', 'B01, PENDING (human)', 5.0, 'B01: whether the warning feels fair in play (Kiran\'s playtest)'))
+    qa = quoted(RECORD, 'The warning was clear without debug and allowed enough time to dodge.')
+    b.append(qcard('B01K', 'B01: fairness in play (Kiran\'s playtest, his words)',
+                   f'Does the warning feel fair in play? Only a person can judge that, so Kiran played Level 2 himself. '
+                   f'In his words: "{qa}"',
+                   'In play: Kiran\'s playtest',
+                   [f'"{qa}"', '', '— Kiran, Level 2 gameplay pass (2026-12-10)',
+                    'Human play, not a check. The footage in this film is scripted input.'],
+                   'Kiran\'s words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (a)',
+                   'quote card: Kiran\'s answer (a), verbatim'))
 
     # ---------------- Explain (show-tell drawings)
     b.append(drawing('E1', 'Explain: what a finite state machine is',
@@ -267,13 +306,55 @@ def beats():
     b.append(still('T2', 'Try: the fix', 'Here\'s the fix: Idle to Track inside 220, back to Idle outside it, and in Track a '
                    'counter that adds one inside 125 and resets to zero outside, with Telegraph on the sixth tick.',
                    'still T2-reconstruction.png', lab))
+    tut = TUTORIAL.read_text()
+    for frag in ('#### Worked example: the first tick in the strike band', '| Before your decision code runs, with dx = 125 | Idle | 0 |',
+                 '| After `b.enter(Brain.TRACK)` | Track | 0 |', '| After counting this tick\'s contact | Track | 1 |',
+                 'These are substeps of one tick, not three separate ticks.',
+                 '`b.enter(Brain.TELEGRAPH)` resets the displayed aim to 0, so the display shows Telegraph with aim 0/6.'):
+        quoted(TUTORIAL, frag)
+    b.append(qcard('T2W', 'Try: the first-tick worked example (teach/TUTORIAL.md section 3)',
+                   'The tutorial has a worked example for the trickiest moment: the first tick in the strike band. '
+                   'Everything happens inside one physics tick. Before your code runs, the fork is in Idle with aim zero. '
+                   'It enters Track, and enter resets aim to zero. Then it counts this tick\'s contact, so aim reads one. '
+                   'Enter first, then count. And on the sixth consecutive tick, aim reaches six, and entering Telegraph '
+                   'resets the display to zero.',
+                   'Worked example: the first tick in the strike band',
+                   ['Everything below happens inside one physics tick, in this order:', '',
+                    'Substep in the same tick                       State   Aim',
+                    'Before your decision code runs, with dx = 125  Idle      0',
+                    'After b.enter(Brain.TRACK)                     Track     0',
+                    'After counting this tick\'s contact             Track     1', '',
+                    'These are substeps of one tick, not three separate ticks.',
+                    'On the 6th consecutive strike-band tick, aim reaches 6 and',
+                    'b.enter(Brain.TELEGRAPH) resets the displayed aim to 0 (Telegraph, aim 0/6).'],
+                   'Typeset from teach/TUTORIAL.md §3, worked example — not a screenshot',
+                   'typeset card of the tutorial\'s first-tick worked example', mono=True))
     b.append(still('T3', 'Try: the check passes', 'Run the same command again: eight checks, eight passed, exit code zero.',
                    'still T3-reconstruction.png', lab))
-    b.append(still('T4', 'Try: the challenge (Option A, chosen by Kiran)', 'Then try a challenge with no check of its own: a '
-                   'lost-track timeout. If the fork has tracked for 120 ticks without starting a warning, it gives up, goes '
-                   'back to Idle and rests for 30 ticks before it can track again. Watch it on the state display, then run '
-                   'Exercise 1\'s check again to make sure the rules still hold.',
-                   'typeset card of TUTORIAL-PACKET.md §8 Option A', 'Typeset from sessions/a9/TUTORIAL-PACKET.md §8 — not a screenshot'))
+    for frag in ('## 8. Challenge: a "lost track" timeout', '**Track for 120 ticks** without starting a Telegraph',
+                 'it ignores the jelly for **30 Idle ticks** before it can track again',
+                 '`LOST_TICKS = 120`, `REST_TICKS = 30`', 'your own `ex1_detect/ex1_your_code.gd` (after Exercise 1 passes)',
+                 '`TRACK tick` count up to 119, then, on the next tick, `IDLE tick 0 … cooldown 30`, then TRACK again when `tick` reaches 30',
+                 'the check\'s longest Track lasts 44 ticks before its Telegraph',
+                 'it does not verify the new 120/30 behavior'):
+        quoted(TUTORIAL, frag)
+    b.append(qcard('T4', 'Try: the challenge (Option A, chosen by Kiran; teach/TUTORIAL.md section 8)',
+                   'Then try a challenge with no check of its own: a lost-track timeout. If the fork has tracked for 120 '
+                   'ticks without starting a warning, it gives up, goes back to Idle and rests for 30 ticks before it can '
+                   'track again. On the state display, the Track tick count climbs to 119, and on the next tick it reads '
+                   'Idle, tick zero, cooldown 30. Then run Exercise 1\'s check again: it should still pass, but it doesn\'t '
+                   'test the timeout itself. You judge that by eye.',
+                   'Challenge: a "lost track" timeout (optional)',
+                   ['Goal: if the fork has been in Track for 120 ticks without starting a Telegraph,',
+                    'it gives up: back to Idle, and it ignores the jelly for 30 Idle ticks before it can track again.', '',
+                    'Values: LOST_TICKS = 120 · REST_TICKS = 30   (Option A, chosen by Kiran, 2026-12-09)',
+                    'Edit: your own ex1_detect/ex1_your_code.gd (after Exercise 1 passes)',
+                    'By eye: TRACK tick counts up to 119, then on the next tick IDLE tick 0 … cooldown 30,',
+                    'then TRACK again when tick reaches 30.',
+                    'Rerun check_detection.gd: it still passes (its longest Track lasts 44 ticks),',
+                    'but it does not verify the new 120/30 behavior.'],
+                   'Typeset from teach/TUTORIAL.md §8 — not a screenshot',
+                   'typeset card of the tutorial\'s challenge (section 8), Option A, 120/30'))
 
     # ---------------- Close
     b.append(drawing('K1', 'Close: what the checks prove, and what they don\'t',
@@ -282,37 +363,101 @@ def beats():
                      'prove is whether the warning feels fair, whether it reads well in play, or whether a learner '
                      'understood it. That takes people.', 'K1_ProveJudge',
                      [{'at': '0.0', 'event': 'two columns: "checks prove" and "eyes judge"'}, {'at': 'What they can', 'event': 'the second column fills'}]))
-    b.append(pending('K2', 'K2, PENDING (human)', 20.0, 'K2: what the tryout showed, or that there wasn\'t one'))
-    b.append(pending('K3', 'K3, PENDING (human)', 15.0, 'K3: one next step, chosen by Kiran'))
+    qb = quoted(RECORD, 'The display matched the behavior I observed: tracking appeared in range, warnings preceded '
+                        'attacks, and state/tick counters froze during pause.')
+    b.append(qcard('K1B', 'Close: the debug view against play (Kiran\'s words)',
+                   f'Kiran also compared the debug view with what he saw in play. In his words: "{qb}"',
+                   'The debug view, judged in play',
+                   ['"The display matched the behavior I observed:', 'tracking appeared in range, warnings preceded attacks,',
+                    'and state/tick counters froze during pause."', '', '— Kiran (2026-12-10)'],
+                   'Kiran\'s words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (b)',
+                   'quote card: Kiran\'s answer (b), verbatim'))
+    for path, frag in ((TRYOUT, '| Participant | AN; use initials in the repository and film |'),
+                       (TRYOUT, '| Exercise | Exercise 1: Detect the jelly |'),
+                       (TRYOUT, '| Total attempt duration | Approximately 18 minutes |'),
+                       (TRYOUT, 'Kiran helped locate/open the tutorial and exercise file in the new tryout clone.'),
+                       (RECORD, 'one boundary hint (220 px and `<=`)'),
+                       (TRYOUT, 'CHECK DETECTION (Exercise 1): 8 checks, 8 passed, 0 failed'),
+                       (TRYOUT, '| Format | In person, using Kiran\'s Mac |'),
+                       (TRYOUT, 'The main thing I’m watching is that `enter()` resets the counters.'),
+                       (RECORD, 'Tutorial change made in response: a first-tick worked example in Exercise 1.')):
+        quoted(path, frag)
+    b.append(qcard('K2', 'Close: what the tryout showed (bounded)',
+                   'What did the tryout show? One participant, A.N., worked Exercise 1 in person, from a fresh clone, in '
+                   'about 18 minutes. Kiran helped locate the files and gave one hint about the boundary: 220 pixels, and '
+                   'less-than-or-equal. The check passed, eight checks out of eight. A.N. was unsure about the first aim '
+                   'tick, because the enter function resets the counters, and that led to a worked example in the tutorial. '
+                   'That\'s one person and one exercise, not evidence about all learners. Exercises 2 and 3 haven\'t been '
+                   'tried by a learner.',
+                   'What the tryout showed',
+                   ['One participant, AN (initials, with consent) · Exercise 1 · in person, fresh clone',
+                    'About 18 minutes · help locating the files · one boundary hint (220 px and <=)',
+                    'check_detection: 8 checks, 8 passed, 0 failed · RESULT: PASS',
+                    'AN was unsure about the first aim tick: enter() resets the counters',
+                    '→ the tutorial now has a first-tick worked example (Exercise 1)', '',
+                    'One person, one exercise: not evidence about all learners.',
+                    'Exercises 2 and 3 have not been tried by a learner.'],
+                   'From sessions/a9/A9-TRYOUT-AN.md · evidence/a9-tryout-AN/check_detection_60fps.log',
+                   'card: the tryout\'s bounded facts'))
+    qc = quoted(RECORD, 'Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike '
+                        'pattern would change when the player jumps, while a moving landing spot would change where they aim.')
+    b.append(qcard('K3', 'Close: one next step (future work, Kiran\'s words)',
+                   f'One next step, and it\'s future work, not part of this assignment. In Kiran\'s words: "{qc}"',
+                   'Next step — future work, not part of A9',
+                   ['"Next, I plan to introduce two or three new challenges.', 'A fork with a different pause-and-strike pattern '
+                    'would change when', 'the player jumps, while a moving landing spot would change where they aim."', '',
+                    '— Kiran (confirmed 2026-12-10)'],
+                   'Kiran\'s words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (c)',
+                   'quote card: Kiran\'s next step (c), verbatim, marked future work'))
     b.append(drawing('K4', 'Close: who did what',
                      'Who did what: Kiran decided the design, the committed warning, the strike band and the Level 2 route. '
                      'He wrote the learner, the objectives, the exercise plan and the failure messages, and reviewed every '
                      'draft. Claude Code wrote the fork\'s code, the tests, the teaching projects and these drafts.',
                      'K4_HumanAI', [{'at': '0.0', 'event': 'two crates, "Kiran" and "Claude Code"'}, {'at': 'Claude Code wrote', 'event': 'the second crate fills'}]))
-    b.append(pending('K4P', 'K4, PENDING (human)', 8.0, 'K4: Kiran\'s own words on the human/AI split'))
-    b.append(still('K5', 'Close: the revision shown', 'Everything you saw is the game at revision one-eight-a-five-a-b-c, '
-                   'with the source fingerprint shown on screen.', 'revision slate',
+    qd = quoted(RECORD, 'I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone '
+                        'walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, '
+                        'teaching projects, and film tooling. Documentation drafts also received assistance and were '
+                        'reviewed by me.')
+    b.append(qcard('K4K', 'Close: who did what, in Kiran\'s own words',
+                   f'And in Kiran\'s own words: "{qd}"',
+                   'Who did what — in Kiran\'s words',
+                   ['"I reviewed and approved design decisions, performed gameplay checks,',
+                    'and ran the fresh-clone walkthrough with implementation assistance.',
+                    'Claude Code built the implementation, tests, benchmark, teaching projects,',
+                    'and film tooling. Documentation drafts also received assistance',
+                    'and were reviewed by me."', '', '— Kiran (2026-12-10)'],
+                   'Kiran\'s words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (d)',
+                   'quote card: Kiran\'s answer (d), verbatim'))
+    digits = dict(zip('0123456789', ('zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine')))
+    def spoken(sha):   # comma-separated: Kokoro reads a hyphenated 'a' as the article (/ɐ/); a lone 'A' is the letter
+        return ', '.join(digits.get(ch, ch.upper()) for ch in sha)
+    b.append(still('K5', 'Close: the revision shown, the AI voice, the description',
+                   f'Everything you saw is the game source as captured at revision {spoken(REV)}. It\'s unchanged '
+                   f'through {spoken(HEAD)}, the latest commit when this film was rendered, and the source fingerprint is on '
+                   'screen. The repository and this film\'s details are linked in the description. And the narration '
+                   'you\'ve been hearing is an AI voice, made with Kokoro text to speech.', 'revision slate',
                    'Revision slate · capture/take-run.txt'))
 
     # ---------------- Verdict → Your Turn → outro
-    n = ('Let\'s recap with Claude. Working, by the checks and in scripted runs: detection, the six-tick aim, the committed '
-         '72-tick warning, the strike and the cooldown, the respawn hold, pause, and Level 1 unchanged.')
-    b.append({'beat_id': 'BVDT', 'act': 'verdict (draft; human part PENDING)', 'narration_text': n, 'lead_silence_s': 0.5,
-              'pending_silence_s': 8.0, 'estimated_duration_s': est(n, 0.5) + 8.0,
+    n = ('Let\'s recap with Claude. The checks prove the rules hold in the scenarios they test: detection, the six-tick '
+         'aim, the committed 72-tick warning, the strike and the cooldown, the respawn hold, pause, and Level 1 unchanged. '
+         'Kiran\'s own play found the warning readable and dodgeable. And one learner passed Exercise 1. That\'s the '
+         'verdict, and it claims nothing beyond that.')
+    b.append({'beat_id': 'BVDT', 'act': 'verdict (bounded: checks, Kiran\'s play, one learner)', 'narration_text': n,
+              'lead_silence_s': 0.5, 'estimated_duration_s': est(n, 0.5),
               'shot': {'type': 'REMOTION', 'lane': 'bookend', 'show': [
                   {'at': '0.05', 'event': "artifact page 'Jelly Hop — reactive forks at 18a5abc'"},
-                  {'at': '0.1', 'event': 'lines land; the last line is the visible PENDING card'}],
+                  {'at': '0.1', 'event': 'lines land: checks, Kiran\'s play, one learner, the limits, the source'}],
                   'remotion': {'pattern': 'ClaudeVerdictArtifact', 'props': {
-                      'artifactTitle': 'Verdict (draft)', 'artifactHeading': f'Jelly Hop — reactive forks at {REV}',
+                      'artifactTitle': 'Verdict', 'artifactHeading': f'Jelly Hop — reactive forks at {REV}',
                       'brandLabel': '@NikBearBrown',
                       'artifactLines': [
-                          'WORKING (checks + scripted runs) — detection · 6-tick aim · committed 72-tick Telegraph · strike · cooldown',
-                          'ALSO WORKING — respawn hold (R7) · pause freezes (R8) · Level 1 unchanged (R9) · harmless_in (R10)',
-                          'TESTS — R1–R11 and RR pass at 60, 30 and 144 fps · exercise checks: starter FAIL, solution PASS',
-                          'COST — 0.0074–0.0102 ms per fork per tick, 8 forks, Apple M4, headless (budget 0.02)',
-                          'NOT YET JUDGED — fairness and readability in play · the tryout',
-                          f'{PENDING_CARD} — playtest and tryout results, final verdict',
-                          f'SOURCE — revision {REV} · Godot 4.7.2 · Compatibility renderer']}}}})
+                          'CHECKS — the rules hold in the tested scenarios (R1–R11 at 60 fps, RR at 30 and 144 fps)',
+                          'RULES TESTED — detection · 6-tick aim · committed 72-tick Telegraph · strike · cooldown · respawn hold · pause · Level 1 unchanged',
+                          'KIRAN\'S PLAY — the warning was readable and dodgeable',
+                          'ONE LEARNER — AN passed Exercise 1 (8 of 8 checks), with one hint',
+                          'NOT CLAIMED — fairness for every player · learning for all learners · Exercises 2 and 3 with a learner',
+                          f'SOURCE — game source as captured {REV} (unchanged through {HEAD}) · Godot 4.7.2 · Compatibility']}}}})
     prompt = ("I'm learning game A.I. in Godot. I have a fork that moves through Idle, Track, Telegraph, Stab and Retract, "
               "counting physics ticks. Before I change anything, help me predict: if I change the aim count from 6 to 3 "
               "consecutive ticks, (1) on which tick of my check's route will the Telegraph now start, (2) which assertion "
@@ -341,9 +486,9 @@ def beats():
     return b
 
 
-SEGMENTS = {'opening': ['B00', 'B01', 'B01P'], 'explain': ['E1', 'E2', 'E3', 'E4'],
+SEGMENTS = {'opening': ['B00', 'B01', 'B01K'], 'explain': ['E1', 'E2', 'E3', 'E4'],
             'show': ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'C1', 'C1R', 'C2', 'C2R', 'C3', 'C3R', 'C4', 'C4R', 'C5', 'C6'],
-            'try': ['T1', 'T2', 'T3', 'T4'], 'close': ['K1', 'K2', 'K3', 'K4', 'K4P', 'K5'],
+            'try': ['T1', 'T2', 'T2W', 'T3', 'T4'], 'close': ['K1', 'K1B', 'K2', 'K3', 'K4', 'K4K', 'K5'],
             'closing block': ['BVDT', 'BHTF', 'BOUT']}
 
 
@@ -351,6 +496,7 @@ def paperwork(sheet):
     rows = [
         ('B00', 'The ask is an illustrative reconstruction, not a transcript', 'EXEMPT', 'labelled on screen and in narration', ''),
         ('B01', 'Level 2: six plates, four forks; Level 1 keeps its fixed rhythm', 'PASS', 'godot/game/level2.tscn; take-s4 check "4 reactive forks"; R9 test 12/0', ''),
+        ('B01K', 'Kiran (a), quoted: "The warning was clear without debug and allowed enough time to dodge."', 'PASS', 'sessions/a9/A9-HUMAN-RECORD.md, Short answers (a); gameplay pass 1 (verbatim, checked by quoted())', ''),
         ('E2', 'Orkin (GDC 2006): nearly every game with AI uses some form of FSM; F.E.A.R.\'s FSM has three states, with A* planning', 'PASS', 'sources.md §1 (pp. 1–2, verbatim)', ''),
         ('E3', 'The committed telegraph is our design choice', 'PASS', 'CHANGE-BRIEF.md §1 (Kiran\'s decision)', ''),
         ('E4', 'Learner and objectives are Kiran\'s', 'PASS', 'CHANGE-BRIEF.md §2, §3, Authorship', ''),
@@ -363,18 +509,25 @@ def paperwork(sheet):
         ('C1–C5', 'Code excerpts are fork.gd lines at 18a5abc', 'PASS', 'read by line range with git show', ''),
         ('C6', 'Telegraph 72 physics ticks at 30 and 144 fps', 'PASS', 'logs/godot_test_a9_rates_{30,144}fps.log:176–178', ''),
         ('T1–T3', 'starter 4/4 exit 1 → fixed 8/0 exit 0', 'PASS', 'capture/try-transcript.txt (real run, session 06)', ''),
-        ('T4', 'Option A, LOST_TICKS 120, REST_TICKS 30, still passes check_detection', 'PASS', 'logs/a9-ext-lost120_check_detection_60fps.log (8/0)', ''),
+        ('T2W', 'First-tick worked example: Idle 0 → enter Track 0 → count 1, one tick; 6th tick → Telegraph, aim shown 0', 'PASS', 'teach/TUTORIAL.md §3, "Worked example" (fragments checked verbatim)', ''),
+        ('T4', 'Option A, 120/30; TRACK tick to 119, then IDLE tick 0, cooldown 30; check still passes but does not test the timeout', 'PASS', 'teach/TUTORIAL.md §8 (fragments checked verbatim); logs/a9-ext-lost120_check_detection_60fps.log (8/0)', ''),
         ('K1', 'about a hundredth of a millisecond per fork per tick, one machine', 'PASS', 'TEST-REPORT.md A9 CPU cost (0.0074–0.0102 ms)', ''),
-        ('K4', 'Who did what', 'PASS', 'CHANGE-BRIEF.md Authorship; SOURCES.md', 'Kiran\'s own words PENDING (K4P)'),
-        ('K5', 'Revision 18a5abc, build_id 3a4dc17f…d4a3', 'PASS', 'capture/take-run.txt', ''),
-        ('B01P, K2, K3, K4P, BVDT', 'PENDING (human) lines', 'EXEMPT', 'not voiced; visible PENDING card and planned silence', 'Kiran writes them'),
+        ('K1B', 'Kiran (b), quoted: the display matched the behaviour he observed', 'PASS', 'sessions/a9/A9-HUMAN-RECORD.md, Short answers (b) (verbatim)', ''),
+        ('K2', 'One participant (AN), Exercise 1, in person, fresh clone, ~18 min, help locating files, one boundary hint, 8/8; first-tick uncertainty → worked example; one person, one exercise; Ex 2–3 not tried', 'PASS', 'sessions/a9/A9-TRYOUT-AN.md; A9-HUMAN-RECORD.md section 7; evidence/a9-tryout-AN/check_detection_60fps.log', ''),
+        ('K3', 'Kiran (c), quoted; future work, not part of A9', 'PASS', 'sessions/a9/A9-HUMAN-RECORD.md, Short answers (c) (verbatim; confirmed 2026-12-10)', ''),
+        ('K4', 'Who did what', 'PASS', 'CHANGE-BRIEF.md Authorship; SOURCES.md', ''),
+        ('K4K', 'Kiran (d), quoted', 'PASS', 'sessions/a9/A9-HUMAN-RECORD.md, Short answers (d) (verbatim)', ''),
+        ('K5', f'Game source as captured 18a5abc, unchanged through {HEAD}; build_id 3a4dc17f…d4a3; narration is an AI voice (Kokoro)', 'PASS', f'capture/take-run.txt; git diff --stat 18a5abc {HEAD} -- godot/game godot/features godot/project.godot godot/ui (empty, checked by make_timeline.py)', ''),
+        ('K5', 'The repository and this film\'s details are linked in the description', 'EXEMPT', 'neutral pointer; no access claim is made', 'link checks are 5.12 / 9.9 (Kiran)'),
+        ('BVDT', 'Checks: rules hold in tested scenarios; Kiran\'s play: readable, dodgeable; one learner passed Exercise 1', 'PASS', 'TEST-REPORT.md A9; A9-HUMAN-RECORD.md (gameplay passes 1–2, Short answers (a)); A9-TRYOUT-AN.md', ''),
     ]
-    fc = ['# FACTCHECK — A9 film, DRAFT cut (pending human lines)', '',
-          'Claude Code, session 07 (2026-12-10). Every claim in the voiced narration, with its source in the repository.', '',
+    fc = ['# FACTCHECK — A9 film, final render', '',
+          'Claude Code, session 07 (2026-12-10); session 11 (2026-12-10) filled the human lines from the record. Every '
+          'claim in the voiced narration, with its source in the repository.', '',
           '| # | Beat | Claim | Verdict | Source | Fix |', '|---|---|---|---|---|---|']
     fc += [f'| {i} | {a} | {c} | {v} | {s} | {f} |' for i, (a, c, v, s, f) in enumerate(rows, 1)]
     (REEL / 'FACTCHECK.md').write_text('\n'.join(fc) + '\n')
-    sl = ['# SHOTLIST — A9 film, DRAFT cut', '', 'Typed work order (Claude Code, session 07). Every slot is filled by the '
+    sl = ['# SHOTLIST — A9 film, final render', '', 'Typed work order (Claude Code, sessions 07 and 11). Every slot is filled by the '
           'pipeline from committed evidence or the session 06 takes; nothing is generated.', '',
           '| Beat | Type | Slot | What | Why a card |', '|---|---|---|---|---|']
     for x in sheet['beats']:
@@ -383,12 +536,14 @@ def paperwork(sheet):
         why = ''
         if x.get('pending_human'):
             why = 'PENDING (human) placeholder: a visible notice, not content'
-        elif x['beat_id'] in ('T4', 'K5'):
-            why = 'the idea is a text artefact (the packet\'s spec / the revision); typeset, labelled'
+        elif x['beat_id'] in ('T4', 'T2W', 'K5'):
+            why = 'the idea is a text artefact (the tutorial\'s text / the revision); typeset, labelled'
+        elif x['shot'].get('card'):
+            why = 'a human\'s recorded words or facts; typeset, sourced in the footer'
         sl.append(f"| {x['beat_id']} | {kind} | media or manim/{x['beat_id']}.mp4 | "
                   f"{'; '.join(e['event'] for e in sh.get('show', []))} | {why} |")
     (REEL / 'SHOTLIST.md').write_text('\n'.join(sl) + '\n')
-    (REEL / 'PROMPTS.md').write_text('# PROMPTS — A9 film, DRAFT cut\n\nNo generation prompts. Every picture is a '
+    (REEL / 'PROMPTS.md').write_text('# PROMPTS — A9 film, final render\n\nNo generation prompts. Every picture is a '
                                      'Godot capture, a Manim drawing (scenes.py), a Remotion house component, or a '
                                      'Pillow card drawn from committed text.\n')
 
@@ -402,7 +557,9 @@ def main():
         'aspect_ratio': '16:9', 'fps': 30, 'fit': 'crop', 'skill': 'godot-waikthrough', 'modifier': 'walker',
         'explain_skill': 'show-tell', 'closing_skill': 'your-turn',
         'game': 'walker-jellyhop-kiran-g', 'game_revision': REV_FULL,
-        'draft': 'DRAFT — pending human observations (B01P, K2, K3, K4P, BVDT); not final, not for upload',
+        'final_candidate': 'FINAL render (session 11): every human line filled from the record; Kiran still watches it '
+                           'before upload (checklist 5.10)',
+        'game_source_as_captured': f'{REV} (unchanged through {HEAD})',
         'capture_method': 'six scripted-input Movie Maker takes (session 06, CAPTURE.md) from a git-archive copy of '
                           f'{REV}; real game, not human play',
         'approvals': {}},
@@ -410,6 +567,10 @@ def main():
     ids = [x['beat_id'] for x in sheet['beats']]
     if sorted(ids) != sorted(sum(SEGMENTS.values(), [])) or len(set(ids)) != len(ids):
         sys.exit('STOPPED: segments do not cover the beats exactly once')
+    left = [x['beat_id'] for x in sheet['beats'] if x.get('pending_human') or not x.get('narration_text')
+            or 'PENDING' in json.dumps(x)]
+    if left:   # session 11: the final render carries no PENDING card, silence slot or unvoiced beat
+        sys.exit(f'STOPPED: PENDING or unvoiced beats remain: {left}')
     (REEL / 'beat_sheet.json').write_text(json.dumps(sheet, indent=1, ensure_ascii=False) + '\n')
     paperwork(sheet)
     print(f"beats {len(ids)} · voiced {sum(1 for x in sheet['beats'] if x['narration_text'])} · "

@@ -1,0 +1,154 @@
+{
+  "subtype": "success",
+  "is_error": false,
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018evwXAMM8HjMw4ggFzsT9e",
+      "tool_input": {
+        "command": "mkdir -p /tmp/a9s09/mm && cd /tmp/a9s09/mm && npm init -y >/dev/null && npm install --silent mermaid@11 jsdom 2>&1 | tail -5; ls node_modules | grep -c . ; node -e \"console.log(require('./node_modules/mermaid/package.json').version)\"",
+        "timeout": 300000,
+        "description": "Install mermaid and jsdom into a temp folder"
+      }
+    }
+  ]
+}
+All five parts are done and nothing is committed. All 8 tutorial commands ran exactly as the tutorial says, and the review found 2 small factual errors in TUTORIAL.md. I touched two reel files the prompt didn't name and left two draft records unchanged; details in section 4.
+
+## 1. CLAUDE.md (Part 1)
+
+```diff
+@@ -4,6 +4,8 @@
+ ## Project context
+ 
++Historical (A7). For A9, the committed CHANGE-BRIEF.md and its dated revisions govern the current scope.
++
+@@ -67,8 +69,10 @@
+ ## Project context (A9)
+ 
++For A9, CHANGE-BRIEF.md (with Revisions 1 and 2) governs scope; older sections are historical.
++
+ - **Physics:** …
+-- **Wrapper (A9 handout version, replaced by Kiran):** `GODOT_PROJECT=<dir> ./scripts/run-test.sh <test>.gd <fps|realtime> [timeout]`. The project path …
++- **Wrapper (A9 handout version, replaced by Kiran):** arguments are the test file, the rate (an fps number or `realtime`) and an optional timeout in seconds; the environment variable `GODOT_PROJECT` picks the project, for example `GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_detection.gd 60`. The project path …
+@@ -83,13 +87,16 @@
+-  ./scripts/run-test.sh test_a9_rates.gd 30       # RR, also at 144 (godot/tests/test_a9_rates.gd)
++  ./scripts/run-test.sh test_a9_rates.gd 30       # RR at 30 fps (godot/tests/test_a9_rates.gd)
++  ./scripts/run-test.sh test_a9_rates.gd 144      # RR at 144 fps (godot/tests/test_a9_rates.gd)
+@@
+-  ./scripts/run-test.sh cost_ai.gd 60 300   # godot/tests/cost_ai.gd; fixture godot/tests/cost_ai_fixture.gd
+-  cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run<N>.log   # N = 1, 2, 3
++  # godot/tests/cost_ai.gd; fixture godot/tests/cost_ai_fixture.gd
++  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run1.log
++  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run2.log
++  ./scripts/run-test.sh cost_ai.gd 60 300 && cp logs/godot_cost_ai_60fps.log logs/godot_cost_ai_60fps_run3.log
+@@ -107,6 +114,7 @@ (Ownership (A9))
++- **Protections (CHANGE-BRIEF.md §4.4):** existing player behaviour (movement, collision, input handling and existing input actions), the A5 shaders, the A6 effects and the A7 animation stay unchanged; their source files are not edited. The only input additions are `toggle_ai_debug` (F3) and the L key on Level 1's win screen (Revision 1). Every earlier test stays unchanged: earlier tests are never edited, weakened or deleted, and every earlier suite keeps its baseline counts (R9).
+```
+
+The same "Historical (A7). …" line was also added at the start of `## Ownership`, `## One authority`, `## Godot 4 names`, `## Out of scope` and `## Unconfirmed`. In total: 22 insertions, 4 deletions.
+
+- **Paths:** all 45 paths named in the A9 section exist.
+- **Verification run 1:** `./scripts/run-test.sh test_a9_rates.gd 144` exited 0, printing `A9 RATES: 5 checks / 0 failures`.
+- **Verification run 2:** `GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_detection.gd 60` exited 1, printing `CHECK DETECTION (Exercise 1): 8 checks, 4 passed, 4 failed`. All four failures are assertions, with no script errors.
+- **Placeholders left:**
+  - The log-name patterns (`logs/<project>_<test>_<rate>.log`, `logs/godot_test_a9_<rule>_<rate>fps.log`, `evidence/cost-ai-<unix time>.json`) and the folder pattern `teach/<project>/tests/`. These are file-name descriptions, not commands, so I left them.
+  - The R9 line mentions "every earlier suite at its pinned rate" without listing the suites, so there was no pattern to expand.
+  - The file heading still reads "Assignment 7". The prompt asked me not to rewrite older content, so I left it.
+  - The A7 section's own `<test>.gd` placeholders stay, since that section is now marked historical.
+
+## 2. Tutorial review (`sessions/a9/TUTORIAL-REVIEW.md`; TUTORIAL.md not edited, hash unchanged)
+
+**Command runs:**
+
+| Command | Exit | Summary line |
+|---|---|---|
+| Import, starter | 0 | — |
+| Import, solution | 0 | — |
+| Starter `check_detection` | 1 | 8 checks, 4 passed, 4 failed |
+| Starter `check_telegraph` | 1 | 6 checks, 4 passed, 2 failed |
+| Starter `check_recovery` | 1 | 7 checks, 2 passed, 5 failed |
+| Solution `check_detection` | 0 | 8/0, `RESULT: PASS` |
+| Solution `check_telegraph` | 0 | 6/0, `RESULT: PASS` |
+| Solution `check_recovery` | 0 | 7/0, `RESULT: PASS` |
+
+No error patterns appeared, and the rewritten logs are byte-identical to the committed ones.
+
+**Issues found:**
+
+| Line(s) | Current text (short) | Issue | Proposed correction | Type |
+|---|---|---|---|---|
+| 144 | "lands on the same tick as Exercise 1's rule" | Only true if the jelly walks straight in and stays (the rig's own header, `ex2_fork.gd:9–10`) | Add "when the jelly walks straight in and stays" | factual error |
+| 238 | "`TRACK tick` count to 120, then `IDLE tick 0`" | By the tutorial's own tick-0 rule the display shows 0–119. The 40-tick log confirms it never shows "40". | "count up to 119, then `IDLE tick 0 …` on the next tick" | factual error |
+| 73, 249 | F5 / F6 / F3 | I believe macOS defaults are Cmd+B and Cmd+R, but I couldn't confirm that on this machine | Kiran checks the editor's shortcut settings, then add a macOS note if needed | unclear-optional (to confirm) |
+| 150 | "the fork stays down" | In Exercise 2 the Stab is drawn halfway down (`fork_base.gd:72`) | "stays in Stab (drawn halfway down until Exercise 3)" | unclear-optional |
+| 81 | "in Exercise 3 the Stab shows DOWN or HOLD" | The starter stub shows `STAB` until `stab_part()` is written | Add "once `stab_part()` works" | unclear-optional |
+| 249 | "…aim, cooldown…" | In the game, `cooldown` counts down; in the exercises it shows the fixed length 48 | Add a note on the difference | unclear-optional |
+| 92–93 | No blank line before "A passing check…" | The paragraph renders inside the bullet above it | Insert a blank line | unclear-optional |
+| 216 | "failures that really happened" | C1–C3 in DEBUGGING.md are mistakes introduced on purpose | Optional note saying so | unclear-optional |
+
+- **Counts:** 75 items checked, 57 of them needing no change. Issues: factual error 2, broken command 0, broken link 0, unsourced claim 0, unclear-optional 6.
+- **Commercial-game claims:** none in the tutorial. The committed warning is labelled "our design choice".
+- **Mermaid diagram:** I checked it by hand against the `stateDiagram-v2` grammar and with a line-by-line pattern script; all 7 transitions are fine and match the rules. It has **not** been parsed by Mermaid itself: there's no Mermaid parser on this machine, and installing one with npm into `/tmp` was refused by the permission check. A GitHub preview would settle it.
+
+## 3. Excerpts
+
+| Excerpt | Size | Source | Source SHA-256 | Scan |
+|---|---|---|---|---|
+| `07-film-assembly-presubmission.excerpt.md` | 31,658 bytes | 4,333,405 bytes, 758 lines | `de4a58f4eed3c76570db459a4158b35802bb81b1a7682a5a64c5c75110841158` | 6 hits, all session 07's own credential-search commands; 0 redactions |
+| `08-resume-render-and-checks.excerpt.md` | 25,021 bytes | 2,357,480 bytes, 505 lines | `4e0bcd52789c0657160a49a824c0ba59abf4befb70f275d1a55d5aa07ac316d1` | 3 hits (its own grep, its description, the word "task-notification"); 0 redactions |
+
+The 08 label now says it resumed session 07; both transcripts have the same `session_id`. Both raw `.jsonl` files are in `.gitignore`.
+
+## 4. Where the title changed
+
+- `SCRIPT.md`: heading, the title line (PENDING marker removed), the BOUT narration line, and the two PENDING notes.
+- `BEAT-SHEET.md`: heading.
+- `tools/make_reel.py`: the `TITLE` constant, so the final render uses the new title. This file and CAPTURE.md are outside the prompt's list, so please check them.
+- `CAPTURE.md`: a dated session 10 note added after the session 07 record, which is kept as it was.
+- `SUBMISSION.md`: the title added to the film-filename note.
+- `SOURCES.md`: the one A9 authorship line, as given.
+
+I deliberately did **not** change `draft/beat_sheet.json` or `draft/SHOTLIST.md`. They record the rendered draft, which still shows and voices the old working title, so editing them would make them wrong about that render. They will be regenerated at the final render. Say if you want them changed anyway.
+
+## 5. Git state
+
+`git status --short` (old evidence, a6 and earlier film files excluded):
+
+```
+ M .gitignore
+ M A9-CHECKLIST.md
+ M CLAUDE.md
+ M SOURCES.md
+ M SUBMISSION.md
+ M youtube/claude-liam-jelly-hop-a9/BEAT-SHEET.md
+ M youtube/claude-liam-jelly-hop-a9/CAPTURE.md
+ M youtube/claude-liam-jelly-hop-a9/SCRIPT.md
+ M youtube/claude-liam-jelly-hop-a9/tools/make_reel.py
+?? godot/tests/test_a7_pins.gd.uid   (there before this session)
+?? sessions/a9/07-film-assembly-presubmission.excerpt.md
+?? sessions/a9/08-resume-render-and-checks.excerpt.md
+?? sessions/a9/10-claude-md-tutorial-review-excerpts.jsonl
+?? sessions/a9/TUTORIAL-REVIEW.md
+```
+
+`git diff --stat`: 9 files changed, 45 insertions, 22 deletions. Of those, CLAUDE.md is +22/−4 and the checklist +10/−10.
+
+## 6. Checklist and blockers
+
+**Rows changed:**
+- **2.19:** written by Kiran (`53db059`); technical review done; corrections pending Kiran.
+- **2.6:** review edits applied; the separate commit is pending.
+- **6.8:** the 07 and 08 excerpts.
+- **5.8:** title confirmed.
+- **5.10:** draft cut done (path, SHA-256 re-hashed and unchanged, 9:17.6); final render pending the human lines.
+- **6.3** and **8.1**, plus the "Last updated" line and legend.
+- **9.4:** only its outdated "TUTORIAL.md does not exist" note was corrected; it stays PENDING.
+
+Rows 9.1–9.5 still say "rehearsed on `9b56227`; final audit pending". Every human row stays PENDING.
+
+**Blockers:** none. Two things to note:
+- The draft film still shows and voices the old title, so the closing title card and its narration need re-making in the final render.
+- This session's own transcript, `sessions/a9/10-…jsonl`, is untracked and not yet ignored or excerpted.
+
+Stopped before committing.

@@ -1,0 +1,2213 @@
+{
+  "metadata": {
+    "title": "Teach a Fork to Think: a State Machine in Godot 4",
+    "slug": "claude-liam-jelly-hop-a9",
+    "topic": "JELLY HOP · GAME AI",
+    "register": "Teardown",
+    "audience": "Claude",
+    "brand": "claude-liam",
+    "channel": "claude-liam",
+    "persona": "Liam (in for Bear)",
+    "voice": "am_onyx",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "greeting": "Hallo, Liam",
+    "folderLabel": "@NikBearBrown",
+    "in_for_bear": true,
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "fit": "crop",
+    "skill": "godot-waikthrough",
+    "modifier": "walker",
+    "explain_skill": "show-tell",
+    "closing_skill": "your-turn",
+    "game": "walker-jellyhop-kiran-g",
+    "game_revision": "18a5abc1eed338cb59aa532826ba8ab68c27a346",
+    "final_candidate": "FINAL render (session 11): every human line filled from the record; Kiran still watches it before upload (checklist 5.10)",
+    "game_source_as_captured": "18a5abc (unchanged through 83b9bab)",
+    "capture_method": "six scripted-input Movie Maker takes (session 06, CAPTURE.md) from a git-archive copy of 18a5abc; real game, not human play",
+    "approvals": {},
+    "build": {
+      "at": "2026-12-10T21:03:37",
+      "cut": "master",
+      "filled": 38,
+      "of": 38,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "Walker opening (illustrative reconstruction)",
+      "narration_text": "Hallo. This is Liam, in for Bear. Here's the kind of request this project started from: \"Please use Walker to convert my game design document about a jelly hopping across plates, where forks watch the jelly and always give a fixed warning before they strike, into a playable Godot level.\" That prompt is a reconstruction for this film, not a transcript.",
+      "estimated_duration_s": 25.1,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "ask",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "composer, greeting 'Hallo, Liam'"
+          },
+          {
+            "at": "0.2",
+            "event": "the Walker prompt types itself"
+          },
+          {
+            "at": "0.75",
+            "event": "output lines; the first labels the prompt an illustrative reconstruction"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hallo, Liam",
+            "topic": "JELLY HOP · GAME AI",
+            "segment": "Teach a Fork to Think: a State Machine in Godot 4",
+            "command": "Please use Walker to convert my game design document about a jelly hopping across plates, where forks watch the jelly and always give a fixed warning before they strike, into a playable Godot level.",
+            "runningText": "reading CHANGE-BRIEF.md…",
+            "output": [
+              "Illustrative reconstruction of the ask, worded from CHANGE-BRIEF.md §1 (A9). Not a saved transcript.",
+              "Built: REACTIVE forks in Level 2 · rule tests R1–R11, RR · teach/starter and teach/solution",
+              "Shown at revision 18a5abc · Godot 4.7.2 · Compatibility renderer"
+            ],
+            "folderLabel": "@NikBearBrown",
+            "durationSeconds": 19.966666666666665
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T01:49:31.094030+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 19.966666666666665,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 19.966666666666665,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 18.347,
+        "trailing_silence": 1.22
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "what was built (hesitant writer)",
+      "narration_text": "What got built is Level 2 of Jelly Hop: six plates and four forks. Each fork watches the jelly, warns, then strikes. Not smart forks: forks that follow a few rules you can read. Level 1 still has its old fixed rhythm. Every rule is checked by automated tests.",
+      "lead_silence_s": 0.8,
+      "estimated_duration_s": 20.8,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "BrutalistHesitantWriter types its lines token by token, so mid-beat frames are mostly cream by design."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": "0.1",
+            "event": "'Level 2: four forks.' types out"
+          },
+          {
+            "at": "0.4",
+            "event": "'They watch, warn, then strike.' types out"
+          },
+          {
+            "at": "0.7",
+            "event": "'They are smart forks' — corrected to 'forks that follow rules'"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Level 2: four forks.\nThey watch, warn, then strike.\nThey are smart forks",
+            "triggerWords": "smart forks",
+            "replacementWords": "forks that follow rules",
+            "face": "serif",
+            "fontSize": 96,
+            "lineSpacing": 1.25,
+            "align": "center",
+            "seed": "jelly-hop-a9-2026",
+            "mistakeRate": 0,
+            "hesitateWithin": 0,
+            "hesitateBetween": 3,
+            "charMs": 26,
+            "jitter": 15,
+            "durationSeconds": 16.466666666666665
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 16.466666666666665,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 16.466666666666665,
+      "narration_window_s": {
+        "lead_silence": 0.8,
+        "voice": 15.04,
+        "trailing_silence": 0.627
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "B01K",
+      "act": "B01: fairness in play (Kiran's playtest, his words)",
+      "narration_text": "Does the warning feel fair in play? Only a person can judge that, so Kiran played Level 2 himself. In his words: \"The warning was clear without debug and allowed enough time to dodge.\"",
+      "estimated_duration_s": 14.7,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/B01K.mp4",
+        "label": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (a)",
+        "card": {
+          "heading": "In play: Kiran's playtest",
+          "lines": [
+            "\"The warning was clear without debug and allowed enough time to dodge.\"",
+            "",
+            "— Kiran, Level 2 gameplay pass (2026-12-10)",
+            "Human play, not a check. The footage in this film is scripted input."
+          ],
+          "foot": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (a)",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "quote card: Kiran's answer (a), verbatim"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 11.8,
+      "audio_file": "mp3/beat-B01K.mp3",
+      "render_duration_s": 11.8,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 10.176,
+        "trailing_silence": 1.224
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01K.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "E1",
+      "act": "Explain: what a finite state machine is",
+      "narration_text": "The technique is a finite state machine. The fork is always in exactly one state: Idle, Track, Telegraph, Stab or Retract. It's in one state at a time, and simple rules say when to switch. Every physics tick, the fork senses where the jelly is, decides whether a rule fires, and acts: it moves its tines and draws its shadow.",
+      "estimated_duration_s": 24.7,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "E1_StateLoop"
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "five kraft states, arrows draw"
+          },
+          {
+            "at": "one state at a time",
+            "event": "a terracotta dot steps state to state"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 19.266666666666666,
+      "audio_file": "mp3/beat-E1.mp3",
+      "render_duration_s": 19.266666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 17.664,
+        "trailing_silence": 1.203
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/E1.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "E2",
+      "act": "Explain: why games use it (Orkin, GDC 2006)",
+      "narration_text": "Why this technique? Because games really use it. Jeff Orkin, who built the A.I. of F.E.A.R., said at the Game Developers Conference in 2006 that nearly every game with any A.I. at all uses some form of a state machine. F.E.A.R.'s soldiers had only three states, with a planner on top choosing what to do. Ours is the small end of the same idea, and it has no planner.",
+      "estimated_duration_s": 28.1,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "E2_FearFSM"
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "three dark state blocks, caption \"per Orkin, GDC 2006\""
+          },
+          {
+            "at": "planner",
+            "event": "planner page lands above"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 21.533333333333335,
+      "audio_file": "mp3/beat-E2.mp3",
+      "render_duration_s": 21.533333333333335,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 19.925,
+        "trailing_silence": 1.208
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/E2.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "E3",
+      "act": "Explain: the committed telegraph (our design choice)",
+      "narration_text": "One rule here is our own design choice, not something we took from another game: once the warning starts, the attack is committed. Seventy-two ticks, 1.2 seconds, whatever the jelly does. It can leave, come back or splat, and the strike still lands on tick seventy-two. The warning is a promise.",
+      "estimated_duration_s": 21.2,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "E3_Committed"
+        },
+        "show": [
+          {
+            "at": "leaves",
+            "event": "the 72-tick bar fills while the jelly leaves; the fork strikes the empty plate"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 17.366666666666667,
+      "audio_file": "mp3/beat-E3.mp3",
+      "render_duration_s": 17.366666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 15.744,
+        "trailing_silence": 1.223
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/E3.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "E4",
+      "act": "Explain: the learner and the objectives",
+      "narration_text": "The tutorial is for someone who can make things move in Godot but has never built an NPC state machine. Kiran wrote its objectives. There are three exercises, each with its own check: detect the jelly, commit the attack, recover before attacking again. A fourth objective, explaining a decision with the debug view, needs a person, not a check.",
+      "estimated_duration_s": 24.3,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "E4_Exercises"
+        },
+        "show": [
+          {
+            "at": "check",
+            "event": "a check draws over each crate"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 19.733333333333334,
+      "audio_file": "mp3/beat-E4.mp3",
+      "render_duration_s": 19.733333333333334,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 18.112,
+        "trailing_silence": 1.221
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/E4.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S1",
+      "act": "Show: single reactive fork (scripted input)",
+      "narration_text": "This is the real game, driven by a script, with the debug view on. The blue band is detection, 220 pixels; the orange band is the strike band, 125. The jelly lands on plate one and the fork switches to Track. Its aim count climbs, one to six, and on the sixth tick it starts the Telegraph, on tick 108. Now the jelly runs back. The fork doesn't care: the warning is committed, and the Stab lands on tick 180, exactly 72 later, on an empty plate. Then the bait pays off. While the fork retracts and cools down, the jelly crosses right under it. It lands on plate one on cooldown tick 35, and the fork ignores it, because for 48 ticks it ignores everything.",
+      "estimated_duration_s": 50.1,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S1.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S1 at real speed, then a labelled replay and a held frame"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 38.93333333333333,
+      "audio_file": "mp3/beat-S1.mp3",
+      "render_duration_s": 38.93333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 37.306,
+        "trailing_silence": 1.227
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8159,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S1.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S2",
+      "act": "Show: two adjacent forks (scripted input)",
+      "narration_text": "Two forks side by side. Fork two starts its warning on tick 174 while the jelly stands under it. The jelly crosses to plate three, so fork three starts tracking, and its warning starts later, on tick 246. The warnings are staggered, so crossing becomes a timing decision. Fork two strikes its empty plate, the jelly hops back into fork two's cooldown before fork three strikes, then crosses again while fork three recovers.",
+      "estimated_duration_s": 29.7,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S2.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S2 at real speed, then a labelled replay"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 27.2,
+      "audio_file": "mp3/beat-S2.mp3",
+      "render_duration_s": 27.2,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 25.594,
+        "trailing_silence": 1.206
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8135,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S2.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S3",
+      "act": "Show: respawn on a reactive checkpoint (scripted input)",
+      "narration_text": "Now a failure on purpose. The jelly's checkpoint is plate one. It falls into the sauce while fork two is mid-warning. Fork two keeps its promise: its Stab still lands 72 ticks after its warning began, during the splat. The checkpoint fork is different. It finishes the attack it had under way, then holds still, raised, so the jelly can re-form safely. When control comes back on tick 272, it starts again in Idle with a fresh cooldown.",
+      "estimated_duration_s": 31.6,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S3.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S3 at real speed, then a labelled replay"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 23.6,
+      "audio_file": "mp3/beat-S3.mp3",
+      "render_duration_s": 23.6,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 21.973,
+        "trailing_silence": 1.227
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8135,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S3.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S4",
+      "act": "Show: L loads Level 2 (scripted input), film caption, Level 2 footage",
+      "narration_text": "How do you get to Level 2? Finish Level 1, wait for \"press any key to play again\", and press L. Level 2 loads. The L shortcut isn't written on that screen on purpose, because an earlier test checks the exact win-screen text. It's in the README and the tutorial instead. Here's Level 2 with the debug view on: the jelly comes into range, the fork switches to Track, then to Telegraph.",
+      "estimated_duration_s": 29.3,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S4.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S4 at real speed; editorial film caption \"Level 2\" from take frame 661"
+          },
+          {
+            "at": "Here's Level 2",
+            "event": "cut: excerpt of take S1 (Level 2, F3 on), IDLE → TRACK → TELEGRAPH"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 20.866666666666667,
+      "audio_file": "mp3/beat-S4.mp3",
+      "render_duration_s": 20.866666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 19.264,
+        "trailing_silence": 1.203
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8198,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S4.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S5",
+      "act": "Show: pause freezes the forks (scripted input)",
+      "narration_text": "Pause in the middle of a warning. Esc on Telegraph tick 20, and every fork freezes: state, tick count, cooldown, all unchanged for 91 ticks. Press Esc again and the count reads 21, exactly one tick on. The Stab still comes after 72 playing ticks. Paused time doesn't count.",
+      "estimated_duration_s": 20.4,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S5.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S5 at real speed, then a labelled replay"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 17.8,
+      "audio_file": "mp3/beat-S5.mp3",
+      "render_duration_s": 17.8,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 16.171,
+        "trailing_silence": 1.229
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8159,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S5.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "S6",
+      "act": "Show: Level 1 unchanged (scripted input)",
+      "narration_text": "And Level 1? Unchanged. F3 does nothing here, because there's no debug view in Level 1. The jelly stands on the first plate, and fork one still strikes its own empty plate on schedule. These forks don't watch the jelly at all. They keep the fixed rhythm they've always had, tick by tick, whatever the jelly does.",
+      "estimated_duration_s": 23.5,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/S6.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S6 at real speed, then a labelled replay"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 17.966666666666665,
+      "audio_file": "mp3/beat-S6.mp3",
+      "render_duration_s": 17.966666666666665,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 16.341,
+        "trailing_silence": 1.225
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8154,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/S6.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C1",
+      "act": "code: detection (R1)",
+      "narration_text": "Here's the detection rule in the fork's code. In Idle, once the cooldown is over, if the jelly is present and within 220 pixels, switch to Track.",
+      "estimated_duration_s": 12.0,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "once the cooldown",
+            "event": "line 379 highlighted"
+          },
+          {
+            "at": "if the jelly is present",
+            "event": "line 381 highlighted"
+          },
+          {
+            "at": "switch to Track",
+            "event": "line 383 highlighted"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Detection: Idle → Track",
+            "project": "Jelly Hop",
+            "path": "res://features/fork/fork.gd",
+            "source": "godot/features/fork/fork.gd lines 377–384 · rev 18a5abc · Godot editor reconstruction, not a screenshot",
+            "code": "\t\tAiState.IDLE:\n\t\t\tai_n += 1\n\t\t\tif ai_cool > 0:\n\t\t\t\tai_cool -= 1   # R5: cooldown, the jelly is ignored\n\t\t\telif present and dx <= T.AI_DETECT_PX:\n\t\t\t\t# R1: Idle -> Track. Revision 1: this tick counts toward the aim if the jelly is in the strike band.\n\t\t\t\t_ai_enter(AiState.TRACK, 0)\n\t\t\t\tai_aim = 1 if dx <= T.AI_STRIKE_PX else 0",
+            "startLine": 377,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Rule",
+                "value": "R1 · CHANGE-BRIEF.md §4.3"
+              },
+              {
+                "label": "Tuning",
+                "value": "AI_DETECT_PX = 220.0 · slice_tuning.gd"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.81,
+                "line": 379,
+                "label": "cooldown first"
+              },
+              {
+                "at": 5.49,
+                "line": 381,
+                "label": "present and dx ≤ 220"
+              },
+              {
+                "at": 8.41,
+                "line": 383,
+                "label": "switch to Track"
+              }
+            ],
+            "output": [
+              "godot/features/fork/fork.gd lines 377–384 · rev 18a5abc"
+            ],
+            "durationSeconds": 10.633333333333333
+          }
+        }
+      },
+      "cue_phrases": [
+        "once the cooldown",
+        "if the jelly is present",
+        "switch to Track"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 10.633333333333333,
+      "audio_file": "mp3/beat-C1.mp3",
+      "render_duration_s": 10.633333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.003,
+        "trailing_silence": 1.231
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C1.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C1R",
+      "act": "result: the first TRACK tick (held frame of S1)",
+      "narration_text": "On screen, that's the tick the label changes to TRACK.",
+      "estimated_duration_s": 5.4,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/C1R.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S1 ticks 80–90 at real speed, then a held frame at tick 85, the first TRACK tick"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 5.233333333333333,
+      "audio_file": "mp3/beat-C1R.mp3",
+      "render_duration_s": 5.233333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 3.605,
+        "trailing_silence": 1.228
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8237,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C1R.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C2",
+      "act": "code: the consecutive aim count (R2)",
+      "narration_text": "In Track, the aim count goes up by one on every tick the jelly is inside 125 pixels, and back to zero the moment it leaves. On the sixth consecutive tick, Telegraph.",
+      "estimated_duration_s": 13.9,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "goes up by one",
+            "event": "line 390 highlighted"
+          },
+          {
+            "at": "back to zero",
+            "event": "line 387 highlighted"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Aim: six consecutive ticks",
+            "project": "Jelly Hop",
+            "path": "res://features/fork/fork.gd",
+            "source": "godot/features/fork/fork.gd lines 385–390 · rev 18a5abc · Godot editor reconstruction, not a screenshot",
+            "code": "\t\tAiState.TRACK:\n\t\t\tif not present or dx > T.AI_DETECT_PX:\n\t\t\t\t_ai_enter(AiState.IDLE, 0)   # R1: Track -> Idle\n\t\t\telse:\n\t\t\t\tai_n += 1\n\t\t\t\tai_aim = ai_aim + 1 if dx <= T.AI_STRIKE_PX else 0   # R2: leaving the strike band resets the count",
+            "startLine": 385,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Lines 410–412",
+                "value": "if ai == TRACK and ai_aim >= AI_AIM_TICKS: Telegraph, event \"shadow\""
+              },
+              {
+                "label": "Tuning",
+                "value": "AI_STRIKE_PX = 125.0 · AI_AIM_TICKS = 6"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.99,
+                "line": 390,
+                "label": "+1 inside 125, else 0"
+              },
+              {
+                "at": 6.29,
+                "line": 387,
+                "label": "outside 220: back to Idle"
+              }
+            ],
+            "output": [
+              "godot/features/fork/fork.gd lines 385–390 · rev 18a5abc"
+            ],
+            "durationSeconds": 12.533333333333333
+          }
+        }
+      },
+      "cue_phrases": [
+        "goes up by one",
+        "back to zero"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 12.533333333333333,
+      "audio_file": "mp3/beat-C2.mp3",
+      "render_duration_s": 12.533333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 10.923,
+        "trailing_silence": 1.211
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C2.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C2R",
+      "act": "result: aim 1…6 (replay of S1)",
+      "narration_text": "Consecutive is the point: six separate visits don't add up.",
+      "estimated_duration_s": 5.4,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/C2R.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "replay of take S1 ticks 100–110: aim 1/6 … 5/6, then TELEGRAPH at tick 108"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 5.4,
+      "audio_file": "mp3/beat-C2R.mp3",
+      "render_duration_s": 5.4,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 3.797,
+        "trailing_silence": 1.203
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8219,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C2R.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C3",
+      "act": "code: the committed countdown (R3)",
+      "narration_text": "This is the whole Telegraph branch. Look at what it doesn't read: the jelly. It only counts ticks, and on tick 72 it switches to Stab.",
+      "estimated_duration_s": 11.6,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "the whole Telegraph branch",
+            "event": "line 391 highlighted"
+          },
+          {
+            "at": "It only counts ticks",
+            "event": "line 393 highlighted"
+          },
+          {
+            "at": "on tick 72",
+            "event": "line 394 highlighted"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Telegraph: committed",
+            "project": "Jelly Hop",
+            "path": "res://features/fork/fork.gd",
+            "source": "godot/features/fork/fork.gd lines 391–395 · rev 18a5abc · Godot editor reconstruction, not a screenshot",
+            "code": "\t\tAiState.TELEGRAPH:\n\t\t\tai_n += 1\n\t\t\tif ai_n >= T.AI_TELEGRAPH_TICKS:\n\t\t\t\t_ai_enter(AiState.STAB, 0)   # R3: committed, whatever the jelly does\n\t\t\t\tevent = \"down\"",
+            "startLine": 391,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Not read here",
+                "value": "present, dx: no jelly input in this branch"
+              },
+              {
+                "label": "Tuning",
+                "value": "AI_TELEGRAPH_TICKS = 72"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.87,
+                "line": 391,
+                "label": "the Telegraph branch"
+              },
+              {
+                "at": 4.91,
+                "line": 393,
+                "label": "only counts ticks"
+              },
+              {
+                "at": 6.43,
+                "line": 394,
+                "label": "Stab on tick 72"
+              }
+            ],
+            "output": [
+              "godot/features/fork/fork.gd lines 391–395 · rev 18a5abc"
+            ],
+            "durationSeconds": 9.466666666666667
+          }
+        }
+      },
+      "cue_phrases": [
+        "the whole Telegraph branch",
+        "It only counts ticks",
+        "on tick 72"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 9.466666666666667,
+      "audio_file": "mp3/beat-C3.mp3",
+      "render_duration_s": 9.466666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 7.851,
+        "trailing_silence": 1.216
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C3.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C3R",
+      "act": "result: Stab on tick 72 though the jelly left (S1) or splatted (S3)",
+      "narration_text": "That's why the Stab landed on time when the jelly ran away, and when it splatted.",
+      "estimated_duration_s": 7.8,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/C3R.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S1 ticks 170–190: Stab at 180 on the empty plate"
+          },
+          {
+            "at": "when it splatted",
+            "event": "take S3 ticks 236–256: fork 2 Stab at 246 during REFORM"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 6.466666666666667,
+      "audio_file": "mp3/beat-C3R.mp3",
+      "render_duration_s": 6.466666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 4.843,
+        "trailing_silence": 1.224
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8161,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C3R.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C4",
+      "act": "code: strike, retract, cooldown (R4, R5)",
+      "narration_text": "Stab is seven ticks down and eighteen held, Retract is seventeen up, and then Idle with a 48-tick cooldown. The tick it enters Idle is cooldown tick zero.",
+      "estimated_duration_s": 12.4,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "Stab is seven",
+            "event": "line 398 highlighted"
+          },
+          {
+            "at": "Retract is",
+            "event": "line 402 highlighted"
+          },
+          {
+            "at": "cooldown tick zero",
+            "event": "line 409 highlighted"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Strike, retract, cooldown",
+            "project": "Jelly Hop",
+            "path": "res://features/fork/fork.gd",
+            "source": "godot/features/fork/fork.gd lines 396–409 · rev 18a5abc · Godot editor reconstruction, not a screenshot",
+            "code": "\t\tAiState.STAB:\n\t\t\tai_n += 1\n\t\t\tif ai_n >= down_ticks + hold_ticks:\n\t\t\t\t_ai_enter(AiState.RETRACT, 0)   # R4\n\t\tAiState.RETRACT:\n\t\t\tai_n += 1\n\t\t\tif ai_n >= up_ticks:\n\t\t\t\tif hold_pending:\n\t\t\t\t\t# R7: the checkpoint fork finished its attack during a respawn: hold raised.\n\t\t\t\t\t_ai_enter(AiState.IDLE, 0)\n\t\t\t\t\theld = true\n\t\t\t\t\thold_pending = false\n\t\t\t\telse:\n\t\t\t\t\t_ai_enter(AiState.IDLE, T.AI_COOLDOWN_TICKS - 1)   # R5: this tick is cooldown tick 0",
+            "startLine": 396,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Tuning",
+                "value": "STRIKE_DOWN 7 + STRIKE_HOLD 18 · STRIKE_UP 17 · AI_COOLDOWN_TICKS 48"
+              },
+              {
+                "label": "R7",
+                "value": "hold_pending: the checkpoint fork holds after its attack"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.4,
+                "line": 398,
+                "label": "Stab: down + hold"
+              },
+              {
+                "at": 3.12,
+                "line": 402,
+                "label": "Retract: up"
+              },
+              {
+                "at": 8.76,
+                "line": 409,
+                "label": "Idle, cooldown 48 − 1"
+              }
+            ],
+            "output": [
+              "godot/features/fork/fork.gd lines 396–409 · rev 18a5abc"
+            ],
+            "durationSeconds": 11.166666666666666
+          }
+        }
+      },
+      "cue_phrases": [
+        "Stab is seven",
+        "Retract is",
+        "cooldown tick zero"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 11.166666666666666,
+      "audio_file": "mp3/beat-C4.mp3",
+      "render_duration_s": 11.166666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 9.536,
+        "trailing_silence": 1.231
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C4.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C4R",
+      "act": "result: the bait-then-cross window (S1)",
+      "narration_text": "Those 48 ticks are the window the jelly used to cross.",
+      "estimated_duration_s": 5.8,
+      "capture": "takes",
+      "shot": {
+        "type": "VIDEO",
+        "lane": "capture",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/C4R.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "take S1 ticks 205–330: Retract, Idle with cooldown, the cross onto plate 1"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 5.4,
+      "audio_file": "mp3/beat-C4R.mp3",
+      "render_duration_s": 5.4,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 3.776,
+        "trailing_silence": 1.224
+      },
+      "qc": {
+        "full_bleed": true,
+        "full_bleed_reason": "Godot engine capture (scripted keyboard input, Movie Maker, windowed, native 3840x2160), shown full frame. The game draws its wall, plates and tablecloth edge to edge; the debug view and the take's own label are the game's and the driver's pixels.",
+        "contrast_regions": [
+          {
+            "label": "excerpt label",
+            "box": [
+              0.8154,
+              0.9333,
+              0.9844,
+              0.9759
+            ]
+          }
+        ],
+        "contrast_reason": "Whole-frame contrast is low because the game is a dim dinner table by design. The essential film text is the excerpt label (and on S4 the film caption); their boxes are tested instead."
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C4R.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C5",
+      "act": "code: respawn hold and harmless_in (R7, R10)",
+      "narration_text": "Two safety pieces. On a splat, only the checkpoint fork holds, and it finishes an attack first. And harmless-in-k, the question \"will this fork be raised k ticks from now?\", is conservative: true is a guarantee, and false promises nothing. A test explores every state the fork could reach, to check that true is never wrong.",
+      "estimated_duration_s": 23.1,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "true is a guarantee",
+            "event": "line 420 highlighted"
+          },
+          {
+            "at": "false promises nothing",
+            "event": "line 421 highlighted"
+          },
+          {
+            "at": "A test explores",
+            "event": "line 424 highlighted"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "harmless_in(k): conservative",
+            "project": "Jelly Hop",
+            "path": "res://features/fork/fork.gd",
+            "source": "godot/features/fork/fork.gd lines 419–432 · rev 18a5abc · Godot editor reconstruction, not a screenshot",
+            "code": "func _ai_harmless_in(k: int) -> bool:\n\t## R10, conservative: true guarantees the fork is raised exactly k ticks from now, whatever the\n\t## jelly does; false makes no promise. e = the earliest k at which a Stab could start.\n\tif k < 0:\n\t\treturn false\n\tif held:\n\t\treturn true   # assumes the hold lasts these k ticks, as CYCLE mode assumes for `held`\n\tvar aim_then_telegraph := T.AI_AIM_TICKS + T.AI_TELEGRAPH_TICKS\n\tmatch ai:\n\t\tAiState.IDLE:\n\t\t\t# Detection at the earliest on k = cooldown + 1 (aim 1), Telegraph 5 ticks later, Stab 72 after that.\n\t\t\treturn k < ai_cool + 1 + (T.AI_AIM_TICKS - 1) + T.AI_TELEGRAPH_TICKS\n\t\tAiState.TRACK:\n\t\t\treturn k < (T.AI_AIM_TICKS - ai_aim) + T.AI_TELEGRAPH_TICKS",
+            "startLine": 419,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "hold_raised(), lines 201–211",
+                "value": "Idle, Track, Telegraph → held at once; Stab, Retract finish first (R7)"
+              },
+              {
+                "label": "Test",
+                "value": "test_a9_harmless: reachable-state exploration, 62 / 0"
+              }
+            ],
+            "cues": [
+              {
+                "at": 10.47,
+                "line": 420,
+                "label": "true guarantees raised"
+              },
+              {
+                "at": 11.79,
+                "line": 421,
+                "label": "false promises nothing"
+              },
+              {
+                "at": 13.06,
+                "line": 424,
+                "label": "held → true"
+              }
+            ],
+            "output": [
+              "godot/features/fork/fork.gd lines 419–432 · rev 18a5abc"
+            ],
+            "durationSeconds": 18.7
+          }
+        }
+      },
+      "cue_phrases": [
+        "true is a guarantee",
+        "false promises nothing",
+        "A test explores"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 18.7,
+      "audio_file": "mp3/beat-C5.mp3",
+      "render_duration_s": 18.7,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 17.088,
+        "trailing_silence": 1.212
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C5.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "C6",
+      "act": "physics ticks, not frames (RR)",
+      "narration_text": "Every rule counts physics ticks, not rendered frames. The same test run at 30 and at 144 frames per second gives a Telegraph of exactly 72 ticks both times.",
+      "estimated_duration_s": 12.8,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "body",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "re-typeset log lines, labelled"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Ticks, not frames (RR)",
+            "project": "Jelly Hop",
+            "path": "logs/godot_test_a9_rates_{30,144}fps.log",
+            "source": "Reconstruction of log lines · logs/godot_test_a9_rates_30fps.log and _144fps.log, lines 176–178",
+            "code": "# logs/godot_test_a9_rates_30fps.log:176–178\nPASS RR-telegraph-72-physics-ticks: Telegraph 58 -> Stab 130: 72 physics ticks\nPASS RR-telegraph-1.2-s-within-one-frame: game time 1.200000 s (|dt - 1.2| = 0.000000, one frame period 0.033333 s)\nA9 RATES: 5 checks / 0 failures\n\n# logs/godot_test_a9_rates_144fps.log:176–178\nPASS RR-telegraph-72-physics-ticks: Telegraph 57 -> Stab 129: 72 physics ticks\nPASS RR-telegraph-1.2-s-within-one-frame: game time 1.201389 s (|dt - 1.2| = 0.001389, one frame period 0.006944 s)\nA9 RATES: 5 checks / 0 failures",
+            "startLine": 1,
+            "codeFontSize": 24,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Reconstruction",
+                "value": "log lines re-typeset, unchanged"
+              },
+              {
+                "label": "Rates",
+                "value": "--fixed-fps 30 and 144; physics 60 ticks/s"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.53,
+                "line": 2,
+                "label": "72 ticks at 30 fps"
+              },
+              {
+                "at": 6.24,
+                "line": 7,
+                "label": "72 ticks at 144 fps"
+              }
+            ],
+            "output": [
+              "Reconstruction of log lines — not a live terminal"
+            ],
+            "durationSeconds": 12.733333333333333
+          }
+        }
+      },
+      "cue_phrases": [
+        "at 30",
+        "at 144"
+      ],
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 12.733333333333333,
+      "audio_file": "mp3/beat-C6.mp3",
+      "render_duration_s": 12.733333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 11.115,
+        "trailing_silence": 1.219
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/C6.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "T1",
+      "act": "Try: the untouched stub fails",
+      "narration_text": "Your turn with the starter project. Run Exercise 1's check on the untouched stub and it fails, on purpose, on four assertions. Each failure prints a message that says what to fix: start tracking when the distance is at most 220, less-than-or-equal, not less-than. This screen is rebuilt from a real run's log, not recorded live.",
+      "estimated_duration_s": 23.1,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T1.mp4",
+        "label": "Reconstruction of a real run (log: youtube/claude-liam-jelly-hop-a9/capture/try-transcript.txt)",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "still T1-reconstruction.png"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 19.666666666666668,
+      "audio_file": "mp3/beat-T1.mp3",
+      "render_duration_s": 19.666666666666668,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 18.048,
+        "trailing_silence": 1.219
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card or terminal reconstruction still; text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T1.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "T2",
+      "act": "Try: the fix",
+      "narration_text": "Here's the fix: Idle to Track inside 220, back to Idle outside it, and in Track a counter that adds one inside 125 and resets to zero outside, with Telegraph on the sixth tick.",
+      "estimated_duration_s": 14.7,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T2.mp4",
+        "label": "Reconstruction of a real run (log: youtube/claude-liam-jelly-hop-a9/capture/try-transcript.txt)",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "still T2-reconstruction.png"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 13.9,
+      "audio_file": "mp3/beat-T2.mp3",
+      "render_duration_s": 13.9,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 12.267,
+        "trailing_silence": 1.233
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card or terminal reconstruction still; text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T2.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "T2W",
+      "act": "Try: the first-tick worked example (teach/TUTORIAL.md section 3)",
+      "narration_text": "The tutorial has a worked example for the trickiest moment: the first tick in the strike band. Everything happens inside one physics tick. Before your code runs, the fork is in Idle with aim zero. It enters Track, and enter resets aim to zero. Then it counts this tick's contact, so aim reads one. Enter first, then count. And on the sixth consecutive tick, aim reaches six, and entering Telegraph resets the display to zero.",
+      "estimated_duration_s": 30.4,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T2W.mp4",
+        "label": "Typeset from teach/TUTORIAL.md §3, worked example — not a screenshot",
+        "card": {
+          "heading": "Worked example: the first tick in the strike band",
+          "lines": [
+            "Everything below happens inside one physics tick, in this order:",
+            "",
+            "Substep in the same tick                       State   Aim",
+            "Before your decision code runs, with dx = 125  Idle      0",
+            "After b.enter(Brain.TRACK)                     Track     0",
+            "After counting this tick's contact             Track     1",
+            "",
+            "These are substeps of one tick, not three separate ticks.",
+            "On the 6th consecutive strike-band tick, aim reaches 6 and",
+            "b.enter(Brain.TELEGRAPH) resets the displayed aim to 0 (Telegraph, aim 0/6)."
+          ],
+          "foot": "Typeset from teach/TUTORIAL.md §3, worked example — not a screenshot",
+          "mono": true
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "typeset card of the tutorial's first-tick worked example"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 22.933333333333334,
+      "audio_file": "mp3/beat-T2W.mp3",
+      "render_duration_s": 22.933333333333334,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 21.333,
+        "trailing_silence": 1.2
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T2W.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "T3",
+      "act": "Try: the check passes",
+      "narration_text": "Run the same command again: eight checks, eight passed, exit code zero.",
+      "estimated_duration_s": 6.2,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T3.mp4",
+        "label": "Reconstruction of a real run (log: youtube/claude-liam-jelly-hop-a9/capture/try-transcript.txt)",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "still T3-reconstruction.png"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 6.166666666666667,
+      "audio_file": "mp3/beat-T3.mp3",
+      "render_duration_s": 6.166666666666667,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 4.565,
+        "trailing_silence": 1.201
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card or terminal reconstruction still; text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T3.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "T4",
+      "act": "Try: the challenge (Option A, chosen by Kiran; teach/TUTORIAL.md section 8)",
+      "narration_text": "Then try a challenge with no check of its own: a lost-track timeout. If the fork has tracked for 120 ticks without starting a warning, it gives up, goes back to Idle and rests for 30 ticks before it can track again. On the state display, the Track tick count climbs to 119, and on the next tick it reads Idle, tick zero, cooldown 30. Then run Exercise 1's check again: it should still pass, but it doesn't test the timeout itself. You judge that by eye.",
+      "estimated_duration_s": 35.1,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/T4.mp4",
+        "label": "Typeset from teach/TUTORIAL.md §8 — not a screenshot",
+        "card": {
+          "heading": "Challenge: a \"lost track\" timeout (optional)",
+          "lines": [
+            "Goal: if the fork has been in Track for 120 ticks without starting a Telegraph,",
+            "it gives up: back to Idle, and it ignores the jelly for 30 Idle ticks before it can track again.",
+            "",
+            "Values: LOST_TICKS = 120 · REST_TICKS = 30   (Option A, chosen by Kiran, 2026-12-09)",
+            "Edit: your own ex1_detect/ex1_your_code.gd (after Exercise 1 passes)",
+            "By eye: TRACK tick counts up to 119, then on the next tick IDLE tick 0 … cooldown 30,",
+            "then TRACK again when tick reaches 30.",
+            "Rerun check_detection.gd: it still passes (its longest Track lasts 44 ticks),",
+            "but it does not verify the new 120/30 behavior."
+          ],
+          "foot": "Typeset from teach/TUTORIAL.md §8 — not a screenshot",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "typeset card of the tutorial's challenge (section 8), Option A, 120/30"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 27.966666666666665,
+      "audio_file": "mp3/beat-T4.mp3",
+      "render_duration_s": 27.966666666666665,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 26.362,
+        "trailing_silence": 1.205
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/T4.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K1",
+      "act": "Close: what the checks prove, and what they don't",
+      "narration_text": "What do the checks prove? Every rule, tick by tick, through the real game loop, at three frame rates, plus the cost: about a hundredth of a millisecond per fork per tick, on one machine. What they can't prove is whether the warning feels fair, whether it reads well in play, or whether a learner understood it. That takes people.",
+      "estimated_duration_s": 24.7,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "K1_ProveJudge"
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "two columns: \"checks prove\" and \"eyes judge\""
+          },
+          {
+            "at": "What they can",
+            "event": "the second column fills"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 17.733333333333334,
+      "audio_file": "mp3/beat-K1.mp3",
+      "render_duration_s": 17.733333333333334,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 16.107,
+        "trailing_silence": 1.227
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/K1.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K1B",
+      "act": "Close: the debug view against play (Kiran's words)",
+      "narration_text": "Kiran also compared the debug view with what he saw in play. In his words: \"The display matched the behavior I observed: tracking appeared in range, warnings preceded attacks, and state/tick counters froze during pause.\"",
+      "estimated_duration_s": 15.1,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/K1B.mp4",
+        "label": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (b)",
+        "card": {
+          "heading": "The debug view, judged in play",
+          "lines": [
+            "\"The display matched the behavior I observed:",
+            "tracking appeared in range, warnings preceded attacks,",
+            "and state/tick counters froze during pause.\"",
+            "",
+            "— Kiran (2026-12-10)"
+          ],
+          "foot": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (b)",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "quote card: Kiran's answer (b), verbatim"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 14.233333333333333,
+      "audio_file": "mp3/beat-K1B.mp3",
+      "render_duration_s": 14.233333333333333,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 12.629,
+        "trailing_silence": 1.204
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/K1B.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K2",
+      "act": "Close: what the tryout showed (bounded)",
+      "narration_text": "What did the tryout show? One participant, A.N., worked Exercise 1 in person, from a fresh clone, in about 18 minutes. Kiran helped locate the files and gave one hint about the boundary: 220 pixels, and less-than-or-equal. The check passed, eight checks out of eight. A.N. was unsure about the first aim tick, because the enter function resets the counters, and that led to a worked example in the tutorial. That's one person and one exercise, not evidence about all learners. Exercises 2 and 3 haven't been tried by a learner.",
+      "estimated_duration_s": 36.6,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/K2.mp4",
+        "label": "From sessions/a9/A9-TRYOUT-AN.md · evidence/a9-tryout-AN/check_detection_60fps.log",
+        "card": {
+          "heading": "What the tryout showed",
+          "lines": [
+            "One participant, AN (initials, with consent) · Exercise 1 · in person, fresh clone",
+            "About 18 minutes · help locating the files · one boundary hint (220 px and <=)",
+            "check_detection: 8 checks, 8 passed, 0 failed · RESULT: PASS",
+            "AN was unsure about the first aim tick: enter() resets the counters",
+            "→ the tutorial now has a first-tick worked example (Exercise 1)",
+            "",
+            "One person, one exercise: not evidence about all learners.",
+            "Exercises 2 and 3 have not been tried by a learner."
+          ],
+          "foot": "From sessions/a9/A9-TRYOUT-AN.md · evidence/a9-tryout-AN/check_detection_60fps.log",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "card: the tryout's bounded facts"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 31.466666666666665,
+      "audio_file": "mp3/beat-K2.mp3",
+      "render_duration_s": 31.466666666666665,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 29.861,
+        "trailing_silence": 1.206
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/K2.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K3",
+      "act": "Close: one next step (future work, Kiran's words)",
+      "narration_text": "One next step, and it's future work, not part of this assignment. In Kiran's words: \"Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike pattern would change when the player jumps, while a moving landing spot would change where they aim.\"",
+      "estimated_duration_s": 20.1,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/K3.mp4",
+        "label": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (c)",
+        "card": {
+          "heading": "Next step — future work, not part of A9",
+          "lines": [
+            "\"Next, I plan to introduce two or three new challenges.",
+            "A fork with a different pause-and-strike pattern would change when",
+            "the player jumps, while a moving landing spot would change where they aim.\"",
+            "",
+            "— Kiran (confirmed 2026-12-10)"
+          ],
+          "foot": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (c)",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "quote card: Kiran's next step (c), verbatim, marked future work"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 15.666666666666666,
+      "audio_file": "mp3/beat-K3.mp3",
+      "render_duration_s": 15.666666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 14.059,
+        "trailing_silence": 1.208
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/K3.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K4",
+      "act": "Close: who did what",
+      "narration_text": "Who did what: Kiran decided the design, the committed warning, the strike band and the Level 2 route. He wrote the learner, the objectives, the exercise plan and the failure messages, and reviewed every draft. Claude Code wrote the fork's code, the tests, the teaching projects and these drafts.",
+      "estimated_duration_s": 20.4,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "show-tell drawing: one isometric picture on cream by design (show-tell law 1); the waiver covers underfill only."
+      },
+      "shot": {
+        "type": "MANIM",
+        "lane": "manim",
+        "manim": {
+          "class": "K4_HumanAI"
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "two crates, \"Kiran\" and \"Claude Code\""
+          },
+          {
+            "at": "Claude Code wrote",
+            "event": "the second crate fills"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 17.2,
+      "audio_file": "mp3/beat-K4.mp3",
+      "render_duration_s": 17.2,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 15.595,
+        "trailing_silence": 1.205
+      },
+      "build": {
+        "status": "MANIM",
+        "src": "manim/K4.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K4K",
+      "act": "Close: who did what, in Kiran's own words",
+      "narration_text": "And in Kiran's own words: \"I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, teaching projects, and film tooling. Documentation drafts also received assistance and were reviewed by me.\"",
+      "estimated_duration_s": 18.5,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/K4K.mp4",
+        "label": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (d)",
+        "card": {
+          "heading": "Who did what — in Kiran's words",
+          "lines": [
+            "\"I reviewed and approved design decisions, performed gameplay checks,",
+            "and ran the fresh-clone walkthrough with implementation assistance.",
+            "Claude Code built the implementation, tests, benchmark, teaching projects,",
+            "and film tooling. Documentation drafts also received assistance",
+            "and were reviewed by me.\"",
+            "",
+            "— Kiran (2026-12-10)"
+          ],
+          "foot": "Kiran's words · sessions/a9/A9-HUMAN-RECORD.md, Short answers (d)",
+          "mono": false
+        },
+        "show": [
+          {
+            "at": "0.0",
+            "event": "quote card: Kiran's answer (d), verbatim"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 19.166666666666668,
+      "audio_file": "mp3/beat-K4K.mp3",
+      "render_duration_s": 19.166666666666668,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 17.557,
+        "trailing_silence": 1.209
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card: a human's recorded words, recorded facts or the tutorial's text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/K4K.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "K5",
+      "act": "Close: the revision shown, the AI voice, the description",
+      "narration_text": "Everything you saw is the game source as captured at revision one, eight, A, five, A, B, C. It's unchanged through eight, three, B, nine, B, A, B, the latest commit when this film was rendered, and the source fingerprint is on screen. The repository and this film's details are linked in the description. And the narration you've been hearing is an AI voice, made with Kokoro text to speech.",
+      "estimated_duration_s": 28.5,
+      "shot": {
+        "type": "VIDEO",
+        "lane": "card",
+        "source": "own",
+        "treatment": "none",
+        "evidence_media": "media/K5.mp4",
+        "label": "Revision slate · capture/take-run.txt",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "revision slate"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 21.7,
+      "audio_file": "mp3/beat-K5.mp3",
+      "render_duration_s": 21.7,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 20.096,
+        "trailing_silence": 1.204
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "typeset card or terminal reconstruction still; text on a plain ground by design"
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/K5.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "BVDT",
+      "act": "verdict (bounded: checks, Kiran's play, one learner)",
+      "narration_text": "Let's recap with Claude. The checks prove the rules hold in the scenarios they test: detection, the six-tick aim, the committed 72-tick warning, the strike and the cooldown, the respawn hold, pause, and Level 1 unchanged. Kiran's own play found the warning readable and dodgeable. And one learner passed Exercise 1. That's the verdict, and it claims nothing beyond that.",
+      "lead_silence_s": 0.5,
+      "estimated_duration_s": 24.8,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "artifact page 'Jelly Hop — reactive forks at 18a5abc'"
+          },
+          {
+            "at": "0.1",
+            "event": "lines land: checks, Kiran's play, one learner, the limits, the source"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "Jelly Hop — reactive forks at 18a5abc",
+            "brandLabel": "@NikBearBrown",
+            "artifactLines": [
+              "CHECKS — the rules hold in the tested scenarios (R1–R11 at 60 fps, RR at 30 and 144 fps)",
+              "RULES TESTED — detection · 6-tick aim · committed 72-tick Telegraph · strike · cooldown · respawn hold · pause · Level 1 unchanged",
+              "KIRAN'S PLAY — the warning was readable and dodgeable",
+              "ONE LEARNER — AN passed Exercise 1 (8 of 8 checks), with one hint",
+              "NOT CLAIMED — fairness for every player · learning for all learners · Exercises 2 and 3 with a learner",
+              "SOURCE — game source as captured 18a5abc (unchanged through 83b9bab) · Godot 4.7.2 · Compatibility"
+            ],
+            "durationSeconds": 21.1
+          },
+          "rendered": {
+            "out": "media/BVDT.mp4",
+            "at": "2026-12-11T01:50:10.617842+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 21.1,
+      "audio_file": "mp3/beat-BVDT.mp3",
+      "render_duration_s": 21.1,
+      "narration_window_s": {
+        "lead_silence": 0.5,
+        "voice": 19.392,
+        "trailing_silence": 1.208
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BVDT.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "Your Turn",
+      "narration_text": "\"I'm learning game A.I. in Godot. I have a fork that moves through Idle, Track, Telegraph, Stab and Retract, counting physics ticks. Before I change anything, help me predict: if I change the aim count from 6 to 3 consecutive ticks, (1) on which tick of my check's route will the Telegraph now start, (2) which assertion will fail and what will it print, and (3) does the change make the fork feel fairer or less fair, and how would I find out?\"",
+      "estimated_duration_s": 33.5,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "ask",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "composer returns, greeting 'Your turn.'"
+          },
+          {
+            "at": "0.1",
+            "event": "the prompt types itself as the voice reads it"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "YOUR TURN · JELLY HOP · GAME AI",
+            "segment": "Teach a Fork to Think: a State Machine in Godot 4",
+            "command": "I'm learning game A.I. in Godot. I have a fork that moves through Idle, Track, Telegraph, Stab and Retract, counting physics ticks. Before I change anything, help me predict: if I change the aim count from 6 to 3 consecutive ticks, (1) on which tick of my check's route will the Telegraph now start, (2) which assertion will fail and what will it print, and (3) does the change make the fork feel fairer or less fair, and how would I find out?",
+            "runningText": "paste this into Claude…",
+            "output": [
+              "Write your prediction down before you run the check.",
+              "Then run it and compare."
+            ],
+            "folderLabel": "@NikBearBrown",
+            "durationSeconds": 22.933333333333334
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-11T01:50:53.077926+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 22.933333333333334,
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "render_duration_s": 22.933333333333334,
+      "narration_window_s": {
+        "lead_silence": 0.4,
+        "voice": 21.312,
+        "trailing_silence": 1.221
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:03:37"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "outro",
+      "kind": "outro_voice",
+      "narration_text": "Teach a Fork to Think: a State Machine in Godot 4. At Nik Bear Brown.",
+      "estimated_duration_s": 5.0,
+      "tail_hold_s": 1.0,
+      "shot": {
+        "type": "REMOTION",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "title card 'Teach a Fork to Think: a State Machine in Godot 4'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Teach a Fork to Think: a State Machine in Godot 4",
+            "slug": "claude-liam-jelly-hop-a9",
+            "handle": "@NikBearBrown",
+            "durationSeconds": 5.866666666666666
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-11T01:51:07.715275+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "actual_duration_s": 5.866666666666666,
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "render_duration_s": 5.866666666666666,
+      "narration_window_s": {
+        "lead_silence": 0.0,
+        "voice": 4.843,
+        "trailing_silence": 1.024
+      },
+      "build": {
+        "status": "VIDEO",
+        "src": "media/BOUT.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-10T21:03:37"
+      }
+    }
+  ],
+  "segments": {
+    "opening": [
+      "B00",
+      "B01",
+      "B01K"
+    ],
+    "explain": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "show": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "C1",
+      "C1R",
+      "C2",
+      "C2R",
+      "C3",
+      "C3R",
+      "C4",
+      "C4R",
+      "C5",
+      "C6"
+    ],
+    "try": [
+      "T1",
+      "T2",
+      "T2W",
+      "T3",
+      "T4"
+    ],
+    "close": [
+      "K1",
+      "K1B",
+      "K2",
+      "K3",
+      "K4",
+      "K4K",
+      "K5"
+    ],
+    "closing block": [
+      "BVDT",
+      "BHTF",
+      "BOUT"
+    ]
+  }
+}

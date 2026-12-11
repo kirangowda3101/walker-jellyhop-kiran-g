@@ -1,8 +1,8 @@
-# SCRIPT (draft narration): A9 film, "Teach a Fork to Think: a State Machine in Godot 4"
+# SCRIPT (final narration): A9 film, "Teach a Fork to Think: a State Machine in Godot 4"
 
-Draft by Claude Code, session 06 (2026-12-09). **Not voiced and not rendered.** Narrator: Liam (Kokoro `am_onyx`), "in for Bear". Written for the learner in CHANGE-BRIEF.md §2: knows basic GDScript, nodes, input and `_physics_process`, but has never built an NPC state machine.
+Draft by Claude Code, session 06 (2026-12-09). **Session 11 (2026-12-10): final.** Every PENDING (human) line below is now filled from the record only (Kiran's "Short answers" in `sessions/a9/A9-HUMAN-RECORD.md`, quoted word for word; the tryout facts in `sessions/a9/A9-TRYOUT-AN.md`), voiced and rendered; `tools/make_reel.py` stops if a quotation is not found verbatim in its record file. Narrator: Liam (Kokoro `am_onyx`), "in for Bear". Written for the learner in CHANGE-BRIEF.md §2: knows basic GDScript, nodes, input and `_physics_process`, but has never built an NPC state machine.
 
-- **PENDING (human)** marks a line that depends on a human result: playtest impressions, what the tryout showed (or that there wasn't one), the final verdict, the reviewer-access line. Those lines are placeholders. They must not be voiced until Kiran writes or confirms them.
+- (Sessions 06–10; none remains after session 11.) **PENDING (human)** marked a line that depends on a human result: playtest impressions, what the tryout showed (or that there wasn't one), the final verdict, the reviewer-access line. Those lines are placeholders. They must not be voiced until Kiran writes or confirms them.
 - The episode title was confirmed by Kiran on 2026-12-10 (below). The challenge was decided on 2026-12-09: Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`.
 - Every tick number below is from the takes' own checks (`capture/take-s*-godot.log`, the same numbers as the headless validation in `capture/validate-s*-godot.log`).
 - On screen, every gameplay take carries "Scripted input — real game, not human play" on every frame. The narration says so too, and never calls a take a playtest.
@@ -17,7 +17,10 @@ Title: **"Teach a Fork to Think: a State Machine in Godot 4"** (Kiran's decision
 > Hallo. This is Liam, in for Bear. Here's the kind of request this project started from: "Please use Walker to convert my game design document about a jelly hopping across plates, where forks watch the jelly and always give a fixed warning before they strike, into a playable Godot level." That prompt is a reconstruction for this film, not a transcript.
 
 **B01** (hesitant-writer overview; correction: "smart forks" → "forks that follow rules")
-> What got built is Level 2 of Jelly Hop: six plates and four forks. Each fork watches the jelly, warns, then strikes. Not smart forks: forks that follow a few rules you can read. Level 1 still has its old fixed rhythm. Every rule is checked by automated tests. Whether the warning feels fair in play — **PENDING (human)**: Kiran's playtest result goes here; until then, say "nobody has judged that by eye yet."
+> What got built is Level 2 of Jelly Hop: six plates and four forks. Each fork watches the jelly, warns, then strikes. Not smart forks: forks that follow a few rules you can read. Level 1 still has its old fixed rhythm. Every rule is checked by automated tests.
+
+**B01K** (session 11; quote card, Kiran's answer (a))
+> Does the warning feel fair in play? Only a person can judge that, so Kiran played Level 2 himself. In his words: "The warning was clear without debug and allowed enough time to dodge."
 
 ## Explain
 
@@ -79,33 +82,42 @@ Title: **"Teach a Fork to Think: a State Machine in Godot 4"** (Kiran's decision
 **T2** (`T2-reconstruction.png`)
 > Here's the fix: Idle to Track inside 220, back to Idle outside it, and in Track a counter that adds one inside 125 and resets to zero outside, with Telegraph on the sixth tick.
 
+**T2W** (session 11; typeset card from `teach/TUTORIAL.md` §3, "Worked example: the first tick in the strike band")
+> The tutorial has a worked example for the trickiest moment: the first tick in the strike band. Everything happens inside one physics tick. Before your code runs, the fork is in Idle with aim zero. It enters Track, and enter resets aim to zero. Then it counts this tick's contact, so aim reads one. Enter first, then count. And on the sixth consecutive tick, aim reaches six, and entering Telegraph resets the display to zero.
+
 **T3** (`T3-reconstruction.png`)
 > Run the same command again: eight checks, eight passed, exit code zero.
 
-**T4** (`sessions/a9/TUTORIAL-PACKET.md` §8, Option A, chosen by Kiran 2026-12-09; typeset card)
-> Then try a challenge with no check of its own: a lost-track timeout. If the fork has tracked for 120 ticks without starting a warning, it gives up, goes back to Idle and rests for 30 ticks before it can track again. Watch it on the state display, then run Exercise 1's check again to make sure the rules still hold.
+**T4** (Option A, chosen by Kiran 2026-12-09; session 11: typeset from `teach/TUTORIAL.md` §8, with its 0–119 Track-tick display)
+> Then try a challenge with no check of its own: a lost-track timeout. If the fork has tracked for 120 ticks without starting a warning, it gives up, goes back to Idle and rests for 30 ticks before it can track again. On the state display, the Track tick count climbs to 119, and on the next tick it reads Idle, tick zero, cooldown 30. Then run Exercise 1's check again: it should still pass, but it doesn't test the timeout itself. You judge that by eye.
 
 ## Close
 
 **K1** (drawing: "checks prove" / "eyes judge")
 > What do the checks prove? Every rule, tick by tick, through the real game loop, at three frame rates, plus the cost: about a hundredth of a millisecond per fork per tick, on one machine. What they can't prove is whether the warning feels fair, whether it reads well in play, or whether a learner understood it. That takes people.
 
-**K2** **PENDING (human)**
-> What the tryout showed: Kiran's account goes here, in his words. If no tryout happens, the line says plainly that there wasn't one.
+**K1B** (session 11; quote card, Kiran's answer (b))
+> Kiran also compared the debug view with what he saw in play. In his words: "The display matched the behavior I observed: tracking appeared in range, warnings preceded attacks, and state/tick counters froze during pause."
 
-**K3** **PENDING (human)**
-> One next step, chosen by Kiran after the tryout.
+**K2** (session 11; card of the tryout's bounded facts)
+> What did the tryout show? One participant, A.N., worked Exercise 1 in person, from a fresh clone, in about 18 minutes. Kiran helped locate the files and gave one hint about the boundary: 220 pixels, and less-than-or-equal. The check passed, eight checks out of eight. A.N. was unsure about the first aim tick, because the enter function resets the counters, and that led to a worked example in the tutorial. That's one person and one exercise, not evidence about all learners. Exercises 2 and 3 haven't been tried by a learner.
+
+**K3** (session 11; quote card, Kiran's confirmed next step (c), marked future work)
+> One next step, and it's future work, not part of this assignment. In Kiran's words: "Next, I plan to introduce two or three new challenges. A fork with a different pause-and-strike pattern would change when the player jumps, while a moving landing spot would change where they aim."
 
 **K4** (drawing: human / AI)
-> Who did what: Kiran decided the design, the committed warning, the strike band and the Level 2 route. He wrote the learner, the objectives, the exercise plan and the failure messages, and reviewed every draft. Claude Code wrote the fork's code, the tests, the teaching projects and these drafts. **PENDING (human)**: Kiran's own words on the split.
+> Who did what: Kiran decided the design, the committed warning, the strike band and the Level 2 route. He wrote the learner, the objectives, the exercise plan and the failure messages, and reviewed every draft. Claude Code wrote the fork's code, the tests, the teaching projects and these drafts.
 
-**K5** (revision slate)
-> Everything you saw is the game at revision one-eight-a-five-a-b-c, with the source fingerprint shown on screen.
+**K4K** (session 11; quote card, Kiran's answer (d))
+> And in Kiran's own words: "I reviewed and approved design decisions, performed gameplay checks, and ran the fresh-clone walkthrough with implementation assistance. Claude Code built the implementation, tests, benchmark, teaching projects, and film tooling. Documentation drafts also received assistance and were reviewed by me."
+
+**K5** (revision slate; session 11: on screen "Game source as captured: 18a5abc (unchanged through <HEAD at render>)", the AI-voice line and the description line; the SHAs are spelled with commas so Kokoro reads each letter)
+> Everything you saw is the game source as captured at revision one, eight, A, five, A, B, C. It's unchanged through eight, three, B, nine, B, A, B, the latest commit when this film was rendered, and the source fingerprint is on screen. The repository and this film's details are linked in the description. And the narration you've been hearing is an AI voice, made with Kokoro text to speech.
 
 ## Verdict → Your Turn → outro
 
 **BVDT** (`ClaudeVerdictArtifact`; lead pause 0.5 s; handoff line per the your-turn skill)
-> Let's recap with Claude. Working, by the checks and in scripted runs: detection, the six-tick aim, the committed 72-tick warning, the strike and the cooldown, the respawn hold, pause, and Level 1 unchanged. Not yet judged: **PENDING (human)**: the playtest and the tryout results. The final verdict waits for them.
+> Let's recap with Claude. The checks prove the rules hold in the scenarios they test: detection, the six-tick aim, the committed 72-tick warning, the strike and the cooldown, the respawn hold, pause, and Level 1 unchanged. Kiran's own play found the warning readable and dodgeable. And one learner passed Exercise 1. That's the verdict, and it claims nothing beyond that.
 
 **BHTF** (`ClaudeComposerAsk`, `greeting: "Your turn."`; the prompt read in full)
 > "I'm learning game A.I. in Godot. I have a fork that moves through Idle, Track, Telegraph, Stab and Retract, counting physics ticks. Before I change anything, help me predict: if I change the aim count from 6 to 3 consecutive ticks, (1) on which tick of my check's route will the Telegraph now start, (2) which assertion will fail and what will it print, and (3) does the change make the fork feel fairer or less fair, and how would I find out?"
@@ -116,9 +128,9 @@ Title: **"Teach a Fork to Think: a State Machine in Godot 4"** (Kiran's decision
 
 ## Reviewer access (for SUBMISSION, not voiced)
 
-**PENDING (human)**: the reviewer-access line (film link, repository access) after the upload, tested in a private window (checklist 5.12, 9.9).
+Not claimed in the film. The voiced line (K5) is only "The repository and this film's details are linked in the description." The link checks in a private window stay Kiran's (checklist 5.12, 9.9).
 
-## The PENDING (human) lines in this script
+## The PENDING (human) lines in this script (all filled in session 11)
 
 1. B01: whether the warning feels fair in play (Kiran's playtest).
 2. K2: what the tryout showed, or that there wasn't one.

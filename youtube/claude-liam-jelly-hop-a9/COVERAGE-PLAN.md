@@ -64,3 +64,9 @@ Every implemented feature in this list now has a take. The skill's "complete wal
 
 - **T4 must match TUTORIAL.md.** The film's challenge is Option A, `LOST_TICKS = 120`, `REST_TICKS = 30`. When Kiran's `teach/TUTORIAL.md` exists, check that its challenge section states the same option and values (Kiran's decision 1: the tutorial and the film's Try segment both match Option A). Any mismatch is reported to Kiran before the film is called final.
 - Every PENDING (human) line is written by Kiran and voiced; no PENDING card remains.
+
+## Session 11 (2026-12-10): final checks
+
+- **T4 matches TUTORIAL.md.** It is now typeset from `teach/TUTORIAL.md` §8 itself. `tools/make_reel.py` checks the section's fragments verbatim: 120/30, "count up to 119 … IDLE tick 0 … cooldown 30", and "does not verify the new 120/30 behavior". The first-tick worked example (§3) has its own card, T2W.
+- **No PENDING card remains.** The human lines are voiced from the record only: B01K, K1B, K2, K3, K4K and BVDT. Kiran's quotations are checked verbatim against `sessions/a9/A9-HUMAN-RECORD.md`, and the tryout facts against `sessions/a9/A9-TRYOUT-AN.md`.
+- The coverage record is unchanged: no take is human play. Kiran's play is quoted, not shown.

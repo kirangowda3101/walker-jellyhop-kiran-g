@@ -62,3 +62,19 @@ Drafted by Claude Code: structure in session 05; **session 06 (2026-12-09)** upd
 | BOUT | Outro | 0:06 | `ClaudeTitleOutro` | Exact title, then "At Nik Bear Brown". No jingle, no game audio. |
 
 Beat count: B00, B01, E1–E4, S1–S6, C1–C6, T1–T4, K1–K5, BVDT, BHTF, BOUT = 30.
+
+## Session 11 (2026-12-10): final render
+
+Every PENDING (human) slot is filled from the record (SCRIPT.md, session 11). The beats changed as follows:
+- **B01P → B01K:** Kiran's answer (a), quoted on a card.
+- **New K1B:** Kiran's answer (b), on the debug view.
+- **K2:** the tryout's bounded facts.
+- **K3:** Kiran's confirmed next step (c), marked future work.
+- **K4P → K4K:** Kiran's answer (d).
+- **New T2W:** the tutorial's first-tick worked example.
+- **T4:** typeset from `teach/TUTORIAL.md` §8, with the 0–119 Track-tick display.
+- **K5:** "Game source as captured: 18a5abc (unchanged through <HEAD>)", the AI-voice statement and the description line.
+- **BVDT:** the bounded verdict only.
+- **BOUT:** the confirmed title.
+
+38 beats, all voiced. The measured timings are in CAPTURE.md, "Session 11: final render".

@@ -164,3 +164,82 @@ The replaced clips are kept in the reel's `_superseded/s07/`. Two compatibility 
 - the title is still PENDING (Kiran confirms).
 
 **Session 10 (2026-12-10): title confirmed.** Kiran chose "Teach a Fork to Think: a State Machine in Godot 4". SCRIPT.md, BEAT-SHEET.md and `tools/make_reel.py` (`TITLE`) now use it. The DRAFT render above, and its records in `draft/` (`beat_sheet.json`, `SHOTLIST.md`), still show and voice the working title "Teach one game-AI technique: the reactive fork"; they are left as the record of that render. Not re-rendered: the final render, with the BOUT title card and narration re-made, comes after the human lines.
+
+## Session 11: final render (2026-12-10)
+
+**FINAL candidate. Kiran still watches it before upload (checklist 5.10). Not uploaded.**
+
+Built by Claude Code with the same pipeline as the draft. The draft's record above, its reel and its `draft/` folder are unchanged. The final reel is a new folder, `/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/`, cloned from the draft reel (APFS clone). The media of every beat that changed was moved to its `_superseded/draft/`. The final text records are in `final/` here (beat sheet, coverage, clip record, FACTCHECK, SHOTLIST, PROMPTS, and `qc/` reports including WHISPER.md). No media is in git.
+
+**The file:** `/Users/kiran/Documents/jellyhop-a9-film-work/film-final-20261210/exports/landscape/claude-liam-jelly-hop-a9.mp4`
+
+| Field | Value |
+|---|---|
+| Filename | `claude-liam-jelly-hop-a9.mp4` |
+| Size | 212,432,820 bytes |
+| Duration | **647.933 s (10:47.9)** |
+| Video | 3840 × 2160, 30 fps, h264, yuv420p |
+| Audio | AAC 48 kHz stereo |
+| SHA-256 | `08eec095fe01b7ab40a4c7267cf5aec30eedfb693ab427608603fc4b81ae5a7c` |
+
+**Revision shown:** "Game source as captured: 18a5abc (unchanged through 83b9bab)", on the K5 slate and the verdict card.
+- `git diff --stat 18a5abc HEAD -- godot/game godot/features godot/project.godot godot/ui` was empty at HEAD `83b9bab`.
+- `tools/make_timeline.py` reruns that diff and stops on any output.
+- Note: the working tree has an uncommitted change to `godot/project.godot` (it drops the explicit `[physics] common/physics_ticks_per_second=60` block; file mtime 2026-12-10 19:53). It isn't in any commit, so it isn't in the film, and this session didn't touch it.
+
+**Measured segment lengths** (`final/beat_sheet.json`, 38 beats, all voiced):
+
+| Segment | Beats | Length |
+|---|---|---|
+| Walker opening + summary | B00, B01, B01K | 0:48.2 |
+| Explain | E1–E4 | 1:17.9 |
+| **Show** (longest) | S1–S6, C1, C1R, C2, C2R, C3, C3R, C4, C4R, C5, C6 | **4:04.1** |
+| Try | T1, T2, T2W, T3, T4 | 1:30.6 |
+| Close | K1, K1B, K2, K3, K4, K4K, K5 | 2:17.2 |
+| Verdict → Your Turn → outro | BVDT, BHTF, BOUT | 0:49.9 |
+| **Total** | | **10:47.9** (limit 15:00) |
+
+Try comes before Close.
+
+**What changed from the draft.** Narration comes from the record only; quotations are checked verbatim by `tools/make_reel.py`'s `quoted()`. See SCRIPT.md for the final text.
+- Pending slots replaced by voiced cards:
+  - B01P → B01K, Kiran (a);
+  - K4P → K4K, Kiran (d).
+- New beats:
+  - K1B, Kiran (b);
+  - T2W, the tutorial's first-tick worked example.
+- Rewritten from the record:
+  - K2, the tryout, bounded;
+  - K3, Kiran (c), marked future work;
+  - T4, typeset from `teach/TUTORIAL.md` §8 with the 0–119 display;
+  - K5, the revision, the AI voice and the description line;
+  - BVDT, bounded claims only;
+  - BOUT, the new title.
+- B00 and BHTF were re-rendered for the new title in their props; their audio is unchanged.
+
+**Audio:** Kokoro `am_onyx`, $0.00.
+- 10 beats generated: B01K, T2W, T4, K1B, K2, K3, K4K, K5, BVDT, BOUT.
+- K5 was regenerated once with the SHAs spelled with commas, because Kokoro read a hyphenated "a" as /ɐ/.
+- The other 28 mp3s are the draft's files, unchanged: SHA-256 checked before and after (`final/qc/reused-mp3.sha256`, 28 OK). Their narration is byte-identical to the draft's.
+
+**QC on the master:**
+
+| Check | Result |
+|---|---|
+| Gate V (strict), review cut | run 1: 76 frames, **0 BLOCKER, 0 MAJOR** (`final/qc/gate-v-REPORT.md`) |
+| GATE T (inside `./art final`) | **PASS**, 0 FAILs (`final/qc/TYPECHECK.md`) |
+| `./art final` | written; `…verified.json` receipt (`final/qc/`) |
+| master_check | **PASS** 3840×2160, 30 fps, yuv420p, h264, 647.9 s |
+| loudness_check | **PASS** −24.52 LUFS integrated, −2.89 dBTP; every narration beat has audio |
+| bookend_check | **PASS**, four bookends |
+| `./art godot-waikthrough --check` | **PASS**, 10 implemented features, 14 evidence intervals, 6 captures at 3840×2160 |
+| Whisper transcript (`tools/whisper_check.py`, faster-whisper base.en, local) | 38 beats, 37 ≥ 0.90; **S5 0.865 REVIEW**, inspected: reused draft audio, "Esc" is /ɛsk/ in Kokoro's phonemes (whisper wrote "esque") — ASR artefact, kept, threshold unchanged (`final/qc/WHISPER.md`) |
+| Contact sheet | `_qc/contact_sheet_master.png` in the reel (one frame per beat at mid-beat), inspected: no PENDING card; B00, BHTF and BOUT show the new title; labels present |
+
+**Compatibility notes:** both are the same as the draft's.
+- `art run` rendered the four Remotion slates, then refused at its own review compile ("narration duration disagrees") because the beats carry lead and tail padding. The review cut and Gate V therefore used `compile.py --review --fps 30 --audio audio/master.wav`.
+- `art final` used `--audio audio/master.wav`.
+
+**For Kiran's viewing:**
+- Kokoro says "Kiran" as /kɜːɹən/ ("KUR-en") in every beat, including the unchanged draft beats E4 and K4. It was kept consistent; changing it means re-voicing every beat that says the name.
+- Whisper also hears "A.N." as "An", although Kokoro's phonemes are the two letters.

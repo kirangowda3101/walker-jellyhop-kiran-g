@@ -1,0 +1,13 @@
+[kokoro] beat-B01K.mp3  10.18s  voice=am_onyx  speed=1.0
+[kokoro] beat-T2W.mp3  21.33s  voice=am_onyx  speed=1.0
+[kokoro] beat-T4.mp3  26.36s  voice=am_onyx  speed=1.0
+[kokoro] beat-K1B.mp3  12.63s  voice=am_onyx  speed=1.0
+[kokoro] beat-K2.mp3  29.86s  voice=am_onyx  speed=1.0
+[kokoro] beat-K3.mp3  14.06s  voice=am_onyx  speed=1.0
+[kokoro] beat-K4K.mp3  17.56s  voice=am_onyx  speed=1.0
+[kokoro] beat-K5.mp3  19.54s  voice=am_onyx  speed=1.0
+[kokoro] beat-BVDT.mp3  19.39s  voice=am_onyx  speed=1.0
+[kokoro] beat-BOUT.mp3  4.84s  voice=am_onyx  speed=1.0
+[kokoro] 10 beat(s) generated · cost $0.00 · durations are GROUND TRUTH, same as generate_audio.py
+[kokoro] beat-K5.mp3  20.10s  voice=am_onyx  speed=1.0
+[kokoro] 1 beat(s) generated · cost $0.00 · durations are GROUND TRUTH, same as generate_audio.py
